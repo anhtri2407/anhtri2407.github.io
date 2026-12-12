@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Doodle from '../components/Doodle.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags: string[];
+}
+
+const { title, description, pubDate, updatedDate, tags } = Astro.props;
+---
+
+<BaseLayout title={`${title} · ${SITE_TITLE}`} description={description}>
+  <article class="post wrap">
+    <header class="post-head">
+      <p class="meta">
+        <FormattedDate date={pubDate} />
+        {updatedDate && <span> · sửa <FormattedDate date={updatedDate} /></span>}
+        {tags.length > 0 && <span> · {tags.join(', ')}</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+    <footer class="post-end">
+      <Doodle name="squiggle" class="end-squiggle" />
+      <a class="back" href="/blog/">← tất cả bài viết</a>
+    </footer>
+  </article>
+</BaseLayout>

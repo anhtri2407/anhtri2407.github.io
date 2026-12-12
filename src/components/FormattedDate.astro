@@ -1,0 +1,13 @@
+---
+interface Props {
+  date: Date;
+  short?: boolean;
+}
+
+const { date, short = false } = Astro.props;
+const text = short
+  ? date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  : date.toLocaleDateString('vi-VN', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<time datetime={date.toISOString()}>{text}</time>

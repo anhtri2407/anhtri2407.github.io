@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Doodle from '../components/Doodle.astro';
+---
+
+<BaseLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại.">
+  <section class="page-head wrap">
+    <Doodle name="cloud" class="lost-cloud" />
+    <h1>Không có trang này.</h1>
+    <p class="lede">Có thể đường dẫn đã đổi. <a href="/">Về trang chủ</a></p>
+  </section>
+</BaseLayout>

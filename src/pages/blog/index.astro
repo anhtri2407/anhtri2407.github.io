@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import Doodle from '../../components/Doodle.astro';
+import { SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title={`Bài viết · ${SITE_TITLE}`} description="Tất cả bài viết trên blog của Anh Trí.">
+  <section class="page-head wrap">
+    <h1><span class="ink">Bài viết<Doodle name="underline" class="hero-underline" delay={300} /></span></h1>
+    <p class="lede">{posts.length ? `${posts.length} bài, mới nhất ở trên cùng.` : 'Chưa có bài viết nào.'}</p>
+    <Doodle name="curl" class="head-curl" delay={900} />
+  </section>
+  <section class="wrap">
+    {posts.length > 0 && <PostList posts={posts} />}
+  </section>
+</BaseLayout>

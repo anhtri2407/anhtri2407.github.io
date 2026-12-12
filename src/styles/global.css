@@ -1,0 +1,737 @@
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-200.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-200-ext.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-300-ext.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-italic-200.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-italic-200-ext.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-italic-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Display';
+  src: url('/fonts/alvis-display-italic-300-ext.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-400-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-500-ext.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-600-ext.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-italic-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-italic-400-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-italic-600.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Sans';
+  src: url('/fonts/alvis-sans-italic-600-ext.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Mono';
+  src: url('/fonts/alvis-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Mono';
+  src: url('/fonts/alvis-mono-400-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+@font-face {
+  font-family: 'Alvis Mono';
+  src: url('/fonts/alvis-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
+}
+@font-face {
+  font-family: 'Alvis Mono';
+  src: url('/fonts/alvis-mono-500-ext.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF, U+0400-04FF;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --ink: #161514;
+  --soft: #6f6b64;
+  --faint: #76716a;
+  --rule: #e9e5dd;
+  --marker: #e8552d;
+  --code: #f3f0e9;
+  --display: 'Alvis Display', Georgia, serif;
+  --sans: 'Alvis Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Alvis Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --astro-code-foreground: var(--ink);
+  --astro-code-background: var(--code);
+  --astro-code-token-keyword: #c2410c;
+  --astro-code-token-function: #1f1d1a;
+  --astro-code-token-constant: #9a3412;
+  --astro-code-token-string: #5f6b3a;
+  --astro-code-token-string-expression: #5f6b3a;
+  --astro-code-token-comment: #736e67;
+  --astro-code-token-parameter: #6f6b64;
+  --astro-code-token-punctuation: #7a756e;
+  --astro-code-token-link: var(--marker);
+  --wrap: 680px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-synthesis: none;
+  hanging-punctuation: first;
+  overflow-x: clip;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--marker) 22%, transparent);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--marker) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+
+a:hover {
+  color: var(--marker);
+}
+
+:focus-visible {
+  outline: 2px solid var(--marker);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - 48px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  padding: 6px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- header & footer ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 0 0;
+}
+
+.wordmark {
+  position: relative;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.wordmark-spark {
+  position: absolute;
+  top: -10px;
+  right: -20px;
+  width: 18px;
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+  font-size: 16.5px;
+}
+
+nav a {
+  color: var(--soft);
+  text-decoration: none;
+  background: linear-gradient(var(--marker), var(--marker)) left 100% / 0 1.5px no-repeat;
+  transition: color 0.2s var(--ease), background-size 0.35s var(--ease);
+}
+
+nav a:hover,
+nav a[aria-current='page'] {
+  color: var(--ink);
+  background-size: 100% 1.5px;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 120px;
+  padding: 28px 0 48px;
+  border-top: 1px solid var(--rule);
+  color: var(--faint);
+  font-size: 15px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--marker);
+}
+
+/* ---------- doodles ---------- */
+
+.doodle {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.doodle .ink-fill {
+  fill: var(--marker);
+}
+
+.doodle mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease) forwards;
+  animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 260ms);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle mask path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-underline {
+  position: absolute;
+  left: -3%;
+  top: 88%;
+  width: 106%;
+}
+
+/* ---------- home ---------- */
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-weight: 200;
+  font-size: clamp(42px, 8.4vw, 72px);
+  line-height: 1.14;
+}
+
+.lede {
+  margin: 28px 0 0;
+  max-width: 34em;
+  color: var(--soft);
+  font-size: 19.5px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.latest {
+  padding-top: clamp(88px, 13vw, 140px);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--soft);
+}
+
+.head-arrow {
+  width: 46px;
+  transform: translateY(14px) rotate(8deg);
+}
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.post-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-list a {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  column-gap: 20px;
+  padding: 22px 0 24px;
+  text-decoration: none;
+}
+
+.post-list time,
+.meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-list time {
+  grid-row: span 2;
+  padding-top: 4px;
+  color: var(--faint);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  background: linear-gradient(var(--marker), var(--marker)) left 92% / 0 1.5px no-repeat;
+  transition: background-size 0.45s var(--ease), color 0.2s var(--ease);
+  justify-self: start;
+}
+
+.post-desc {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+.post-list a:hover {
+  color: inherit;
+}
+
+.post-list a:hover .post-title {
+  background-size: 100% 1.5px;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 16.5px;
+}
+
+/* ---------- pages ---------- */
+
+.page-head {
+  position: relative;
+  padding: clamp(88px, 13vw, 140px) 0 clamp(48px, 7vw, 72px);
+}
+
+.about-cup {
+  width: 64px;
+  margin-bottom: 20px;
+}
+
+.lost-cloud {
+  width: 120px;
+  margin-bottom: 24px;
+}
+
+.head-curl {
+  position: absolute;
+  right: 4%;
+  bottom: 6px;
+  width: 64px;
+}
+
+/* ---------- post ---------- */
+
+.post-head {
+  padding: clamp(80px, 12vw, 128px) 0 44px;
+}
+
+.meta {
+  margin: 0 0 22px;
+  color: var(--faint);
+  font-size: 15px;
+}
+
+.post-head h1 {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 58px);
+  line-height: 1.16;
+}
+
+.prose {
+  font-size: 18.5px;
+  line-height: 1.8;
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+  text-wrap: pretty;
+}
+
+.prose h2 {
+  margin: 2.2em 0 0;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.prose h3 {
+  margin: 1.9em 0 0;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose li::marker {
+  color: var(--marker);
+}
+
+.prose blockquote {
+  position: relative;
+  font-family: var(--display);
+  margin: 2em 0;
+  padding: 0 0 0 28px;
+  border-left: 1.5px solid var(--marker);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose code {
+  padding: 0.12em 0.36em;
+  border-radius: 6px;
+  background: var(--code);
+  font-family: var(--mono);
+  font-size: 0.84em;
+}
+
+.prose pre {
+  margin: 1.6em 0 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: var(--code) !important;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.prose hr {
+  margin: 3em auto;
+  width: 64px;
+  border: 0;
+  border-top: 1.5px solid var(--rule);
+}
+
+.post-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 80px;
+}
+
+.end-squiggle {
+  width: 120px;
+}
+
+.back {
+  color: var(--soft);
+  font-size: 16.5px;
+  text-decoration: none;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 560px) {
+  body {
+    font-size: 17.5px;
+  }
+
+  .wrap {
+    width: calc(100% - 40px);
+  }
+
+  .site-header {
+    padding-top: 26px;
+  }
+
+  nav {
+    gap: 18px;
+  }
+
+
+  .post-list a {
+    grid-template-columns: 1fr;
+  }
+
+  .post-list time {
+    grid-row: auto;
+    padding: 0 0 4px;
+    font-size: 14px;
+  }
+
+  .post-title {
+    font-size: 20px;
+  }
+
+  .site-footer {
+    margin-top: 88px;
+  }
+}
+

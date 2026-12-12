@@ -1,0 +1,20 @@
+---
+import Doodle from './Doodle.astro';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/blog/', label: 'bài viết' },
+  { href: '/about/', label: 'về mình' },
+];
+---
+
+<header class="site-header wrap">
+  <a class="wordmark" href="/" aria-label="Trang chủ">
+    anhtri<Doodle name="spark" class="wordmark-spark" />
+  </a>
+  <nav aria-label="Điều hướng chính">
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+</header>
