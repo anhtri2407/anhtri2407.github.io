@@ -1,0 +1,228 @@
+---
+import LienHoaDai from './LienHoaDai.astro';
+import ThuyBa from './ThuyBa.astro';
+---
+
+<div class="pond" data-pond>
+  <svg class="hills" viewBox="0 0 1600 340" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="mist" x2="0" y2="1">
+        <stop stop-color="var(--men-ngoc)"/><stop offset=".6" stop-color="var(--lam-khoi)"/><stop offset="1" stop-color="var(--paper)"/>
+      </linearGradient>
+      <path id="ridge" d="M-15 53 C20 42 23 73 47 80Q57 50 71 62C106 78 96 123 119 137Q144 126 152 145C172 171 154 200 210 201Q243 143 261 164C299 195 281 228 344 236Q385 231 430 279L-15 292Z"/>
+    </defs>
+    <g fill="url(#mist)" opacity=".43">
+      <use href="#ridge"/><use href="#ridge" transform="translate(1610 -44) scale(-1.42 1.2)"/>
+    </g>
+    <g opacity=".49" fill="url(#mist)">
+      <use href="#ridge" transform="translate(1620 52) scale(-1 1)"/>
+      <use href="#ridge" transform="translate(-15 107) scale(1.48 .8)"/>
+    </g>
+    <g stroke="#fffbee" opacity=".9" stroke-width="4" fill="none">
+      <path d="M0 199Q101 188 226 207T385 211 M18 215H129 M1420 150Q1511 159 1600 147 M1495 164H1580"/>
+    </g>
+  </svg>
+  <svg class="clouds" viewBox="0 0 1400 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+    <defs>
+      <g id="van-may">
+        <path d="M0 72Q50 62 99 66C140 70 132 38 160 42C178 12 213 18 225 35C237 50 221 63 207 54C198 48 203 39 212 42" fill="#f7e4b7"/>
+        <path d="M58 77C115 70 123 86 151 62C165 50 182 64 190 56C204 41 178 31 172 46M162 77Q198 67 239 70T342 62"/>
+        <path d="M234 57Q252 26 275 54Q302 54 349 46M222 80Q256 82 286 77M80 57H112"/>
+      </g>
+    </defs>
+    <circle cx="1190" cy="49" r="54" fill="#d9613e" stroke="none"/>
+    <path d="M1108 70H1278M1128 83H1235M1141 94H1255" stroke="var(--paper)" stroke-width="5"/>
+    <g class="west"><use href="#van-may" transform="translate(4 90) scale(.74)"/></g>
+    <g class="east"><use href="#van-may" transform="translate(1384 30) scale(-.79 .84)"/></g>
+  </svg>
+  <svg class="light-pool" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="lake-wash" x2="0" y2="1">
+        <stop stop-color="#a9d8c7" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#a9d8c7" stop-opacity=".32"/>
+        <stop offset="1" stop-color="#a9d8c7" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="200" fill="url(#lake-wash)"/>
+    {Array.from({length:15},(_,i)=>(
+      <path transform={`translate(${i%2?-150:0} ${12+i*12})`} class="streamer" style={`--pace:${7+i%5*1.55}s;--shift:${-i*2.65}s`}
+        d="M0 0q72 -8 144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0t144 0"
+        stroke={i%3===1?'#649884':'#fffef1'} stroke-width={i%3===1?1.3:3.1} opacity={i%3===1?.41:.94}
+        stroke-dasharray="2 13 58 14 11 87 88 213" fill="none" stroke-linecap="round"/>
+    ))}
+  </svg>
+  <ThuyBa />
+  <LienHoaDai />
+  <svg class="rings" aria-hidden="true" data-rings></svg>
+  <button class="lotus" type="button" aria-label="Làm sen nở" aria-pressed="false">
+    <svg viewBox="-95 -120 190 155" aria-hidden="true" fill="url(#sen)" stroke="#a5483d" stroke-linejoin="round" stroke-width="2.3">
+      <defs>
+        <linearGradient id="sen" x2=".15" y2="1">
+          <stop stop-color="var(--son-ta)"/><stop offset=".48" stop-color="var(--hong-sen)"/><stop offset="1" stop-color="#fff3cd"/>
+        </linearGradient>
+      </defs>
+      <g class="bloom">
+        <path d="M0 1Q4 -22 -3 -47" fill="none" stroke="#367764" stroke-width="4"/>
+        <path d="M0 -33C-34 -55 -9 -76 0 -96C12 -76 32 -54 0 -33Z"/>
+        {[-1,1].map(side => (
+          <g transform={`scale(${side} 1)`}>
+            <g class="petals">
+              <path d="M0 -33Q-7 -68 32 -81Q33 -42 0 -33Z"/>
+              <path d="M0 -33Q12 -62 52 -58Q32 -28 0 -33Z"/>
+              <path d="M0 -33Q17 -46 39 -46M1 -35Q14 -50 24 -68" fill="none" stroke="#ffe6b2" stroke-width="1.6"/>
+            </g>
+          </g>
+        ))}
+        <g fill="#f8b934" stroke-width="1.4">
+          {[-2,-1,0,1,2].map(i=><path transform={`rotate(${i*18} 0 -38)`} d="M0 -38V-58C-7 -62 1 -68 3 -62Q4 -59 0 -58"/>)}
+        </g>
+        <path d="M0 -33Q-22 -42 0 -72Q22 -42 0 -33Z"/>
+        <path d="M-2 -37Q-8 -49 0 -64M4 -41L6 -54" stroke="#f9e3b4" stroke-width="1.35" fill="none"/>
+      </g>
+      <path d="M-10 2Q-43 -20 -75 -5C-94 9 -46 12 2 11S76 8 71 0Q51 -18 7 1L-17 3Z" fill="#62a284" stroke="#286657"/>
+      <path d="M7 2L54 1M-21 6L-52 3M5 4L36 8M-18 2L-40 -7" stroke="#f3d998" stroke-width="1.6"/>
+      <path d="M-55 19H31M45 16H69" fill="none" stroke="#367868" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="flight" data-guide aria-hidden="true">
+    <svg viewBox="-55 -40 110 80" fill="#ffe1a7" stroke="currentColor" stroke-width="2.4">
+      <g class="wings">
+        {[-1,1].map(side => (
+          <g transform={`scale(1 ${side})`}>
+            <path d="M7 0C11 16 41 23 39 11Q35 3 7 0ZM5 0Q-18 4 -36 21C-44 36 -6 23 5 0Z"/>
+            <path d="M9 0L30 12M4 1L-29 20M18 5L19 11M25 7L25 13M-6 7L-4 12M-17 14L-12 18M-26 19L-21 23" stroke-width="1.2"/>
+          </g>
+        ))}
+      </g>
+      <path d="M-51 -3Q-32 2 17 -1" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="17" cy="0" r="4" fill="currentColor"/>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .pond { position: absolute; inset: 0; color: #317765; background: radial-gradient(ellipse at 50% 68%, #fcf1d573, transparent 65%); }
+  .hills { position: absolute; width: 100%; height: 41%; bottom: 21%; }
+  .clouds { position: absolute; top: 13%; width: 100%; height: 25%; color: #b88336; opacity: .82; overflow: visible; }
+  .flight { color: #a04227; }
+  .light-pool { position:absolute; width:100%; height:23%; top:65%; pointer-events:none; }
+  .pond[data-depth] :global(:is(.water, .hills, .pavilion, .lotus svg, .light-pool)) { visibility: hidden; }
+  .pond[data-depth] .lotus { z-index: 1; }
+  .pond[data-depth] .rings { color: #ffefad; }
+  .rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .lotus {
+    position: absolute; left: 48%; bottom: 17%; width: clamp(86px, 10vw, 172px);
+    translate: -50% 0; padding: 0; cursor: pointer; color: inherit; border: none; background: none;
+  }
+  .lotus svg, .flight svg { display: block; width: 100%; overflow: visible; }
+  .petals { transform-origin: 0 -33px; transform: rotate(-18deg); }
+  .lotus[aria-pressed=true] .petals { transform: rotate(23deg); }
+  @media (hover: hover) {
+    .lotus:hover:not([aria-pressed=true]) .petals { transform: rotate(-6deg); }
+  }
+  .flight { position: absolute; width: clamp(52px, 5.6vw, 104px); left: 31%; top: 55%; pointer-events: none; }
+  .flight svg { rotate: -16deg; }
+  @media (max-aspect-ratio: 1/1) {
+    .clouds { width: 103%; left: -1.5%; top: 4%; stroke-width: 3; }
+    .hills { bottom: 24%; height: 31%; }
+    .lotus { left: 65%; bottom: 14%; width: 21vw; }
+    .flight { left: 51%; top: 54%; }
+  }
+  @media(max-height:670px) and (max-aspect-ratio:1/1) {
+    .clouds { top:40%; width:85%; left:6%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .streamer { animation:current var(--pace) linear var(--shift) infinite; }
+    .streamer:nth-child(even) { animation-direction:reverse; }
+    @keyframes current { to {stroke-dashoffset:-486} }
+    @supports (animation-timeline: view()) {
+      .pond { view-timeline-name: --lake; }
+      .clouds, .hills { animation: recede linear both; animation-timeline:--lake; animation-range:exit 0% exit 100%; }
+      .clouds { --fall:12svh; }
+      .hills { --fall:5svh; }
+      @keyframes recede { to {transform:translateY(var(--fall))} }
+    }
+    .petals { transition: transform .95s var(--ease); }
+    .bloom { transform-origin: 0 0; animation: bend 4s ease-in-out infinite alternate; }
+    .flight:not([data-flying]) { animation: glide 14s ease-in-out infinite; }
+    .flight svg { animation: hover 1.8s ease-in-out infinite alternate; }
+    .wings { animation: beat .17s ease-in-out infinite alternate; }
+    .east, .west { animation: drift 13s ease-in-out infinite alternate; }
+    .east { animation-direction: alternate-reverse; }
+    @keyframes glide {
+      0%, 100% { translate: 0 0; }
+      24% { translate: 12vw 5svh; }
+      48% { translate: 17vw -3svh; }
+      72% { translate: 1vw 9svh; }
+      86% { translate: -4vw 4svh; }
+    }
+    @keyframes beat { to { transform: scaleY(.39); } }
+    @keyframes hover { to { transform: translateY(-8px) rotate(12deg); } }
+    @keyframes bend { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
+    @keyframes drift { from { translate: -27px; } to { translate: 30px; } }
+    @media (max-aspect-ratio: 1/1) {
+      .flight:not([data-flying]) { animation-name: dip; }
+      @keyframes dip {
+        0%, 100% { translate: -6vw 0; }
+        32% { translate: 13vw 2svh; }
+        62% { translate: 11vw 10svh; }
+        82% { translate: 6vw 3svh; }
+      }
+    }
+  }
+</style>
+
+<script>
+  import { guideFlight } from '../lib/guide-flight';
+  const pond = document.querySelector<HTMLElement>('[data-pond]')!;
+  const guide = pond.querySelector<HTMLElement>('[data-guide]')!;
+  const rings = pond.querySelector<SVGSVGElement>('[data-rings]')!;
+  const flower = pond.querySelector<HTMLButtonElement>('button')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function ripple(x: number, y: number) {
+    if (reduced.matches || rings.childElementCount >= 18) return;
+    for (const delay of [0, 210, 420]) {
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      ring.setAttribute('cx', String(x));
+      ring.setAttribute('cy', String(y));
+      ring.setAttribute('rx', '92');
+      ring.setAttribute('ry', '13');
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', 'currentColor');
+      ring.setAttribute('vector-effect', 'non-scaling-stroke');
+      ring.style.transformOrigin = `${x}px ${y}px`;
+      rings.appendChild(ring);
+      const motion = ring.animate([{ transform: 'scale(.03)', opacity: .85 }, { transform: 'scale(1.4)', opacity: 0 }],
+        { duration: 1650, delay, easing: 'ease-out', fill: 'both' });
+      motion.onfinish = () => ring.remove();
+    }
+  }
+  flower.addEventListener('click', () => {
+    const open = flower.getAttribute('aria-pressed') !== 'true';
+    flower.setAttribute('aria-pressed', String(open));
+    const box = flower.getBoundingClientRect();
+    const area = pond.getBoundingClientRect();
+    ripple(box.left - area.left + box.width / 2, box.top - area.top + box.height * .8);
+    if (!reduced.matches && open) {
+      guide.querySelector('svg')?.animate([
+        { transform:'translate(0,0)' },
+        { transform:'translate(2vw,6svh) rotate(18deg)', offset:.39 },
+        { transform:'translate(2vw,5svh) rotate(-8deg)', offset:.63 },
+        { transform:'translate(0,0)' },
+      ],{duration:2500,easing:'ease-in-out'});
+    }
+  });
+  let last = -Infinity;
+  function touchWater(event: PointerEvent) {
+    if (flower.contains(event.target as Node)) return;
+    if (event.type === 'pointermove' && (event.pointerType !== 'mouse' || event.timeStamp - last < 260)) return;
+    const rect = pond.getBoundingClientRect();
+    const y = event.clientY - rect.top;
+    if (y < rect.height * .66) return;
+    last = event.timeStamp;
+    ripple(event.clientX - rect.left, y);
+  }
+  pond.addEventListener('pointermove', touchWater);
+  pond.addEventListener('pointerdown', touchWater);
+  guideFlight(guide);
+</script>

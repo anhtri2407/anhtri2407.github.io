@@ -1,0 +1,99 @@
+---
+interface Props { source?: boolean; reverse?: boolean; end?: boolean; field?: boolean; bridge?:boolean; marsh?:boolean }
+const { source, reverse, end, field, bridge, marsh } = Astro.props;
+// Every reach meets the next at x=600, even when the lists change height.
+const offsets = [-122, -114, -100, -78, 88, 105, 114, 122];
+// Trace both banks so each bend meets the next flush at the viewport edge.
+function reach(d: number, narrow: boolean) {
+  if (marsh) return [[600+d,0],[430+d,82],[244+d*1.5,133],[288+d*1.55,276],[324+d*1.59,393],[456+d,430],[600+d,500]];
+  if (bridge) return [[600+d,0],[1000+d,200],[230+d,320],[600+d,500]];
+  if (source) return [[313+d*1.5,30], [717+d,170], [245+d,351], [600+d,500]];
+  if (narrow) return [
+    [600+d,0], [1130+d,40], [1200+d,47], [1200+d,113],
+    [1200+d,243],[906+d*1.8,237],[820+d*1.8,335],
+    [770+d*1.8,400],[320+d,454],[600+d,500],
+  ];
+  return [
+    [600+d,0], [739+d,55],[886+d*1.35,65],[904+d*1.4,217],
+    [922+d*1.45,369],[796+d,424],[600+d,500],
+  ];
+}
+const curve = ([p,...rest]:number[][]) => `${p} C${rest.join(' ')}`;
+---
+<span aria-hidden="true" class:list={['current', {source,reverse,end,bridge}]} data-river data-field={field}>
+  <svg viewBox="0 0 1200 500" preserveAspectRatio="none">
+    {[false,true].map(narrow => <g class={narrow?'narrow':'wide'} data-edge={JSON.stringify(reach(114,narrow))} data-mid={JSON.stringify(reach(0,narrow))}>
+      <path d={`M${curve(reach(-114,narrow))} L${curve(reach(114,narrow).reverse())}Z`} fill="var(--nuoc)"/>
+      {offsets.map((x,i) => <path d={`M${curve(reach(x,narrow))}`} stroke={Math.abs(x)===114 ? '#bd9451' : '#538879'}
+        vector-effect="non-scaling-stroke" stroke-width={Math.abs(x)===122 ? 1.3 : .8}
+        opacity={Math.abs(x)>90 ? .65 : .23} stroke-dasharray={i%3===0?'41 9 7 4':undefined} />)}
+    </g>)}
+  </svg>
+  <canvas></canvas>
+</span>
+{!source && !bridge && !end && <svg class:list={['passage',{reverse}]} aria-hidden="true" viewBox="0 0 210 98" stroke="#405c4b" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {reverse ? <g>
+    {[0,1].map(i=><g transform={i?'translate(110 26) scale(.76)':'translate(16 4)'}>
+      <g class="bird" style={`animation-delay:${-i*1.5}s`}>
+      <path d="M9 44Q38 52 58 41Q76 34 63 25C47 13 64 1 75 12L74 19C49 10 96 38 73 55Q40 73 9 44Z" fill="#fff8de"/>
+      <path d="M14 34Q60 43 57 50Q30 57 14 34ZM26 42L41 48M74 13L87 19L73 18" fill="#cba261"/>
+      <circle cx="70" cy="13" r="1.1"/><path d="M23 45Q42 55 59 48M34 53Q43 57 56 53"/>
+      </g>
+      <path class="wake" d="M0 61H83M27 67H64M12 71H46"/>
+    </g>)}
+  </g> : field ? <g fill="#fffbee">
+    <path d="M14 48Q37 25 72 47C90 36 94 15 130 8Q111 17 107 33L95 31L100 36L82 49Q99 44 115 50Q99 53 86 53Q71 66 55 59L33 65L50 55L31 50L40 46Z"/>
+    <path d="M100 71Q128 65 149 76Q160 55 195 47Q168 65 157 79L183 81L145 85L119 88L133 81Z"/>
+  </g> : <g>
+    <path d="M12 56Q88 72 191 53L160 73Q93 80 42 73Z" fill="#c87b3c" stroke="#593722"/>
+    <path d="M38 66Q100 77 173 62M23 79H184M76 87H139"/>
+    <path d="M105 62C107 28 137 26 153 39L170 56Z" fill="#e6b860"/>
+    <path d="M112 60Q115 35 134 36Q149 39 152 59Z" fill="#674425"/>
+    <path d="M134 35Q152 36 159 58M142 35Q155 36 165 55M49 54L76 32L88 40L80 60Z" fill="#9e4127"/>
+    <path d="M68 33L81 25L95 36L84 39L82 44L74 38Z" fill="#f4cf84"/>
+    <path d="M65 35L78 18L100 31Z" fill="#ffe29f"/>
+    <path d="M113 44L122 39M155 46L163 47M138 40L151 49M44 69Q110 78 163 66" stroke-width="1.4"/>
+    <g class="oar">
+      <path d="M91 45L39 84M79 47L94 50" stroke-width="3"/>
+      <path d="M58 70Q47 70 34 85Q36 90 46 84L59 72Z" fill="#a3592d"/>
+    </g>
+    <path class="wake" d="M9 85Q14 79 47 82M21 91H71M112 81Q156 79 189 72"/>
+  </g>}
+</svg>}
+<style>
+  .current { position:absolute; inset:0; width:100%; height:100%; fill:none; pointer-events:none; z-index:-1; }
+  .current > svg, canvas { position:absolute; inset:0; width:100%; height:100%; }
+  canvas { pointer-events:none; }
+  .reverse { transform: scaleX(-1); }
+  .source { top:auto; height:19%; z-index:auto; mask-image:linear-gradient(transparent,#000 96%); }
+  .current.end { mask-image:linear-gradient(#000 63%,transparent); }
+  .passage { position:absolute; width:clamp(108px,12vw,220px); left:56%; top:4%; translate:-50% -50%; pointer-events:none; }
+  .passage.reverse { left:44%; }
+  .narrow { display:none; }
+  @media(prefers-reduced-motion:no-preference) {
+    .passage { animation:bob 4.8s ease-in-out infinite alternate; }
+    .bird { transform-origin:44px 46px; animation:float 2.4s ease-in-out infinite alternate; }
+    .oar { transform-origin:82px 51px; animation:row 4s ease-in-out infinite; }
+    .wake { animation:foam 4s ease-out -1s infinite; transform-origin:50% 80%; }
+    @keyframes row { 0%,100% {rotate:12deg} 46% {rotate:-16deg} 70% {rotate:-4deg;translate:0 -5px} }
+    @keyframes foam { from {scale:.54 1} to {scale:1.24 1; translate:0 6px; opacity:0} }
+    @keyframes bob { to { translate:-44% -57%; rotate:2deg; } }
+    @keyframes float { to {translate:5px -4px;rotate:4deg} }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    canvas { display:none; }
+  }
+  @media(max-aspect-ratio:1/1) { .source { height:24%; } }
+  @media(max-width:760px) {
+    .wide { display:none; }
+    .narrow { display:inline; }
+    .current.reverse { transform:none; }
+    .passage, .passage.reverse { left:68%; top:3.6%; width:88px; }
+    .current:not(.source,.bridge) { mask-image:linear-gradient(#000,#0002 15%,#0002 38%,#000 57%); }
+    .current.end { mask-image:linear-gradient(#000,#0002 15%,#0002 38%,#000 57%,transparent); }
+  }
+</style>
+<script>
+  import { animateRiver } from '../lib/river';
+  animateRiver();
+</script>

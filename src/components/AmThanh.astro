@@ -1,0 +1,50 @@
+---
+import MucAm from './MucAm.astro';
+---
+<div class="mix">
+<button type="button" class="listen" data-audio aria-pressed="false" aria-label="Âm thanh phong cảnh">
+  <i aria-hidden="true"></i><span>Âm thanh</span>
+</button>
+<MucAm />
+</div>
+<style is:global>
+  .mix {
+    display:flex; align-items:center;
+    position:fixed; bottom:max(16px,env(safe-area-inset-bottom)); right:clamp(12px,2vw,32px);
+    z-index:5; min-height:44px; border:1px solid #55725e66; border-radius:32px;
+    background:#fbfaf7f2; box-shadow:0 3px 20px #1937320e;
+  }
+  .mix [data-level] { margin-right:14px; }
+  .listen {
+    border:0; background:none; padding:0 16px; min-height:44px;
+    font:500 14px var(--sans); color:#275346; cursor:pointer;
+  }
+  button[data-audio] { display:inline-flex; align-items:center; gap:10px; }
+  button[data-audio] i {
+    width:2px; height:16px; margin-inline:8px; border-radius:2px; background:currentColor;
+    box-shadow:-4px 0 0 -.25px, 4px 0 0 -.25px, -8px 0 0 -.5px, 8px 0 0 -.5px;
+    transform:scaleY(.46);
+  }
+  button[data-audio][aria-pressed=false] i::after {
+    content:""; display:block; height:32px; width:1.6px; margin-top:-8px;
+    transform:rotate(45deg); background:currentColor; outline:1px solid var(--paper);
+  }
+  button[data-audio][aria-pressed=true] { color:#a23e24; }
+  button[data-audio][aria-pressed=true] i { transform:none; }
+  @media(prefers-reduced-motion:no-preference) {
+    button[data-audio][aria-pressed=true] i { animation:pulse-reed 1.4s ease-in-out infinite; }
+    @keyframes pulse-reed {
+      25% { transform:scaleY(.54); box-shadow:-4px 0,4px 0,-8px 0 0 .5px,8px 0 0 .5px; }
+      68% { transform:scaleY(.89); }
+    }
+  }
+  @media(max-width:760px) {
+    .listen { width:44px; padding:0; justify-content:center; }
+    .listen span { display:none; }
+    body:has(.listen) .site-footer { padding-right:64px; }
+  }
+</style>
+<script>
+  import { soundscape } from '../lib/soundscape';
+  soundscape();
+</script>

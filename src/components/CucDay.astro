@@ -1,0 +1,21 @@
+---
+// A scrolling stem with a flower in each turn. Each repeat spans 88 units.
+interface Props { count: number }
+const { count } = Astro.props;
+---
+<g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {Array.from({length:count},(_,i) => (
+    <g transform={`translate(${88*i} 0)`}>
+      <path d="M0 0C14 -21 30 -21 44 0S75 21 88 0M8 -9Q23 -26 37 -10M51 9Q66 25 80 10"/>
+      {[-1,1].map(side => (
+        <g transform={side===1?'translate(22 2)':'translate(66 -2) rotate(180)'}>
+          <path d="M-18 -7Q-19 9 -9 11Q-1 12 0 5M-11 11Q-9 16 5 14Q1 9 -5 10M9 -8Q1 -7 0 -13Q7 -16 9 -8Z" />
+          {[0,45,90,135,180,225,270,315].map(a=>
+            <path transform={`rotate(${a})`} d="M0 -2Q-5 -6 0 -10Q5 -7 0 -2Z" fill="currentColor" stroke-width=".9"/>
+          )}
+          <circle r="2"/>
+        </g>
+      ))}
+    </g>
+  ))}
+</g>

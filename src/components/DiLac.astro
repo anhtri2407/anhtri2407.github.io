@@ -1,0 +1,80 @@
+---
+import CanhSen from './CanhSen.astro';
+import CucDay from './CucDay.astro';
+import TayThien from './TayThien.astro';
+---
+<defs>
+  <linearGradient id="ql-gold" x2=".94" y2=".34">
+    <stop stop-color="#52604a"/><stop offset=".31" stop-color="#f5cb7d"/><stop offset=".67" stop-color="#c19352"/><stop offset="1" stop-color="#664125"/>
+  </linearGradient>
+  <linearGradient id="ql-robe" x2=".97" y2=".24">
+    <stop stop-color="#315d53"/><stop offset=".18" stop-color="#94733f"/><stop offset=".39" stop-color="#d1a25e"/><stop offset=".61" stop-color="#976539"/><stop offset=".84" stop-color="#644629"/><stop offset="1" stop-color="#386454"/>
+  </linearGradient>
+  <g id="ql-lotus" fill="url(#ql-gold)" stroke-width="2.1"><CanhSen dragons /></g>
+</defs>
+<g transform="translate(300 0)" stroke="#513722" stroke-width="2">
+  <g class="surface-life">
+    <path d="M-265 376L-222 54H222L265 376Z" fill="#45675b" stroke="none"/>
+    <path d="M-229 68H229V369H-229Z" fill="url(#tuong-lines)" opacity=".4"/>
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      <path d="M148 69H175V350H148Z" fill="#95462d"/>
+      <path d="M191 32H224L231 374H184Z" fill="#aa5432"/>
+      <path d="M199 64L193 363M155 90V343M222 67L225 358" stroke="#e1a95a" stroke-width="4"/>
+      <path d="M211 103Q202 170 212 252T215 347M217 216Q211 149 217 119M162 114Q169 186 163 236M204 306L205 347" stroke="#713824" stroke-width="1.2"/>
+      <path d="M179 344H236L239 359H176ZM186 91H230L232 106H183Z" fill="#cf9e54"/>
+      {[99,351].map(y=><g transform={`translate(187 ${y}) scale(.24)`} color="#643824"><CucDay count={2}/></g>)}
+      <path d="M178 361H235L250 379H165ZM143 346H178L187 360H136Z" fill="#afaa7c"/>
+      <path d="M55 22H259L239 47H66Z" fill="#913f29"/>
+      <path d="M98 47H262L244 59H115ZM137 59H258L237 77H151ZM182 77H236L227 90H192Z" fill="#c2813f"/>
+      <path d="M118 31H247M154 53H240M188 68H228" stroke="#ffe1a1"/>
+      <path d="M-1 354H145L271 400H0" fill="#ccad7b" stroke="none"/>
+      <path d="M0 369H194M0 384H229M168 368L210 400M0 400H265" stroke="#815435"/>
+    </g>)}
+    <ellipse cy="199" rx="148" ry="179" fill="#184741" stroke="#dfac58" stroke-width="5"/>
+    <ellipse cy="199" rx="142" ry="173" fill="url(#tuong-grain)" stroke="#e8c06e"/>
+    <g transform="translate(0 116)">
+      {Array.from({length:32},(_,i)=><path transform={`rotate(${i*11.25})`} d="M-9 -90Q-13 -99 0 -112Q-1 -105 6 -102Q12 -97 8 -89L0 -80Z" fill="#b95730" stroke="#fdcb70" stroke-width="1.4"/>)}
+      <circle r="92" fill="#cf9956" stroke="#754128"/>
+      <circle r="85" fill="#f8d58b" stroke="#ffedaa" stroke-width="3"/>
+      {Array.from({length:24},(_,i)=><path transform={`rotate(${i*15})`} d="M0 -45Q-18 -59 0 -82Q18 -59 0 -45ZM0 -55V-74" fill="#eec179" stroke="#fff0ba" stroke-width="1.3"/>)}
+    </g>
+  </g>
+  <g id="ql-statue">
+    <path d="M-73 332H73L80 348L122 358V369L151 378V397Q0 415 -151 397V378L-122 369V358L-80 348Z" fill="url(#ql-robe)"/>
+    <path d="M-122 362Q0 374 122 362M-150 380Q0 394 150 380M-150 395Q0 411 150 395" stroke="#f4cb80"/>
+    <g transform="translate(-135 391) scale(.51 .32)" color="#f5d38a"><CucDay count={6}/></g>
+    <path d="M-111 296Q-101 359 0 357Q101 359 111 296Z" fill="url(#ql-robe)"/>
+    {Array.from({length:10},(_,i)=>i-4.5).map(i=><use href="#ql-lotus" transform={`translate(${i*20} ${354-i*i*1.55}) rotate(${i*6}) scale(.55 .49)`}/>)}
+    {Array.from({length:9},(_,i)=>i-4).map(i=><use href="#ql-lotus" transform={`translate(${i*21} ${348-i*i*1.35}) rotate(${i*7}) scale(.72 .83)`}/>)}
+    <path d="M-21 105V129C-68 139 -73 147 -79 199L-91 240Q-43 267 0 256Q47 265 91 240L79 196Q74 142 57 141L21 129V106Z" fill="url(#ql-robe)"/>
+    <path d="M-20 105V129L-31 139Q-3 172 31 139L20 127V105Z" fill="url(#ql-gold)"/>
+    <path d="M-20 118Q0 124 20 118M-20 124Q0 131 20 124M-22 131Q0 139 23 131M-29 154Q0 187 33 151M-30 166Q0 198 31 164M-35 206Q0 218 33 207" stroke-width="1.5"/>
+    <path d="M-32 195Q12 180 33 147L35 168Q16 196 -33 210Z" fill="url(#ql-gold)"/>
+    <path d="M-78 231C-153 222 -148 294 -98 304Q0 318 98 304C147 296 154 226 79 231Q0 250 -78 231Z" fill="url(#ql-robe)"/>
+    <path d="M-126 278Q-96 308 -42 291Q0 317 62 288Q115 302 130 269L118 295Q0 325 -112 300Z" fill="url(#tuong-lines)" stroke="none"/>
+    {[0,1,2,3,4].map(i=><path d={`M${-48-i*7} 244Q0 ${287+i*17} ${48+i*7} 244`} stroke={i%2?'#f5cb7c':'#674824'} stroke-width="1.65"/>)}
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      <path d="M40 145Q66 144 72 166L83 205Q60 207 49 227Q37 197 40 145Z" fill="url(#ql-gold)"/>
+      <path d="M47 175Q52 192 50 211M56 179Q71 185 75 199M61 172L71 182" stroke="#86542c" stroke-width="1.4"/>
+      <path d="M33 135Q25 167 40 217L50 193Q45 170 56 180Q65 191 63 169Q66 181 77 179L71 155Q66 137 33 135Z" fill="url(#ql-gold)"/>
+      <path d="M38 137Q33 166 40 192M49 140Q40 170 49 176M60 144Q53 155 61 171M62 196Q73 186 78 205"/>
+      <path d="M68 197C100 195 97 247 67 247L31 243L25 226Q56 222 68 197Z" fill="url(#ql-robe)"/>
+      {[0,1,2,3].map(n=><path d={`M${40+n*9} ${222-n*5}q-6 14 9 ${21+n*2}`} stroke="#f5cd83" stroke-width="1.4"/>)}
+      {[0,1,2,3].map(n=><path d={`M${79+n*13} ${234+n*3}q10 27 -27 68`} stroke={n%2?'#edc27b':'#644429'} stroke-width="1.8"/>)}
+      <path d="M29 77Q44 66 39 89L34 111Q29 118 26 103M31 98L36 82" fill="url(#ql-gold)"/>
+    </g>)}
+    <g transform="translate(0 237) scale(.38 .42)"><TayThien id="ql-hand" skin="#edc782" shade="#87532a"/></g>
+    <path d="M-31 73Q-31 39 0 43Q33 40 31 76C31 105 17 118 0 118Q-32 116 -31 73Z" fill="url(#ql-gold)"/>
+    <path d="M-31 81Q-37 45 -17 45Q-16 26 0 28Q18 27 18 45Q38 46 31 81Q30 58 0 63Q-29 59 -31 81Z" fill="#365449"/>
+    {[0,4,8,12].map(n=><path d={`M${n-30} ${62-n}q${30-n} -10 ${60-2*n} 0`} stroke="#c7aa68" stroke-width="1.2"/>)}
+    <path d="M-9 54L-6 50Q-9 44 -3 41L0 30L3 41Q9 44 6 50L9 54ZM-6 49H6M-4 41H4" fill="#ffe6a1" stroke-width="1.15"/>
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      <path d="M3 80Q12 66 25 76Q13 71 3 80ZM5 85Q13 88 24 81Q14 90 5 85Z" fill="#463022" stroke-width="1"/>
+      <path d="M7 81Q14 78 21 80M8 89Q14 91 19 87" stroke="#986037" stroke-width=".9"/>
+    </g>)}
+    <path d="M-3 82L-5 94Q-9 99 0 98Q9 99 5 94M-5 110Q0 112 5 110" stroke-width="1.3"/>
+    <path d="M-10 103Q-3 104 0 102Q4 104 10 103Q0 112 -10 103Z" fill="#995037" stroke-width="1"/>
+    <path d="M-7 105Q0 106 7 105M-17 97Q-13 102 -11 102M12 102Q15 101 17 97" stroke="#ffd694" stroke-width=".8"/>
+    <path d="M-25 76Q-15 68 -4 77M4 77Q15 68 25 76M-24 83Q-18 91 -9 89M9 89Q18 91 24 83" stroke="#f7d98f" stroke-width="1"/>
+  </g>
+</g>

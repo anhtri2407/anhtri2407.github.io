@@ -1,0 +1,126 @@
+---
+import CucDay from './CucDay.astro';
+import SongNho from './SongNho.astro';
+import Tre from './Tre.astro';
+import TayThien from './TayThien.astro';
+import VanHanh from './VanHanh.astro';
+
+interface Props { person: 'van-hanh' | 'minh-khong' | 'bac-ho' }
+const { person } = Astro.props;
+const positions = {
+  'van-hanh': [75, 58, 446, 429],
+  'minh-khong': [99, 55, 402, 458],
+  'bac-ho': [122, 7, 356, 503],
+};
+const [x,y,width,height] = positions[person];
+const cloud = `van-${person}`;
+---
+<svg id={`portrait-${person}`} viewBox="0 0 600 550" fill="none" stroke="#94632c" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <defs>
+    <path id={cloud} d="M-94 0Q-32 -4 -42 -13C-63 -37 -16 -36 -18 -15C-17 -55 35 -48 30 -24C66 -33 57 -9 43 -12Q42 -5 90 -2Q40 2 -94 0ZM-62 8H54M-37 -9Q-10 -5 -6 -20C0 -39 25 -30 17 -18C11 -10 4 -21 10 -21M22 -10Q36 -21 41 -16"/>
+  </defs>
+  {person!=='bac-ho' && <g stroke="#618677" stroke-width="1.5">
+    <path d="M16 478Q91 437 226 466T430 469Q514 457 581 482Q512 524 372 517T198 523Q78 531 16 478Z" stroke="none" fill="var(--nuoc)" opacity=".8"/>
+    <path d="M25 476Q76 468 138 475M454 467Q524 459 583 479M65 506L115 508M427 529Q484 527 540 531M39 493H74M492 487H576"/>
+    {[-1,1].map(k=><g transform={`translate(300 0) scale(${k} 1)`}>
+      <path d="M198 519Q236 524 269 518M225 537Q160 529 81 536M267 490Q232 489 226 495"/>
+    </g>)}
+  </g>}
+  {person==='van-hanh' && <>
+    <defs>
+      <linearGradient id="tieu-ridge" x2=".06" y2="1">
+        <stop stop-color="#a6c3b0"/><stop offset="1" stop-color="#e5e9d5"/>
+      </linearGradient>
+      <pattern id="tieu-ink" width="8" height="19" patternTransform="rotate(24)" patternUnits="userSpaceOnUse">
+        <path d="M1 -1V21M5 4L5 16" stroke="#608575" stroke-width=".9"/>
+      </pattern>
+    </defs>
+    <circle cx="315" cy="132" r="107" fill="#f4dfa7" stroke="#cb9857"/>
+    <circle cx="315" cy="132" r="100" stroke="#fff5d1" stroke-width="3"/>
+    <path d="M13 389Q41 372 61 269Q75 209 93 273Q132 110 159 182Q198 330 244 305L361 335Q404 310 449 219Q477 186 492 312Q522 218 559 381Q474 467 13 389" fill="url(#tieu-ridge)" stroke="none"/>
+    <path d="M33 383Q57 357 74 252L87 294Q71 351 33 383M91 327Q111 271 140 182Q135 256 126 270L112 304M493 337L515 277Q521 323 558 381Z" fill="url(#tieu-ink)" opacity=".58" stroke="none"/>
+    <path d="M421 287Q455 206 458 225M469 233Q476 259 475 277M505 303Q514 265 521 285M61 373Q89 351 96 309M113 284L138 200" stroke="#799b8c" stroke-width="1.7"/>
+    <path d="M29 389Q64 363 73 289M100 293Q119 234 126 203M154 195Q158 227 184 256M528 327L554 386M42 417H548" stroke="#699181" stroke-width="2"/>
+    <use href={`#${cloud}`} transform="translate(152 154)" fill="#fff7da" stroke-width="1.7"/>
+    <use href={`#${cloud}`} transform="translate(484 220) scale(.83)" fill="#fff7da" stroke-width="1.7"/>
+    <use href={`#${cloud}`} transform="translate(89 335) scale(.77 .54)" fill="#faf3de" stroke="#739d8a" stroke-width="1.7"/>
+    <use href={`#${cloud}`} transform="translate(520 364) scale(-.62 .49)" fill="#faf3de" stroke="#739d8a" stroke-width="1.7"/>
+    <path d="M75 487L91 466L438 461L516 473L527 499L448 485Z" fill="#65846a" stroke="#443c29" stroke-width="2.5"/>
+    <path d="M66 485L445 480L529 497L529 511L450 500L66 508Z" stroke="#493c25" fill="#cda355" stroke-width="2"/>
+    <g transform="translate(75 496) skewY(-.8) scale(.52 .48)" color="#704223"><CucDay count={8}/></g>
+    <g transform="translate(449 490) skewY(10) scale(.42 .39)" color="#704223"><CucDay count={2}/></g>
+  </>}
+  {person==='minh-khong' && <>
+    <ellipse cx="300" cy="308" rx="236" ry="208" fill="#224744" stroke="#a26831" stroke-width="3"/>
+    <ellipse cx="300" cy="308" rx="226" ry="200" stroke="#deaf56" stroke-width="2"/>
+    <g transform="translate(300 118)">
+      <circle r="108" fill="#a74531"/>
+      {Array.from({length:48},(_,i)=><path transform={`rotate(${i*7.5})`} d="M-7 -99Q-3 -110 0 -114Q4 -106 7 -99L0 -90Z" fill="#ecc362" stroke="#79381f" stroke-width="1.2"/>)}
+      <circle r="98" fill="#e2ad42" stroke="#f9dd85" stroke-width="3"/>
+      <circle r="91" stroke="#aa582e" stroke-width="1.8"/>
+      {Array.from({length:72},(_,i)=><path transform={`rotate(${i*5})`} d="M0 -86V-40" stroke="#ffdf86" stroke-width="1.5"/>)}
+    </g>
+    {[-1,1].map(k=><g transform={`translate(300 0) scale(${k} 1)`}>
+      <path d="M150 157Q225 221 212 307C205 365 115 369 128 305Q139 280 163 291Q180 304 161 321Q146 326 145 315Q145 307 152 309M150 197Q185 216 168 245Q157 260 143 250Q134 237 148 233Q158 234 153 243M172 269C138 272 120 249 124 230Q135 201 164 223" stroke="#cfa763" stroke-width="1.5"/>
+      <use href={`#${cloud}`} transform="translate(177 362) scale(.51)" stroke="#d9b566" stroke-width="2.4"/>
+      <use href={`#${cloud}`} transform="translate(171 179) scale(.96)" fill="#ead095" stroke="#9f5330" stroke-width="2"/>
+      <use href={`#${cloud}`} transform="translate(214 318) scale(.8)" fill="#98b79d" stroke="#345c50" stroke-width="2"/>
+      <path d="M207 406C269 371 179 302 229 260Q255 244 247 217M234 275Q272 282 270 240Q242 243 234 275M219 306Q181 293 187 255Q213 262 219 306Z" fill="#60947c" stroke="#dbaa50" stroke-width="2"/>
+      <path d="M248 235Q218 224 217 196L235 209Q232 189 243 176Q259 191 260 207L274 193Q280 221 248 235Z" fill="#c96045" stroke="#f3cf82" stroke-width="2"/>
+      <path d="M235 207Q240 226 248 233Q261 218 260 204" stroke="#ffd38e" stroke-width="2"/>
+    </g>)}
+    <path d="M101 466Q292 489 499 466L518 501Q292 543 82 501Z" fill="#9c3626" stroke-width="3"/>
+    {Array.from({length:17},(_,i)=><path transform={`translate(${100+25*i} ${507-0.2*(i-8)**2}) rotate(${i-8})`} d="M0 15Q-22 -5 -12 -15Q0 -10 12 -15Q21 -5 0 15ZM0 5L-3 -4L0 -9L3 -4Z" fill="#dfa951" stroke="#803e26" stroke-width="1.6"/>)}
+  </>}
+  {person==='bac-ho' && <>
+    <defs>
+      <linearGradient id="bd-silk">
+        <stop stop-color="#902919"/><stop offset=".26" stop-color="#cd4329"/><stop offset=".58" stop-color="#b83423"/><stop offset=".82" stop-color="#8a251c"/><stop offset="1" stop-color="#cb492a"/>
+      </linearGradient>
+      <linearGradient id="bd-wood" x2=".12" y2="1">
+        <stop stop-color="#56291d"/><stop offset=".24" stop-color="#a35329"/><stop offset=".74" stop-color="#834025"/><stop offset="1" stop-color="#522d1e"/>
+      </linearGradient>
+      <pattern id="bd-lines" width="91" height="14" patternUnits="userSpaceOnUse" stroke="#e4b764" stroke-width=".9">
+        <path d="M0 2Q22 -1 51 3T91 2M7 10Q36 5 58 10M66 12H86"/>
+      </pattern>
+    </defs>
+    <circle cx="316" cy="245" r="211" fill="#f4e9ce" stroke="none"/>
+    <path d="M48 88C121 36 188 126 266 75L263 220C193 259 108 171 48 231Z" fill="url(#bd-silk)" stroke="#7b2d21" stroke-width="2.4"/>
+    <path d="M54 92Q91 62 146 84M57 217Q95 193 133 205M192 98Q215 107 243 95M57 111L55 193" stroke="#f79a55" stroke-width="1.5"/>
+    <path d="M54 184Q79 105 86 77L60 85ZM212 97Q190 136 194 210L224 222Q207 155 212 97" fill="#721d17" stroke="none" opacity=".32"/>
+    <path d="M143 101L155 137L194 139L163 161L174 199L143 175L111 196L123 159L92 136L131 137Z" fill="#ffda63" stroke="#ffd782"/>
+    <path d="M44 65H51V431H44Z" fill="#a96a37" stroke="#63311d" stroke-width="2"/>
+    <path d="M47 74V421" stroke="#f3d087" stroke-width="2"/>
+    <circle cx="47" cy="60" r="8" fill="#ebbf69" stroke-width="2"/>
+    <Tre />
+  </>}
+  {person==='van-hanh' ? <g class="statue"><VanHanh/></g> : <image href={person==='bac-ho'?'/ba-dinh.webp':`/${person}.webp`} x={x} y={y} width={width} height={height}/>}
+  {person==='minh-khong' && <g transform="translate(299 397) scale(.52)" pointer-events="none" stroke="#562e1f" stroke-width="2">
+    <path d="M-106 -30Q-79 -58 -53 -37Q3 -22 55 -38Q72 -59 108 -27L133 15Q87 61 0 66Q-82 58 -91 48Z" fill="#9e3726"/>
+    <path d="M-105 -20Q-38 -45 0 -30Q55 -36 93 -40L109 3Q61 40 0 39Q-55 36 -96 21Z" fill="#c69448"/>
+    <g transform="translate(-45 -23) scale(.34 .32)" color="#753d20"><CucDay count={3}/></g>
+    <g transform="translate(-83 42) scale(.47 .53)" color="#f4bf64"><CucDay count={4}/></g>
+    <TayThien id="mk-hand" skin="#f6d5a8" shade="#bf8053"/>
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      <path d="M51 -37Q83 -65 107 -34L139 9L111 25Q87 -25 51 -37Z" fill="#d5a04c"/>
+      <path d="M64 -41Q92 -55 128 12M76 -28Q100 -17 114 16" stroke="#ffdf8b"/>
+    </g>)}
+  </g>}
+  {person==='bac-ho' && <g pointer-events="none" stroke="#603e28" stroke-width="2.5">
+    <path d="M96 414H504L492 514H108Z" fill="url(#bd-wood)"/>
+    <path d="M96 414H504L492 514H108Z" fill="url(#bd-lines)" opacity=".38"/>
+    <path d="M73 411H527V425L512 433H88L73 425ZM101 506H499L510 521H90Z" fill="url(#bd-wood)"/>
+    <path d="M78 418H522M90 428H511M109 512H492M124 443H476L469 498H131Z" stroke="#e0a957" stroke-width="2"/>
+    <path d="M135 450H465L461 491H139Z" fill="#324f44" stroke="#f0c675"/>
+    {[-1,1].map(k=><g transform={`translate(300 470) scale(${k} 1)`} color="#e9be70">
+      <svg x="40" y="-13" width="115" height="26"><SongNho /></svg>
+    </g>)}
+    <circle cx="300" cy="470" r="36" fill="#a33621" stroke="#e1b46a" stroke-width="3"/>
+    <circle cx="300" cy="470" r="31" stroke="#f8d48a" stroke-width="1"/>
+    <path d="M300 444L306 462H326L310 474L316 493L300 481L284 493L290 474L274 462H294Z" stroke="none" fill="#ffdb74"/>
+  </g>}
+  {person==='van-hanh' && <path d="M22 515Q75 510 131 517T292 517T492 515L578 516M123 525H244M303 530Q388 521 466 525" stroke="#577f6b" stroke-width="2"/>}
+</svg>
+<style>
+  svg:not(svg svg) { display:block; width:100%; }
+</style>

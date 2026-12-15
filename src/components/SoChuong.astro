@@ -1,0 +1,15 @@
+---
+interface Props { number: string }
+const { number } = Astro.props;
+---
+<span class="chapter-no" aria-hidden="true">{number}
+  <svg viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    {[-1,1].map(k=><g transform={`translate(60 0) scale(${k} 1)`}>
+      <path d="M0 30C24 36 22 9 36 14C46 18 36 26 33 21C32 18 36 18 36 20M20 22Q30 32 47 22L57 20Q40 31 30 30"/>
+      <path d="M0 30Q12 8 25 10Q20 29 0 30ZM0 31Q15 24 23 32Q11 38 0 31Z" fill="#efd6a2"/>
+      <path d="M8 26L19 17M31 11Q35 6 43 10Q37 15 31 11Z"/>
+    </g>)}
+    <path d="M60 30C49 20 54 13 60 3Q74 20 60 30Z" fill="var(--son-ta)"/>
+    <path d="M60 12V24" stroke="#fce4a9"/>
+  </svg>
+</span>

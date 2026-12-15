@@ -1,0 +1,182 @@
+---
+import DongNuoc from './DongNuoc.astro';
+import SoChuong from './SoChuong.astro';
+import CucDay from './CucDay.astro';
+import KhungTranh from './KhungTranh.astro';
+import MaiVang from './MaiVang.astro';
+import engraving from '../lib/nghe-khac.svg?raw';
+
+// Keep the proof still and isolate its SVG paint servers from the living mascot.
+const proof = engraving.replace('</style>', '.ban-khac * { animation:none !important }</style>');
+const print = `data:image/svg+xml,${encodeURIComponent(proof)}`;
+const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
+---
+
+<section class="chapter" id="xuong-nho" aria-labelledby="h-workshop">
+  <DongNuoc reverse end />
+  <SoChuong number="04" />
+  <div>
+    <header class="chapter-head"><h2 id="h-workshop">Xưởng nhỏ</h2></header>
+    <p>Mình là Anh Trí, sinh năm Bính Tuất 2006. Khi chọn một linh vật ngồi đón khách ở đầu trang, mình nghĩ đến con Nghê vẫn ngồi chầu bên cổng đình.</p>
+    <p>Trên bàn là hai thứ mình làm cho căn nhà này. Một bên là Nghê, vẽ bằng những đường cong SVG. Bên kia là Alvis, bộ chữ bạn vừa đọc suốt dọc đường.</p>
+    {titles.map((title,i)=><button class="open-work" aria-haspopup="dialog" aria-controls={i?'in-alvis':'van-nghe'}>{title} →</button>)}
+    <KhungTranh group="Xưởng nhỏ" id="van-nghe" index={0} titles={titles} era="Từ mặt ván đến trang in">
+      <svg slot="art" viewBox="0 0 500 290" stroke="#65361e" stroke-width="2" fill="none">
+        <use href="#work-block" x="16" y="15"/>
+        <image href={print} x="231" y="10" width="262" height="262"/>
+      </svg>
+      <p>Thử nhìn chiếc đuôi. Ở đầu trang, đuôi Nghê bên trái. Trên ván, đuôi lại bên phải. Nếu úp giấy lên mặt ván rồi nhấc ra, hình in sẽ trở về đúng chiều.</p>
+      <p>Trên trang này, tấm ván và bản in dùng chung một hình SVG. Để có mặt ván, mình lật ngang hình rồi nhuộm nó theo màu gỗ. Hai bản vì thế khớp nhau đến từng lọn lông.</p>
+      <p>Ở hồ sen, Nghê vẫn ngồi chầu. Bấm một lần, Nghê chỉ mở miệng sủa một tiếng. Muốn nhìn cả phía sau chiếc đuôi, bạn có thể xoay bản tượng.</p>
+      <a href="/khuyen-nghe/">Xoay thử tượng Nghê →</a>
+    </KhungTranh>
+    <KhungTranh group="Xưởng nhỏ" id="in-alvis" index={1} titles={titles} era="Một ngòi bút, những thanh điệu">
+      <svg slot="art" viewBox="-25 -20 232 248" stroke="#65361e" stroke-width="2" fill="none" class="sheet">
+        <use href="#work-sheet"/>
+      </svg>
+      <p>Mình bắt đầu mỗi chữ bằng một đường xương, rồi cho một ngòi bút hình bầu dục đi dọc theo đường ấy. Cùng một ngòi bút, đổi hướng đi là nét chuyển từ thanh sang đậm.</p>
+      <p>Mình viết phần dựng nét bằng Python. Ở mỗi điểm trên đường xương, chương trình đặt một dấu ngòi bút, nối hai dấu kề nhau rồi gộp những mảng chồng lấn thành viền chữ.</p>
+      <p class="proof">a ă ắ ằ ẳ ẵ ặ</p>
+      <p>Nhìn chữ “ắ” trong “nét khắc”: dấu sắc phải nằm trên dấu trăng mà vẫn còn một khoảng sáng ở giữa. Đó là lý do mình thử cả những hàng chữ như thế này.</p>
+      <label for="type-proof">Thử một dòng chữ của bạn</label>
+      <input id="type-proof" value="Nắng trên bờ tre" maxlength="60" />
+    </KhungTranh>
+  </div>
+  <svg class="desk" viewBox="0 0 600 500" fill="none" stroke="#3c402d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Bàn gỗ bên sông, trên có ván khắc Nghê và tờ in thử Alvis">
+    <defs>
+      <path id="work-leaf" d="M0 0Q19 -32 72 -23Q37 -20 0 0Z" fill="#739477" stroke="#3e6956" stroke-width="1.6"/>
+      <g id="work-brush">
+        <path d="M-4 100L-5 1Q0 -5 5 1L4 100Z" fill="#d3984b"/>
+        <path d="M-5 12H5M-5 16H5M-5 20H5M-1 32V91" stroke="#784622" stroke-width="1.5"/>
+        <path d="M-5 1V-11H5V1Z" fill="#9e4227"/>
+        <path d="M-5 -11C-14 -24 2 -29 -2 -45Q12 -23 5 -11Z" fill="#faf0cc"/>
+        <path d="M-6 -23Q-1 -30 -2 -45Q6 -31 6 -25L1 -28L1 -23Z" fill="#374132"/>
+      </g>
+      <pattern id="wood-cut" width="174" height="63" patternUnits="userSpaceOnUse" patternTransform="rotate(3)">
+        <path d="M0 4Q40 0 95 6T174 4M0 12C32 8 51 26 85 16S135 10 168 12M0 24Q31 16 46 25T95 23Q130 15 174 24M3 33Q46 27 81 35T166 32M0 43C48 42 69 48 99 43S131 39 174 43M30 52Q69 58 144 48M4 58H18M104 59H158" stroke="#733e25" stroke-width="1.35"/>
+        <path d="M52 24Q65 34 83 22Q68 27 52 24M16 6L47 8M117 14Q131 11 149 16M11 47L49 48M98 37L136 34" stroke-width="1.2"/>
+      </pattern>
+      <pattern id="hien-brick" width="152" height="64" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .04 -.28 1 0 0)">
+        <path d="M0 1H152M0 32H152M28 0V32M105 32V64" stroke="#ac6846" stroke-width="1.7"/>
+        <path d="M4 5H23M32 5H92M98 35H41M144 35H110" stroke="#fff0c7" stroke-width="2.2"/>
+        <path d="M7 23L35 25M48 11L65 10M79 56L96 54M129 20H141M116 49L129 48" stroke="#ac6846" stroke-width="1"/>
+      </pattern>
+      <path id="hien" d="M-22 324L63 170L165 178L479 196L556 257L613 422L537 461L183 449L4 427Z"/>
+      <g id="hien-truc" stroke="#46684c" stroke-width="1.7">
+        <path d="M-7 0Q-2 -31 -6 -69H6Q3 -34 7 0Z" fill="#8da36a"/>
+        <path d="M-8 -68Q-3 -64 8 -69L7 -73L-7 -72Z" fill="#d1c584"/>
+        <path d="M-3 -9L-3 -44M-3 -53L-4 -63" stroke="#f0de97"/>
+      </g>
+    </defs>
+    <g stroke-width="1.8" stroke="#8d7848">
+      <path d="M-35 321Q-1 278 14 190Q12 151 63 135Q134 121 208 142T409 168Q513 165 535 208T617 368L609 437Q553 491 420 477L115 460Q-32 451 -35 321Z" fill="#dbcd9d"/>
+      <path d="M-16 356Q-31 254 23 173M34 159Q65 123 151 141M502 185Q526 198 533 230M430 483Q541 498 611 443" stroke="#658260"/>
+      <path d="M-20 412L540 436L611 398L613 438L537 478L4 443Z" fill="#b97f59"/>
+      <path d="M5 437L536 472L600 437M67 427L66 445M212 446V455M390 455L388 468M536 451V476M581 434V454"/>
+      <use href="#hien" fill="#ecc99f"/>
+      <use href="#hien" fill="url(#hien-brick)"/>
+      <path d="M-6 387L73 353L567 345L602 396L514 440L77 435Z" fill="#66442e" opacity=".27" stroke="none"/>
+      <path d="M-26 320L31 309L87 361L68 349Q24 357 -7 340Q22 339 62 344L18 326L-12 330M137 418Q195 420 228 442L139 425L110 417M282 450Q243 426 206 426Q256 426 282 450" opacity=".25" fill="#5b6139" stroke="none"/>
+    </g>
+    <g transform="translate(25 212) rotate(-8)">
+      <use href="#hien-truc"/><use href="#hien-truc" y="-72"/><use href="#hien-truc" y="-144"/>
+      <path d="M0 -215Q35 -205 55 -221M0 -212Q-17 -246 -39 -249" stroke="#476044" stroke-width="2"/>
+      <use href="#work-leaf" transform="translate(6 -214) rotate(-27) scale(.75)"/>
+      <use href="#work-leaf" transform="translate(37 -215) rotate(48) scale(.64)"/>
+      <use href="#work-leaf" transform="translate(-15 -235) rotate(195) scale(.65)"/>
+      <path d="M-10 -71Q-54 -83 -52 -134Q-21 -112 -10 -71M-6 -72Q-32 -66 -43 -28Q-18 -39 -6 -72" fill="#557e58" stroke="#476044" stroke-width="1.5"/>
+    </g>
+    <g stroke="#546c42" stroke-width="1.8">
+      <path d="M0 224Q-2 171 13 151Q19 187 25 220Z" fill="#b99b54"/>
+      <path d="M1 223Q4 201 25 193L26 223M2 201L4 178Q19 184 20 197M6 180L18 168L16 189" fill="var(--luc-non)"/>
+      <path d="M-18 222Q30 215 51 222M19 219Q32 186 54 180Q34 200 19 219M3 220Q-24 191 -31 185Q-11 187 3 220" fill="#759568"/>
+      <path d="M552 230Q543 198 557 176Q559 194 552 230M553 231Q569 193 586 194Q566 210 553 231" fill="var(--men-ngoc)"/>
+    </g>
+    <g stroke="#577e67" stroke-width="2">
+      <path d="M67 256Q103 160 87 35M92 135Q110 82 180 57M91 86Q66 61 34 68"/>
+      {[[88,44,-56],[87,49,-130],[91,81,-42],[61,68,168],[55,68,135],[108,103,32],[144,75,-34],[160,67,21],[174,61,52],[88,149,210],[89,142,144]].map(([x,y,r]) =>
+        <use href="#work-leaf" transform={`translate(${x} ${y}) rotate(${r})`}/>)}
+      <path d="M71 483Q171 473 305 488M133 494H199M381 495Q472 499 537 489"/>
+    </g>
+    <path d="M64 371L72 426L108 429L119 395Q123 382 157 383L436 396Q477 395 482 431L517 429L535 380Z" fill="#955634"/>
+    <path d="M80 393L84 423M95 394L94 415M501 404L498 425M508 402V418" stroke="#e5ac66"/>
+    <path d="M30 364L39 391Q194 388 537 407L577 383L578 354Z" fill="#b67240"/>
+    <path d="M40 376L536 395L575 369M41 383L534 401" stroke="#663b2b"/>
+    <g transform="translate(51 379) skewY(2.15) scale(.45 .32)" color="#f7cd85"><CucDay count={12}/></g>
+    <path d="M30 364L104 176L496 166L578 354L537 385Z" fill="#e7b775"/>
+    <path d="M30 364L104 176L496 166L578 354L537 385Z" fill="url(#wood-cut)" opacity=".38"/>
+    <path d="M49 351Q192 349 285 362T539 372M59 328Q87 333 131 332M461 185Q482 181 498 184M117 191L305 188" stroke="#8b502c" stroke-width="1.6"/>
+    <MaiVang />
+    <g transform="translate(440 121)">
+      <use href="#work-brush" transform="rotate(-24)"/>
+      <use href="#work-brush" transform="translate(24 -22) rotate(-4)"/>
+      <use href="#work-brush" transform="translate(63 4) rotate(23)"/>
+      <path d="M-17 9Q20 20 64 7L55 95Q16 108 -8 95Z" fill="var(--men-ngoc)"/>
+      <path d="M-18 8Q11 19 65 7L64 16Q30 28 -17 17ZM-9 87Q19 98 56 86L55 96Q22 109 -8 95Z" fill="#d4d9aa"/>
+      {[-3,15,34,51].map(x=><path transform={`translate(${x} 57)`} d="M0 27Q-14 13 0 -21Q14 11 0 27ZM0 24V-8" fill="#b0c59b" stroke-width="1.5"/>)}
+    </g>
+    <a href="#in-alvis" aria-label="Xem tờ in thử chữ Alvis">
+      <g transform="matrix(.94 -.09 .17 .95 289 130)">
+        <g id="work-sheet">
+        <path d="M1 13L179 5L192 199L0 209Z" fill="#dbbf86"/>
+        <path d="M-5 3Q70 -1 181 0L183 181Q176 191 165 198L-7 195Z" fill="#fff4d5"/>
+        <path d="M8 14H170V177H8ZM18 96H162M21 145H159" stroke="#bd884b" stroke-width="1.5"/>
+        <path d="M166 197L164 179L183 181Z" fill="#e4c383"/>
+        <g fill="#263e32" stroke="none" text-anchor="middle">
+          <text x="95" y="82" font-size="52">Alvis</text>
+          <text x="89" y="132" font-size="30">Nét khắc</text>
+          <text x="84" y="168" font-size="19">ă  â  ê  ô  ơ  ư</text>
+        </g>
+        </g>
+      </g>
+    </a>
+    <a href="#van-nghe" aria-label="Xem bản khắc Khuyển Nghê">
+      <g transform="matrix(.98 .07 -.16 .94 114 95)">
+        <g id="work-block">
+        <path d="M0 0L205 0L219 13L219 246L207 256H2L-3 244Z" fill="#98522f"/>
+        <path d="M0 0H207V242L0 244Z" fill="#bd753d"/>
+        <path d="M8 8H199V235H8Z" fill="#f2c87e"/>
+        <path d="M13 13H194V230H13Z" fill="url(#wood-cut)" stroke="#864829"/>
+        <image href={print} width="260" height="260" transform="translate(236 -10) scale(-1 1)" style="filter:sepia(1) contrast(1.3) brightness(.83);pointer-events:none"/>
+        <path d="M212 35V214M14 249H94M114 250H187" stroke="#65361e" stroke-width="1.5"/>
+        </g>
+      </g>
+    </a>
+    <g transform="translate(519 316) rotate(-23)" stroke-width="1.3">
+      <ellipse rx="13" ry="4" cy="3" fill="#9d5d30" opacity=".36" stroke="none"/>
+      <path d="M-12 1Q-5 -9 4 -8Q11 -9 11 -4Q16 3 9 5Q2 8 -12 1Z" fill="url(#mai-petal)" stroke="#a25b22"/>
+      <path d="M-8 1Q-1 -4 6 -4" stroke="#fff2aa"/>
+    </g>
+    <g transform="translate(390 350) rotate(-7)">
+      <path d="M-93 0L-47 -7L-25 -6V5L-45 6Z" fill="#d1c6a5"/>
+      <path d="M-31 -7L-14 -9Q36 -7 94 -13Q110 -5 96 9Q25 4 -14 8L-31 6Z" fill="#a5462a"/>
+      <path d="M-31 -7L-11 -9V8L-31 6Z" fill="#e4ac58"/>
+      <path d="M-25 -6V6M-19 -7V6M1 -2L71 -6" stroke="#633720"/>
+    </g>
+    <path d="M177 356C159 350 159 366 175 363S193 344 213 354Q218 362 206 361Q210 351 187 364Q168 375 162 362M225 348L242 353L234 355Z" fill="#ffdc93" stroke="#8b512e" stroke-width="1.7"/>
+  </svg>
+  <a class="return" href="#top-pond">Về lại hồ sen ↑</a>
+</section>
+
+<style>
+  .desk { grid-area:1 / 1 / 3; width:112%; margin-left:-6%; align-self:center; font:300 1em var(--display); overflow:visible; }
+  .desk a { cursor:pointer; text-decoration:none; }
+  .desk text { text-decoration:none; }
+  .desk a:focus-visible { outline:2px solid #a5462a; }
+  p { color:#354739; font:400 17px/1.65 var(--sans); margin:0 0 1em; }
+  .open-work { display:block; background:none; color:#356250; font:500 16px var(--sans); border:none; padding:12px 0; cursor:pointer; }
+  .open-work:hover { color:var(--son-ta); }
+  .return { grid-area:3 / 1 / 4 / -1; justify-self:center; padding:14px; color:var(--son-ta); text-underline-offset:5px; }
+  @media(prefers-reduced-motion:no-preference) {
+    .desk use[href="#work-leaf"] { transform-box:fill-box; transform-origin:left center; animation:rustle 11s ease-in-out infinite; }
+    .desk use:nth-child(odd) { animation-delay:-1.4s; }
+    @keyframes rustle { 0%,40%,100% {rotate:0deg} 64% {rotate:3deg} }
+  }
+  .sheet { font:300 1em var(--display); }
+  p.proof, input { font:300 clamp(30px,3vw,44px)/1.5 var(--display); margin-bottom:12px; }
+  input { display:block; width:100%; min-width:0; color:inherit; background:transparent; border:0; border-bottom:1px solid #577e67; }
+  @media(max-width:760px) {
+    .desk { grid-area:3 / 1; width:103%; margin:20px 0 0 -1.5%; }
+    .return { grid-row:4; }
+  }
+</style>

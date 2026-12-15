@@ -7,9 +7,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  home?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, home = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ const { title, description } = Astro.props;
   <head>
     <BaseHead title={title} description={description} />
   </head>
-  <body>
+  <body class:list={{ home }}>
     <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
     <Header />
     <main id="main">

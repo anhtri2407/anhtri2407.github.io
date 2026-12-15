@@ -1,0 +1,161 @@
+---
+import SongNho from './SongNho.astro';
+
+const verses = [
+  ['碧浸仙山徹底清，', 'Bích tẩm tiên sơn triệt để thanh,', 'Núi tiên biển biếc nước trong xanh'],
+  ['巨鰲戴得玉壺生。', 'Cự ngao đới đắc ngọc hồ sinh.', 'Rùa lớn đội lên non nước thành.'],
+  ['到頭石有補天力，', 'Đáo đầu thạch hữu bổ thiên lực,', 'Đầu ngẩng trời dư sức vá đá,'],
+  ['著腳潮無卷地聲。', 'Trước cước trào vô quyển địa thanh.', 'Dầm chân đất sóng vỗ an lành.'],
+  ['萬里東溟歸把握，', 'Vạn lý Đông minh quy bả ác,', 'Biển Đông vạn dặm giăng tay giữ,'],
+  ['億年南極奠隆平。', 'Ức niên Nam cực điện long bình.', 'Đất Việt muôn năm vững trị bình,'],
+  ['我今欲展扶危力，', 'Ngã kim dục triển phù nguy lực,', 'Chí những phù nguy xin gắng sức,'],
+  ['挽卻關河舊帝城。', 'Vãn khước quan hà cựu đế thành.', 'Cõi bờ xưa cũ tổ tiên mình.'],
+];
+---
+<div class="epigraph">
+  <blockquote cite="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html">
+    {verses[4][2]}<br/>{verses[5][2].replace(/,$/,'.')}
+  </blockquote>
+  <button type="button" aria-haspopup="dialog" aria-controls="cu-ngao-doi-son" aria-label="Đọc Cự ngao đới sơn của Nguyễn Bỉnh Khiêm">
+    <cite>Cự ngao đới sơn</cite>, Nguyễn Bỉnh Khiêm
+  </button>
+</div>
+<dialog id="cu-ngao-doi-son" aria-labelledby="ten-tho">
+<form method="dialog"><button aria-label="Đóng bài thơ">×</button></form>
+<article>
+  <svg class="sea" viewBox="0 0 600 510" role="img" aria-label="Cự ngao đội núi tiên giữa sóng biển, phía sau là mặt trời son" stroke="#304d42" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <defs>
+      <linearGradient id="ngao-jade" x2=".25" y2="1">
+        <stop stop-color="#bed09a"/><stop offset=".54" stop-color="#729e7d"/><stop offset="1" stop-color="#285855"/>
+      </linearGradient>
+      <linearGradient id="ngao-gold" x2=".3" y2="1">
+        <stop stop-color="#ffdf91"/><stop offset="1" stop-color="#bb7939"/>
+      </linearGradient>
+      <pattern id="ngao-hatch" patternUnits="userSpaceOnUse" width="10" height="24" patternTransform="rotate(31)">
+        <path d="M1 -1V25M6 4V20" stroke-width="1.3" opacity=".66"/>
+      </pattern>
+      <g id="ngao-wave" fill="#83aea0">
+        <path d="M-86 0C-42 -1 -28 -14 -18 -38C-3 -75 42 -67 36 -42Q21 -57 14 -35C9 -15 40 -2 81 0Z"/>
+        <path d="M-65 -4Q-30 -6 -12 -39Q2 -64 23 -55M-40 -4Q-16 -13 -6 -34Q6 -56 21 -50M-23 -4Q-1 -16 1 -29Q4 -8 42 -4" stroke="#f8eac2" stroke-width="2.6"/>
+      </g>
+      <g id="ngao-cloud" stroke="#a9773e" fill="#fff4d5" stroke-width="2.4">
+        <path d="M-95 0Q-25 -5 -41 -11C-69 -33 -26 -46 -20 -20C-18 -60 44 -46 30 -17C57 -32 66 -9 48 -8Q57 -3 99 -1Z"/>
+        <path d="M-59 8H57M-31 -9Q-12 -8 -5 -23C6 -44 27 -19 12 -17Q3 -18 11 -24M22 -9Q32 -20 46 -14"/>
+      </g>
+    </defs>
+    <circle cx="382" cy="147" r="107" fill="#cf6140" stroke="none"/>
+    <circle cx="382" cy="147" r="114" stroke="#c69147" stroke-width="1.4"/>
+    <use href="#ngao-cloud" transform="translate(449 119) scale(.94)"/>
+    <use href="#ngao-cloud" transform="translate(174 155) scale(-.8 .8)"/>
+    <path d="M77 324Q132 273 167 221Q188 193 218 242Q288 178 334 220Q369 115 393 159Q443 265 526 311Z" fill="var(--lam-khoi)" stroke="none"/>
+    <path d="M163 311C206 275 207 196 251 183Q266 166 282 102Q307 9 337 113L380 219Q414 172 434 231L487 315Z" fill="url(#ngao-jade)"/>
+    <path d="M185 295Q224 270 249 196L228 274L197 307M251 274Q293 204 308 98Q306 214 333 262L302 228L287 270M396 228L412 209L459 300Z" fill="url(#ngao-hatch)" stroke="none"/>
+    <path d="M205 290L236 241M241 243L248 221M267 192Q294 153 295 107M316 117Q328 178 352 202M325 161L333 199M380 219L395 257M413 219L431 268" stroke-width="2" stroke="#e1ce85"/>
+    <use href="#ngao-cloud" transform="translate(233 245) scale(.95 .79)"/>
+    <use href="#ngao-cloud" transform="translate(452 264) scale(.69)"/>
+    <path d="M33 371Q105 350 276 367T569 363Q537 454 301 459Q110 453 33 371Z" fill="var(--lam-khoi)" stroke="none"/>
+    <use href="#ngao-wave" transform="translate(502 368) scale(-.95 .95)"/>
+    <path d="M226 341C131 332 149 266 78 282Q38 291 36 325Q65 368 114 353Q157 351 203 397L369 424L492 374Z" fill="url(#ngao-gold)"/>
+    <path d="M190 361Q127 327 103 338Q66 344 36 325Q34 298 75 282Q128 261 157 311L204 336Z" fill="url(#ngao-jade)"/>
+    <path d="M37 324Q61 317 79 331Q109 345 117 318M44 311L53 307M70 296Q91 281 114 300M122 306L139 325L130 333L117 327M132 298L122 306M151 319L139 325M154 347L164 331M141 342L149 332M110 353L112 343"/>
+    <path d="M70 307Q86 288 106 305Q87 329 70 307Z" fill="#fae9a2"/>
+    <circle cx="86" cy="307" r="8" fill="#392a20"/><circle cx="83" cy="304" r="2.6" fill="white" stroke="none"/>
+    <path d="M159 346C217 228 422 229 508 367Q343 419 159 346Z" fill="#356054"/>
+    <path d="M159 346C217 228 422 229 508 367Q343 419 159 346Z" fill="url(#ngao-hatch)"/>
+    <g stroke="#e7b966" stroke-width="3">
+      <path d="M176 344Q269 210 453 325L487 359Q327 396 176 344ZM220 300L247 325L232 359M247 325L305 301L313 271M305 301L347 336L412 315L405 296M347 336L334 373M412 315L455 367"/>
+      <path d="M256 332L302 310L335 339L322 366L246 357ZM264 336L301 319L325 341L312 359L256 352ZM360 341L408 324L441 365L344 370Z" stroke-width="1.6"/>
+    </g>
+    <path d="M158 337Q305 396 510 355L515 369Q314 418 152 351Z" fill="url(#ngao-gold)"/>
+    <path d="M205 365C146 363 122 406 96 441C171 421 247 439 271 382M405 388Q442 434 536 423Q491 402 477 376Z" fill="url(#ngao-jade)"/>
+    <path d="M117 428Q171 385 227 382M148 409L169 416L194 394L183 381M199 395L216 405L235 388M434 393L456 408L475 399M455 407L461 390" stroke="#ecce85"/>
+    <use href="#ngao-wave" transform="translate(94 403) scale(.77)"/>
+    <use href="#ngao-wave" transform="translate(442 439) scale(-.8 .75)"/>
+    <use href="#ngao-wave" transform="translate(280 446) scale(1.1 .87)"/>
+    <path d="M30 421Q48 415 83 420M58 446H174M467 386H577M108 461Q213 452 301 462T534 451M203 477H405" stroke="#548878" stroke-width="2"/>
+    <svg x="210" y="478" width="180" height="25" color="#927043"><SongNho count={7}/></svg>
+  </svg>
+  <div class="verse">
+    <p class="author">Nguyễn Bỉnh Khiêm (1491 đến 1585)</p>
+    <h3 id="ten-tho">Cự ngao đới sơn</h3>
+    <cite>Bạch Vân am thi tập</cite>
+    <blockquote cite="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html">
+      {verses.map(([, ,line])=><span>{line}</span>)}
+    </blockquote>
+    <a href="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html" target="_blank" rel="noreferrer">Bản tạm dịch đăng trên VietNamNet ↗</a>
+    <details>
+      <summary>Đọc chữ Hán và phiên âm</summary>
+      <p lang="lzh">巨鰲戴山</p>
+      {verses.map(([han,reading])=><p><span lang="lzh">{han}</span>{reading}</p>)}
+      <a href="https://www.thivien.net/Nguyễn-Bỉnh-Khiêm/Cự-ngao-đới-sơn/poem-eTnr-ODu5WIVqNtr-EtTYA" target="_blank" rel="noreferrer">Đối chiếu nguyên tác trên Thi Viện ↗</a>
+    </details>
+  </div>
+</article>
+</dialog>
+<script>
+  const poem = document.querySelector<HTMLDialogElement>('#cu-ngao-doi-son')!;
+  const open = document.querySelector<HTMLButtonElement>('[aria-controls="cu-ngao-doi-son"]')!;
+  function readPoem() {
+    poem.showModal();
+    poem.scrollTop = 0;
+  }
+  open.onclick = readPoem;
+  poem.onclose = () => {
+    poem.querySelector('details')!.open = false;
+    if (location.hash === '#cu-ngao-doi-son') history.replaceState(null,'',location.pathname+location.search);
+    open.focus({preventScroll:true});
+  };
+  poem.onclick = e => {
+    if (e.target !== poem) return;
+    const r = poem.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) poem.close();
+  };
+  function followLink() {
+    if (location.hash === '#cu-ngao-doi-son') readPoem();
+  }
+  window.addEventListener('hashchange',followLink);
+  followLink();
+</script>
+<style>
+  @font-face {
+    font-family:Iansui;
+    src:url('/fonts/iansui-cu-ngao.woff2') format('woff2');
+    font-display:swap;
+  }
+  .epigraph blockquote {
+    margin:0;
+    font:400 clamp(16px,min(2vw,3.4svh),30px)/1.45 var(--sans);
+    color:#304b40;
+  }
+  button { border:none; background:none; color:#8d3b25; cursor:pointer; padding:0; min-height:44px; font:400 14px var(--sans); }
+  .epigraph cite { color:inherit; font-size:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-color:#b48658; }
+  .epigraph button:hover cite { text-decoration-color:currentColor; }
+  @media(max-aspect-ratio:1/1) {
+    .epigraph blockquote { font-size:min(4.65vw,2.85svh,24px); }
+    .epigraph button { font-size:clamp(12px,3.35vw,15px); }
+  }
+  dialog { padding:0 clamp(16px,4vw,52px) 30px; color:var(--ink); background:var(--paper); width:min(94vw,1150px); max-height:92svh; border:none; overscroll-behavior:contain; }
+  dialog::backdrop { background:#112d28ca; }
+  :global(html:has(#cu-ngao-doi-son[open])) { overflow:hidden; }
+  form { margin:0; position:sticky; top:0; background:var(--paper); text-align:right; }
+  form button { font-size:30px; width:44px; }
+  article { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; padding-bottom:16px; }
+  .sea { width:100%; }
+  .verse { min-width:0; }
+  .author { color:var(--son-ta); margin:0; font-size:15px; }
+  h3 { font:300 clamp(32px,3.4vw,46px)/1.15 var(--display); margin:9px 0 5px; }
+  cite { color:#576550; font-size:16px; }
+  blockquote { margin:22px 0 15px; color:var(--ink); font:400 clamp(16px,1.54vw,20px)/1.65 var(--sans); padding:0; border:none; }
+  span { display:block; }
+  blockquote span:nth-child(5), blockquote span:nth-child(6) { color:#963d28; font-weight:500; }
+  a, summary { color:#356250; font-size:15px; text-decoration-color:var(--vang-dat); text-underline-offset:4px; }
+  summary { padding:14px 0; cursor:pointer; }
+  summary::marker { color:var(--son-ta); }
+  details p { line-height:1.6; margin:0 0 12px; }
+  details [lang="lzh"] { font-family:Iansui,serif; color:#8c3b27; font-size:20px; letter-spacing:.08em; }
+  @media(max-width:810px) {
+    article { grid-template-columns:100%; gap:12px; padding:24px 0; text-align:center; }
+    .sea { max-width:395px; margin:auto; }
+    blockquote { font-size:clamp(14px,4.4vw,18px); }
+  }
+</style>

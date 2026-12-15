@@ -1,0 +1,110 @@
+---
+import SongNho from './SongNho.astro';
+---
+<div class="player" hidden role="group" aria-label="Điều khiển bản đọc">
+  <button type="button" class="play" aria-controls="declaration" aria-label="Phát Tuyên ngôn Độc lập">
+    <svg viewBox="0 0 52 52" aria-hidden="true">
+      <circle cx="26" cy="26" r="25" fill="var(--son-ta)"/>
+      <circle cx="26" cy="26" r="21" fill="none" stroke="#ffdc99"/>
+      <path class="triangle" d="M20 15L37 26L20 37Z" fill="#fff1c0"/>
+      <path class="bars" d="M21 16V36M31 16V36" stroke="#fff1c0" stroke-width="5"/>
+    </svg>
+  </button>
+  <div class="timeline">
+    <div class="track">
+      <div class="waves"><SongNho count={13}/></div>
+      <div class="waves elapsed"><SongNho count={13}/></div>
+      <input type="range" min="0" max="416" step="1" value="0" aria-label="Tua bản đọc" />
+    </div>
+    <div class="times"><span>0:00</span><span>6:56</span></div>
+  </div>
+  <button type="button" class="volume" aria-label="Tắt tiếng">
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 11H8L15 5V25L8 19H3Z"/>
+      <path class="tone" d="M19 10Q24 15 19 20M23 6Q31 15 23 24"/>
+      <path class="silent" d="M20 12L27 19M27 12L20 19"/>
+    </svg>
+  </button>
+  <input class="voice-level" type="range" min="0" max="100" value="50" aria-label="Âm lượng bản đọc" />
+</div>
+<p hidden role="status" id="play-error">Chưa phát được bản thu. Bạn có thể nghe tại nguồn bên dưới.</p>
+<script>
+  const speech = document.querySelector<HTMLAudioElement>('#declaration')!;
+  // Leave headroom for the archive recording's intersample peaks.
+  const level = document.querySelector<HTMLInputElement>('#ba-dinh .voice-level')!;
+  function setLevel() {
+    speech.volume = .74 * (level.valueAsNumber / 100) ** 2;
+    speech.muted = !level.valueAsNumber;
+  }
+  level.oninput = setLevel;
+  setLevel();
+  const player = document.querySelector<HTMLElement>('#ba-dinh .player')!;
+  const play = player.querySelector<HTMLButtonElement>('.play')!;
+  const volume = player.querySelector<HTMLButtonElement>('.volume')!;
+  const range = player.querySelector<HTMLInputElement>('.track input')!;
+  const [now, total] = player.querySelectorAll('.times span');
+  const error = document.getElementById('play-error')!;
+  const clock = (seconds:number) => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+  function progress() {
+    const duration = Number.isFinite(speech.duration) ? speech.duration : 416;
+    const time = speech.ended ? Math.round(duration) : Math.floor(speech.currentTime);
+    range.max = String(Math.round(duration));
+    range.value = String(time);
+    now.textContent = clock(time);
+    total.textContent = clock(Math.round(duration));
+    range.setAttribute('aria-valuetext',`${now.textContent} / ${total.textContent}`);
+    player.style.setProperty('--progress',`${100*range.valueAsNumber/Number(range.max)}%`);
+  }
+  const sync = () => {
+    const label = speech.paused ? 'Nghe Bác Hồ đọc Tuyên ngôn Độc lập' : 'Tạm dừng Tuyên ngôn Độc lập';
+    play.setAttribute('aria-label',label);
+    player.classList.toggle('playing',!speech.paused);
+  };
+  play.onclick = () => {
+    if (!speech.paused) return speech.pause();
+    error.hidden = true;
+    speech.play().catch(e => { if (e.name !== 'AbortError') error.hidden = false; });
+  };
+  speech.onplay = speech.onpause = sync;
+  speech.onloadedmetadata = speech.ontimeupdate = speech.onended = progress;
+  speech.onerror = () => { error.hidden = false; sync(); };
+  range.oninput = () => {
+    speech.currentTime = range.valueAsNumber;
+    progress();
+  };
+  volume.onclick = () => {
+    if (level.valueAsNumber) speech.muted = !speech.muted;
+    else { level.value = '50'; setLevel(); }
+  };
+  speech.onvolumechange = () => {
+    player.classList.toggle('muted',speech.muted);
+    volume.setAttribute('aria-label',speech.muted?'Bật tiếng':'Tắt tiếng');
+  };
+  progress();
+  speech.controls = false;
+  player.hidden = false;
+</script>
+<style>
+  audio { width:100%; }
+  .player:not([hidden]) { display:flex; align-items:center; gap:15px; margin:12px 0 16px; }
+  button { display:grid; place-items:center; background:none; padding:0; border:0; color:var(--ink); cursor:pointer; width:44px; height:48px; }
+  .play { width:49px; }
+  .volume svg { width:26px; }
+  .playing .triangle, .player:not(.playing) .bars, .muted .tone, .player:not(.muted) .silent { display:none; }
+  .timeline { flex:1; min-width:0; }
+  .track { position:relative; height:42px; }
+  .waves { position:absolute; bottom:6px; width:100%; color:#86a795; }
+  .elapsed { color:var(--son-ta); clip-path:inset(0 calc(100% - var(--progress)) 0 0); }
+  .track input { position:absolute; inset:0; width:100%; height:44px; margin:0; appearance:none; background:transparent; cursor:pointer; }
+  .voice-level { width:clamp(54px,6vw,90px); height:44px; margin:0; accent-color:var(--son-ta); cursor:pointer; }
+  .track input::-webkit-slider-thumb { appearance:none; width:13px; height:13px; border-radius:50%; background:var(--son-ta); border:2px solid #f7db9f; box-shadow:0 0 0 1px var(--dong-co); transform:translateY(8px); }
+  .track input::-moz-range-thumb { width:10px; height:10px; border-radius:50%; background:var(--son-ta); border:2px solid #f7db9f; transform:translateY(8px); }
+  .times { display:flex; justify-content:space-between; font:400 13px var(--mono); color:var(--cham); }
+  @media(max-width:480px) { .player:not([hidden]) { gap:9px; } }
+  @media(max-width:440px) {
+    .player:not([hidden]) { display:grid; grid-template-columns:49px 1fr 44px; gap:2px 9px; }
+    .voice-level { grid-column:2 / -1; width:100%; }
+    .volume { grid-column:1; grid-row:2; }
+    .timeline { grid-column:2 / -1; }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+const { scene } = Astro.props;
+// The visitor is 100 units tall, with the origin at the feet.
+const poses = {
+  thap: 'translate(305 391) scale(-.14 .14)',
+  tuong: 'translate(117 396) scale(.27)',
+  chuong: 'translate(105 377) scale(.74)',
+  vac: 'translate(76 389) scale(1.58)',
+};
+---
+<g transform={poses[scene as keyof typeof poses]} stroke="#442e22" stroke-width="1.6" fill="#49342b">
+  <ellipse cy="0" rx="24" ry="2" fill="#355b4f" stroke="none" opacity=".32"/>
+  <path d="M-10 -17L-9 -5Q-12 0 -5 0H4L1 -16M4 -17L5 -4Q4 0 16 0L11 -6L13 -20Z"/>
+  <path d="M-6 -76L-5 -83Q-13 -94 -4 -99Q7 -102 9 -93L13 -90L10 -88Q11 -81 4 -82L5 -74Z" fill="#dfae70"/>
+  <path d="M-10 -88Q-10 -98 -3 -99Q4 -101 8 -96M6 -91H7M-4 -89Q-9 -91 -5 -86" fill="none" stroke-width="1.1"/>
+  <path d="M-7 -80Q-16 -77 -15 -62L-13 -49L-20 -9Q-3 -4 16 -10L10 -52Q19 -72 -7 -80Z" fill="#b85c32"/>
+  <path d="M-7 -80Q8 -76 11 -62M-12 -72Q-4 -73 2 -59M-12 -46Q1 -44 9 -55M-13 -42Q-1 -41 9 -48M-10 -37L-15 -14M-4 -33L-4 -10M6 -39L12 -15" stroke="#f3bd6a" fill="none"/>
+  <path d="M12 -61Q16 -66 17 -74Q19 -77 21 -72L19 -59L15 -56Z" fill="#f7ce8e"/>
+  <path d="M-11 -64Q-15 -47 -5 -44Q8 -40 21 -56L13 -65L1 -58Q-1 -71 -8 -70" fill="#d28a40"/>
+  <path d="M-7 -61Q-9 -48 -2 -49L12 -56M13 -63L18 -56M-15 -13Q0 -10 12 -14" fill="none" stroke="#ffe29b"/>
+</g>

@@ -1,0 +1,20 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+  notes: CollectionEntry<'notes'>[];
+}
+
+const { notes } = Astro.props;
+const rendered = await Promise.all(notes.map(async (note) => ({ note, Content: (await render(note)).Content })));
+---
+
+<ol class="note-list">
+  {rendered.map(({ note, Content }) => (
+    <li id={note.id}>
+      <a class="note-date" href={`/notes/#${note.id}`}><FormattedDate date={note.data.pubDate} short /></a>
+      <div class="note-body prose"><Content /></div>
+    </li>
+  ))}
+</ol>

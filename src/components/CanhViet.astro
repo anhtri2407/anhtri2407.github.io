@@ -1,0 +1,468 @@
+---
+import './KhungTranh.css';
+import MucAm from './MucAm.astro';
+import CaSen from './CaSen.astro';
+import AmMenNgoc from './AmMenNgoc.astro';
+import MucDong from './MucDong.astro';
+import RongLy from './RongLy.astro';
+import QuyDien from './QuyDien.astro';
+import Kinnari from './Kinnari.astro';
+import ThangLong from './ThangLong.astro';
+import PhatTich from './PhatTich.astro';
+import BaoThien from './BaoThien.astro';
+import DiLac from './DiLac.astro';
+import KhachChua from './KhachChua.astro';
+import VacPhoMinh from './VacPhoMinh.astro';
+import SongNho from './SongNho.astro';
+
+const relicSource = ['Bảo tàng Lịch sử quốc gia: Di sản văn hóa Phật giáo Việt Nam', 'https://baotanglichsu.vn/vi/Articles/3090/13716/thong-cao-bao-chi-trung-bay-di-san-van-hoa-phat-giao-viet-nam.html'];
+const bronzeSource = ['Bảo tàng Lịch sử quốc gia: An Nam tứ đại khí', 'https://baotanglichsu.vn/vi/Articles/2001/65700/so-phan-ham-huu-cua-an-nam-tu-djai-khi.html'];
+const scaleSource = ['Bảo tàng Lịch sử quốc gia: Đồ đồng Việt Nam từ thế kỷ 11 đến thế kỷ 19','https://baotanglichsu.vn/vi/Articles/3101/18352/djo-djong-viet-nam-tu-the-ky-11-djen-the-ky-19.html'];
+
+const phatTich = {
+    title: 'Phật A Di Đà',
+    sections: [
+      ['Một pho tượng đá thời Lý', 'Tượng Phật A Di Đà là tên ghi trong hồ sơ bảo vật quốc gia của Cục Di sản văn hóa. Pho tượng được lưu giữ tại chùa Phật Tích, trên núi Lạn Kha ở Bắc Ninh.'],
+      ['Nhìn từ đôi tay xuống tòa sen', 'Hai bàn tay ngửa, đặt chồng lên nhau trên đùi. Cổ có ba ngấn. Dưới những nếp áo rủ kín đôi chân xếp bằng là hai tầng cánh sen. Trên bệ còn có rồng, mây lửa và sóng nước.'],
+    ],
+    noteTitle: 'Chùa Dâu cũng có tượng A Di Đà?',
+    note: 'Có. Theo khảo tả của Nguyễn Quang Khải, tại tòa Thiêu hương chùa Dâu, tượng A Di Đà ở phía sau tượng Thích Ca sơ sinh. Còn ở chính giữa Thượng điện là tượng Pháp Vân, tức Bà Dâu. Đó là những pho tượng khác với bảo vật đá thế kỷ XI ở chùa Phật Tích.',
+    credit: 'Tranh diễn họa tượng ở Phật Tích. Vầng sáng, màu sắc và các nét trang trí trên bệ là phần cách điệu.',
+    sources: [
+      ['Cục Di sản văn hóa: Ảnh và hồ sơ tượng Phật A Di Đà', 'https://dsvh.gov.vn/tuong-phat-a-di-da-3033'],
+      ['Tạp chí Nghiên cứu Phật học: Đặc điểm thờ tự ở chùa Dâu', 'https://tapchinghiencuuphathoc.vn/dac-diem-tho-tu-o-chua-dau.html'],
+      ['Bảo tàng Lịch sử quốc gia: Xem hai góc chụp tượng Kinnari', 'https://baotanglichsu.vn/vi/Articles/1002/28164/tuong-djau-nguoi-minh-chim-djanh-trong-kinnari.html'],
+      ['Bảo tàng Lịch sử quốc gia: Nguồn gốc hình tượng Kinnari', 'https://baotanglichsu.vn/vi/Articles/3101/19623/tu-tuong-djau-nguoi-minh-chim-o-chua-phat-tich-tim-hieu-ve-hinh-tuong-kinnari.html'],
+      ['Bảo tàng Lịch sử quốc gia: Dàn nhạc trên bệ kê chân cột', 'https://baotanglichsuquocgia.vn/vi/Articles/1002/28161/be-ke-chan-cot.html'],
+      ['Viện Trần Nhân Tông: Garuda trên bệ Phật thời Trần', 'https://tnti.vnu.edu.vn/kien-truc-va-be-phat-cua-phat-giao-thoi-tran/'],
+    ],
+};
+
+const collection = {
+  rong: {
+    Art: RongLy, title: 'Rồng thời Lý',
+    lead: 'Mào như ngọn lửa, thân uốn như sóng. Người thợ thời Lý đã tạc rồng thế nào?',
+    era: 'Triều Lý, từ năm 1009 đến năm 1225',
+    sound: 'Chuông đồng',
+    sections: [
+      ['Rồng Lý hình thành thế nào?', 'Ở Hoa Lư, các nhà khảo cổ tìm thấy hình cá hóa rồng trên một dụng cụ tán thuốc từ thế kỷ X. Đến thời Lý, khi xây cung điện và chùa tháp, các nghệ nhân đã tạo nên dáng rồng đặc trưng trên ngói đất nung và đá chạm.'],
+      ['Nhận ra rồng Lý thế nào?', 'Nhìn từ đầu đến đuôi: đầu ngẩng, mào cong như ngọn lửa, miệng há vờn ngọc. Thân dài, tròn, uốn nhiều khúc đều đặn rồi thon dần. Chân thường có ba móng cong, nhưng rồng trên cột đá chùa Dạm có bốn.'],
+      ['Rồng mang ý nghĩa gì?', 'Trên mái cung điện Thăng Long, rồng biểu thị quyền vua. Với người trồng lúa, rồng gắn với mưa và nguồn nước. Ở chùa Phật Tích, Bắc Ninh, đôi rồng được chạm đối xứng trong hình lá bồ đề, một biểu tượng Phật giáo.'],
+    ],
+    note: 'Năm 1010, Lý Thái Tổ dời đô từ Hoa Lư ra Đại La. Đại Việt sử ký toàn thư kể rằng rồng vàng hiện bên thuyền vua, nên kinh đô được đổi tên thành Thăng Long, nghĩa là “rồng bay lên”. Đây là tích đặt tên kinh đô, không phải mốc ra đời của hình tượng rồng.',
+    noteTitle: 'Chuyện rồng vàng năm 1010',
+    credit: 'Tranh phỏng theo dáng rồng Lý. Số khúc uốn và màu sắc không cố định ở mọi hiện vật.',
+    sources: [
+      ['Hoàng thành Thăng Long: Xem ngói úp nóc gắn lá đề chạm rồng, thế kỷ XI và XII (3D)', 'https://trungbayonline.hoangthanhthanglong.vn/HienVat3D/Httl/24'],
+      ['Bảo tàng Lịch sử quốc gia: Dấu tích cá hóa rồng ở Hoa Lư', 'https://baotanglichsu.vn/vi/Articles/3096/72811/kinh-djo-hoa-lu-su-that-va-hu-ao.html'],
+      ['Hoàng thành Thăng Long: Sử chép chuyện dời đô', 'https://hoangthanhthanglong.vn/le-dang-huong-tuong-niem-986-nam-ngay-mat-duc-vua-ly-thai-to/'],
+      ['Bảo tàng Lịch sử quốc gia: Hình dáng rồng trong điêu khắc thời Lý', 'https://baotanglichsu.vn/vi/Articles/3096/9893/rong-ran-len-may-trong-kien-truc-djieu-khac-thoi-ly.html'],
+      ['Bảo tàng Lịch sử quốc gia: Lá đề chạm rồng ở chùa Phật Tích', 'https://baotanglichsu.vn/vi/Articles/3096/17362/nhung-tac-pham-djieu-khac-dja-chua-phat-tich-luu-giu-tai-bao-tang-lich-su-quoc-gia.html'],
+      ['Bảo tàng Lịch sử quốc gia: Rồng, quyền vua và nguồn nước', 'https://baotanglichsu.vn/vi/Articles/3096/7115/kham-pha-hinh-tuong-rong-va-la-bo-dje-trong-djieu-khac-thoi-ly.html'],
+    ],
+  },
+  thanglong: {
+    Art: ThangLong, title: 'Hoàng thành Thăng Long',
+    lead: 'Từ những chân cột còn lại dưới lòng đất, làm sao hình dung được một cung điện thời Lý?',
+    era: 'Hà Nội, từ năm 1010',
+    sound: 'Nước ven thành',
+    sections: [
+      ['Từ Hoa Lư đến Đại La', 'Năm 1010, vua Lý Thái Tổ dời đô ra Đại La và đổi tên thành Thăng Long. Trong Chiếu dời đô, nhà vua nhắc đến thế đất rộng, bằng phẳng, cao ráo và thuận đường đi lại.'],
+      ['Dấu chân của một tòa nhà', 'Tại 18 Hoàng Diệu, các nhà khảo cổ tìm thấy những hàng móng trụ gia cố bằng sỏi. Ở hố A20, tám chân tảng đá vẫn ở nguyên vị trí. Cùng với gạch và mảnh lá đề, những cánh sen trên chân tảng giúp nhận diện dấu tích kiến trúc thời Lý.'],
+      ['Đọc đồng Thuận Thiên Đại Bảo', 'Nhìn quanh lỗ vuông: trên là Thuận, dưới là Thiên, phải là Đại, trái là Bảo. Thuận Thiên là niên hiệu của Lý Thái Tổ (từ năm 1010 đến năm 1028). Danh mục Numista xếp mẫu tiền đồng này vào triều ông.'],
+    ],
+    credit: 'Cung điện là hình dung từ dấu tích, không phải phục dựng. Đồng tiền được phóng lớn để đọc chữ, không ngụ ý từng được tìm thấy tại hố A20.',
+    sources: [
+      ['Hoàng thành Thăng Long: Dấu tích kiến trúc', 'https://hoangthanhthanglong.vn/nhan-dang-di-tich-kien-truc-hoang-thanh-thang-long/'],
+      ['Hoàng thành Thăng Long: Lý Thái Tổ', 'https://hoangthanhthanglong.vn/ly-thai-to-vi-vua-dat-moc-son-cho-lich-su-thang-long/'],
+      ['Numista: Thuận Thiên Đại Bảo, theo Edward Toda (1882)', 'https://en.numista.com/141922'],
+      ['R. Allan Barker: Bản dập Thuận Thiên Đại Bảo','https://commons.wikimedia.org/wiki/File:Thuận_Thiên_Đại_Bảo_(順天大寶)_-_Rubbings_-_Dr._R._Allan_Barker_02.png'],
+      ['Bảo tàng Lịch sử quốc gia: Lá đề chạm đôi rồng ở Phật Tích','https://baotanglichsu.vn/vi/Articles/3096/17362/nhung-tac-pham-djieu-khac-dja-chua-phat-tich-luu-giu-tai-bao-tang-lich-su-quoc-gia.html'],
+    ],
+  },
+  thap: {
+    Art: BaoThien, title: 'Tháp Báo Thiên',
+    lead: 'Bên hồ Lục Thủy, tháp cao mấy chục trượng, các tầng trên và ngọn đúc bằng đồng.',
+    era: 'Thăng Long, năm 1057',
+    sound: 'Nước hồ Lục Thủy',
+    sections: [
+      ['Từ bậc đá đến ngọn tháp', 'Từ bóng người ở chân tháp, hãy đếm dần lên mười hai tầng mái. Đại Việt sử ký toàn thư chép số tầng ấy. Tòa Đại Thắng Tư Thiên bảo tháp cao đến mấy chục trượng, do vua Lý Thánh Tông cho dựng bên hồ Lục Thủy năm 1057.'],
+      ['Có phải cả tháp bằng đồng?', 'Không. Nền tháp xây bằng đá và gạch. Những viên gạch mang niên hiệu Long Thụy Thái Bình năm thứ tư. Phần trên và ngọn tháp được đúc bằng đồng.'],
+    ],
+    noteTitle:'Tháp có bao nhiêu tầng?',
+    note:'Việt sử lược chép 30 tầng, Đại Việt sử ký toàn thư chép 12 tầng. Tranh chọn cách kể thứ hai, không coi đây là kết luận khảo cổ.',
+    credit:'Minh họa theo sử liệu. Hình dáng mái, màu ngói và cảnh ven hồ là sáng tác.',
+    sources:[['Bảo tàng Lịch sử quốc gia: Tháp Báo Thiên','https://baotanglichsu.vn/vi/Articles/3096/10170/thap-bao-thien.html'],relicSource],
+  },
+  chuong: {
+    Art: QuyDien, title: 'Chuông Quy Điền',
+    lead: 'Chuyện kể chuông nặng đến nỗi không treo lên được. Vì sao chuông lại nằm giữa ruộng rùa?',
+    era: 'Thăng Long, năm 1080, đời Lý Nhân Tông',
+    sound: 'Nước ruộng',
+    sections: [
+      ['Quả chuông không ngân', 'Đại Việt sử ký toàn thư chép rằng tháng hai năm Canh Thân, triều đình cho đúc một quả chuông lớn cho chùa Diên Hựu. Khi đánh thử, chuông không kêu. Vì chuông đã đúc thành hình, người ta quyết định giữ lại.'],
+      ['Từ gác chuông đến ruộng rùa', 'Một lời kể khác cho rằng chuông nặng đến nỗi không treo lên được. Sử chép người ta đưa chuông ra thửa ruộng trũng đầy rùa của chùa. Tên ruộng Quy Điền từ đó thành tên chuông.'],
+      ['Chuông nặng bao nhiêu?', 'Mục năm 1080 không ghi khối lượng. Con số 12.000 cân đồng thường được nhắc đến cũng có trong sử liệu về một quả chuông khác, đúc năm 1056 cho chùa Sùng Khánh Báo Thiên.'],
+    ],
+    noteTitle: 'Quốc sư Nguyễn Minh Không có đúc chuông này không?',
+    note: 'Một số truyền thuyết về tổ nghề đúc đồng gắn Nguyễn Minh Không với An Nam tứ đại khí, trong đó có chuông Quy Điền. Nhưng mục năm 1080 trong Đại Việt sử ký toàn thư không nêu tên người đúc. Chưa đủ căn cứ để khẳng định đích thân ngài đúc quả chuông này.',
+    credit: 'Chuông gốc không còn. Tỉ lệ với người đứng bên ruộng, quai rồng và cánh sen đều là ước lệ.',
+    sources: [
+      scaleSource,
+      ['Đại Việt sử ký toàn thư: Bản kỷ, quyển III, năm Canh Thân', 'https://lib.dangnho.com/sach/dai-viet-su-ky-toan-thu/chuong/ban-ky-toan-thu-3-nha-ly-1054-1138'],
+      ['Bảo tàng Lịch sử quốc gia: An Nam tứ đại khí', 'https://baotanglichsu.vn/vi/Articles/2001/65700/so-phan-ham-huu-cua-an-nam-tu-djai-khi.html'],
+      ['Văn nghệ Ninh Bình: Nguyễn Minh Không qua huyền thoại và dã sử', 'https://vannghe.ninhbinh.gov.vn/van-nghe-dan-gian/hinh-tuong-nguoi-anh-hung-van-hoa-nguyen-minh-khong-qua-huyen-thoai-va-da-su-424.html'],
+    ],
+  },
+  tuong: {
+    Art: DiLac, title: 'Tượng Di Lặc',
+    lead: 'Tượng đồng cao sáu trượng, khoảng 20 mét. Điện thờ chỉ cao hơn tượng một trượng.',
+    era: 'Chùa Quỳnh Lâm, Đông Triều, Quảng Ninh',
+    sound: 'Nước ven chùa',
+    sections: [
+      ['Sáu trượng trong tòa điện bảy trượng', 'Theo cách quy đổi của báo Nhân Dân, pho Di Lặc thời Lý cao khoảng 20 mét, gần bằng mười hai người cao 1,7 mét đứng nối nhau. Tục truyền từ cách chùa mười dặm, người ta vẫn thấy mái điện như chạm đỉnh đầu tượng.'],
+      ['Hai lần đúc tượng ở Quỳnh Lâm', 'Báo Nhân Dân kể thiền sư Nguyễn Minh Không cho đúc pho thời Lý, thường được xếp vào tứ đại khí. Chưa rõ pho ấy mất khi nào. Pho Di Lặc do thiền sư Pháp Loa cho đúc xong năm 1327 là một pho khác, thuộc thời Trần.'],
+    ],
+    noteTitle:'Bia đá còn lưu dấu gì?',
+    note:'Trên trán và diềm một tấm bia bên trái cổng chùa, người thợ chạm những con rồng trong ô vuông đặt chéo. Thân rồng uốn nhiều khúc nhỏ dần về đuôi. Những nét chạm giúp ta hình dung mỹ thuật của ngôi chùa, nhưng không cho biết diện mạo pho tượng.',
+    credit:'Diễn họa đương đại, không phải bản phục dựng. Dáng ngồi, cổ ba ngấn và nếp áo gợi từ tượng A Di Đà ở Phật Tích. Vầng lửa và hoa sen lấy cảm hứng từ mỹ thuật Mật tông. Tháp nhỏ trên búi tóc là dấu hiệu nhận biết Di Lặc trong một số tác phẩm Phật giáo.',
+    sources:[
+      ['Cục Di sản văn hóa: Tượng Phật A Di Đà ở Phật Tích','https://dsvh.gov.vn/tuong-phat-a-di-da-3033'],
+      ['The Met: Dấu hiệu nhận biết Di Lặc, hình 6 (PDF tiếng Anh)','https://resources.metmuseum.org/resources/metpublications/pdf/Tibet_and_India_Buddhist_Traditions_and_Transformations.pdf'],
+      ['Nhân Dân: Hai pho tượng ở Quỳnh Lâm thời Lý và thời Trần','https://nhandan.vn/tuong-chua-quynh-lam-va-de-nhat-thien-nam-tu-dai-khi-post556123.html'],
+      ['Báo Quảng Ninh: Những di vật đá chùa Quỳnh Lâm','https://baoquangninh.vn/nhung-di-vat-da-chua-quynh-lam-post2286722.html'],scaleSource,bronzeSource,relicSource],
+  },
+  vac: {
+    Art: VacPhoMinh, title: 'Vạc Phổ Minh',
+    lead: 'Tương truyền vành vạc rộng đến mức hai người có thể chạy đuổi nhau trên đó.',
+    era: 'Chùa Phổ Minh, Thiên Trường, năm 1262',
+    sound: 'Nước sân chùa',
+    sections: [
+      ['Miệng vạc rộng hơn mười thước', 'Bảo tàng Lịch sử quốc gia dẫn một ghi chép: vạc sâu bốn thước, rộng hơn mười thước, nặng 6.150 cân. Người xưa kể hai người có thể chạy đuổi nhau ngay trên vành miệng vạc.'],
+      ['Bên cung Trùng Quang', 'Năm 1262, nhân dịp Thượng hoàng Trần Thái Tông về Tức Mặc, triều đình cho dựng chùa Phổ Minh ở phía tây cung Trùng Quang. Người thợ đúc vạc đồng và khắc lên đó một bài minh. Chiếc vạc đã mất, khác với ngôi tháp còn đứng trong sân chùa.'],
+    ],
+    noteTitle:'Chuyện trăm trứng, trăm rồng',
+    note:'Tương truyền thành vạc có trăm hốc hình trứng, mỗi hốc đặt một con rồng vàng nhỏ. Người kể liên tưởng đến bọc trăm trứng của mẹ Âu Cơ. Đây là giai thoại, không phải bản mô tả khảo cổ.',
+    credit:'Tranh gợi dáng vạc, không vẽ theo tỉ lệ khảo cổ. Các số đo giữ theo đơn vị trong tài liệu bảo tàng.',
+    sources:[scaleSource,['Tạp chí Nghiên cứu Phật học: Tìm hiểu về An Nam tứ đại khí','https://tapchinghiencuuphathoc.vn/tim-hieu-ve-an-nam-tu-dai-khi.html'],relicSource,bronzeSource],
+  },
+  sen: {
+    Art: CaSen, title: 'Cá chép dưới sen',
+    lead: 'Từ mặt hồ, cánh sen đi vào chân cột, bệ tháp và đồ gốm Thăng Long.',
+    era: 'Hoa sen trong mỹ thuật thời Lý',
+    sound: 'Nước đầm sen',
+    sections: [
+      ['Vì sao sen xuất hiện ở nhiều nơi?', 'Dưới triều Lý, Phật giáo phát triển mạnh. Trong chùa, tượng Phật ngồi trên đài sen. Ở kinh thành Thăng Long, người thợ còn chạm cánh sen lên đá kê chân cột và đắp nổi trên đồ gốm.'],
+      ['Một đài sen nhỏ dưới lòng đất', 'Khi khai quật Hoàng thành Thăng Long, các nhà khảo cổ tìm thấy một mảnh bệ tháp bằng sứ trắng thời Lý. Trên mảnh vỡ vẫn còn ba tiên nữ đang múa, hai tay giơ cao nâng đài sen.'],
+    ],
+    credit: 'Cá chép là phần vẽ thêm cho cảnh hồ. Chi tiết có trên mảnh bệ tháp thời Lý là đài sen.',
+    sources: [['Hoàng thành Thăng Long: Hình tượng hoa sen trên gốm sứ', 'https://hoangthanhthanglong.vn/hinh-tuong-hoa-sen-tren-gom-su-hoang-thanh-thang-long/']],
+  },
+  gom: {
+    Art: AmMenNgoc, title: 'Ấm men ngọc thời Lý',
+    lead: 'Đầu rồng làm vòi, đuôi rồng làm quai. Còn thân rồng ở đâu?',
+    era: 'Quần Ngựa, khu vực thành Thăng Long',
+    sound: 'Tiếng men ngân',
+    sections: [
+      ['Một con rồng trên chiếc ấm', 'Ở làng Quần Ngựa, Hà Nội, người ta tìm thấy một chiếc ấm thời Lý có miệng đứng, thân tròn như quả dưa. Thay vì vẽ cả con rồng, người thợ tạo hình đầu rồng ở vòi và đuôi rồng ở quai. Bầu ấm nối hai phần ấy lại.'],
+      ['Sắc men đọng trong nét khắc', 'Trên vai ấm, bốn dải mây được đắp nổi. Trên thân, hoa lá sen được khắc chìm. Lớp men xanh ngả vàng đọng dày hơn trong các rãnh, khiến nét khắc hiện lên đậm hơn mặt gốm.'],
+    ],
+    credit: 'Minh họa theo mô tả của bảo tàng. Quần Ngựa là nơi tìm thấy ấm, chưa xác định là nơi sản xuất.',
+    sources: [['Bảo tàng Lịch sử quốc gia: Gốm men tìm thấy ở Thăng Long', 'https://baotanglichsu.vn/vi/Articles/1002/14806/djo-gom-men-thoi-ly-tran-tim-djuoc-trong-khu-vuc-thanh-thang-long-luu-giu-tai-bao-tang-lich-su-quoc-gia.html'],
+      ['Bảo tàng Lịch sử quốc gia: Gốm men ngọc thời Lý và thời Trần', 'https://baotanglichsu.vn/vi/Articles/3101/17398/gom-men-ngoc-thoi-ly-tran-the-ky-11-14.html']],
+  },
+  sao: {
+    Art: MucDong, title: 'Con trâu thời Lý',
+    lead: 'Vì sao chuyện một con trâu của nhà nông lại được bàn đến trong triều?',
+    era: 'Năm 1117, đời vua Lý Nhân Tông',
+    sound: 'Sáo đồng',
+    sections: [
+      ['Mấy nhà chung một con trâu', 'Tháng hai năm Đinh Dậu (1117), Hoàng thái hậu Ỷ Lan nói với vua Lý Nhân Tông về nạn trộm trâu ở kinh thành và các làng quê. Có nơi, mấy nhà phải thay nhau dùng chung một con trâu để cày ruộng.'],
+      ['Giữ sức kéo cho mùa vụ', 'Theo Đại Việt sử ký toàn thư, nhà vua cho quy định rõ hơn lệnh cấm giết trộm trâu. Người vi phạm phải bồi thường trâu. Với những nhà cùng dùng một con trâu, mất nó có thể khiến cả mấy nhà lỡ vụ.'],
+    ],
+    credit: 'Năm 1117 là mốc của sự kiện trong sử. Cảnh mục đồng thổi sáo phỏng theo tranh dân gian Đông Hồ, không phải tranh thời Lý.',
+    sources: [['Bảo tàng Lịch sử quốc gia: Ỷ Lan và việc bảo vệ trâu cày', 'https://baotanglichsu.vn/vi/Articles/3096/6588/y-lan-nguyen-phi.html'],
+      ['Đại Việt sử ký toàn thư: Bản kỷ, quyển III, năm Đinh Dậu', 'https://lib.dangnho.com/sach/dai-viet-su-ky-toan-thu/chuong/ban-ky-toan-thu-3-nha-ly-1054-1138'],
+      ['Tham khảo tạo hình: Chăn trâu thổi sáo, Bảo tàng Ferenc Hopp', 'https://hoppmuseum.hu/en/collection/traditional-new-year-painting-boy-sitting-on-a-buffalo-and-playing-the-flute-vietnamese-chan-trau-th/128347?n=en']],
+  },
+};
+interface Props { scene: keyof typeof collection }
+const { scene } = Astro.props;
+const entry = collection[scene];
+const { Art, title, era, sections, credit, sources, lead, sound } = entry;
+const scenes = Object.values(collection);
+const index = scenes.indexOf(collection[scene]);
+const next = scenes[(index+1)%scenes.length];
+const treasure = ['thap','chuong','tuong','vac'].includes(scene);
+---
+<figure class:list={['folio',{dragon:scene==='rong'||scene==='thanglong',side:treasure,'right-bank':scene==='thap'||scene==='tuong'}]} data-folio={scene}>
+  <button class="enlarge" type="button" aria-label={`Đọc câu chuyện: ${title}`} aria-haspopup="dialog">
+    <span class="picture">
+      <svg viewBox={scene==='rong'?'0 0 1150 300':scene==='thanglong'?'0 0 1100 440':'0 0 600 440'} fill="none" stroke="#3b3023" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={title}>
+        <defs>
+          <pattern id={`${scene}-lines`} width="23" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)">
+            <path d="M0 1Q12 0 23 1M0 5Q11 6 23 5M0 9Q12 8 23 9M0 12Q14 13 23 12" stroke-width="1" opacity=".6"/>
+          </pattern>
+          <pattern id={`${scene}-grain`} width="27" height="23" patternUnits="userSpaceOnUse" stroke-width="1.2">
+            <path d="M3 1l1 1M19 9l.8 -.8M8 14l2 1M16 3h1M22 19v1M3 21h.5M10 6v1M24 4l1 -1M1 10h.5" opacity=".45"/>
+            <path d="M5 9l1 1M13 12h1M18 18h.4M21 6v1M9 19l1 1" stroke="#fff4cf"/>
+          </pattern>
+        </defs>
+        <Art />
+        {treasure && <KhachChua scene={scene}/>}
+      </svg>
+    </span>
+    <span class="label">
+      {!treasure && [-1,1].map(side=><svg class:list={['sprig',{right:side===1}]} viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">
+        {scene==='sao' ? <>
+          <path d="M2 21Q17 7 41 9M4 20Q10 9 18 6Q15 14 4 20" />
+          {[0,1,2,3].map(i=><path transform={`translate(${19+i*6} ${12-i*1.2}) rotate(${i*7-15})`} d="M0 0Q-5 -5 -2 -9Q3 -7 0 0M0 1Q6 1 7 6Q2 6 0 1" fill="#ce9948" stroke="#93632f" stroke-width="1"/>)}
+        </> : <path d="M2 17C17 18 18 4 29 7C38 9 34 17 29 15Q25 12 30 11M10 20Q20 20 24 15Q34 23 43 12"/>}
+      </svg>)}
+      {title}
+    </span>
+  </button>
+  <figcaption>{scene!=='chuong' && <span data-perch aria-hidden="true"></span>}{lead}</figcaption>
+  <dialog class="paper" aria-labelledby={`caption-${scene}`}>
+    <div class="gallery-head">
+      <span>{treasure?'An Nam tứ đại khí':'Nét Việt'}</span>
+      <button type="button" data-audio aria-pressed="false" aria-label={`Âm thanh: ${sound}`}>
+        <i aria-hidden="true"></i><span>{sound}</span>
+      </button>
+      <MucAm />
+      <form method="dialog"><button aria-label="Đóng tranh">×</button></form>
+    </div>
+    <div class="reading" tabindex="0" role="region" aria-labelledby={`caption-${scene}`}>
+    <div class="spread">
+      <div class="plate">
+        <div class="detail" tabindex={scene==='rong'||scene==='thanglong'?0:undefined}></div>
+        {(scene === 'rong'||scene==='thanglong') && <small>Vuốt ngang để xem trọn bức tranh</small>}
+      </div>
+      <div class="legend">
+        <span class="sequence">0{index+1} / 0{scenes.length}<span><SongNho count={3}/></span></span>
+        <h3 id={`caption-${scene}`}>{title}</h3>
+        <span class="era">{era}</span>
+        <div class="history">
+          {sections.map(([heading,body]) => <section><h4>{heading}</h4><p>{body}</p></section>)}
+        </div>
+        <p class="credit">{credit}</p>
+      </div>
+    </div>
+    {scene==='thanglong' && <details>
+      <summary>Xem nét đúc trên đồng Thuận Thiên Đại Bảo</summary>
+      <div class="coin-study">
+        <svg viewBox="-100 -100 200 200" role="img" aria-label="Trên là Thuận, dưới là Thiên, phải là Đại, trái là Bảo">
+          <use href="#tt-coin"/>
+        </svg>
+        <p>Đọc theo hai trục qua lỗ vuông: trên xuống dưới, rồi phải sang trái. Chữ Bảo bên trái nhiều nét nhất. Dưới mái nhà là các bộ phận gợi ngọc, đồ gốm và vỏ sò. Tranh viết rõ từng nét để dễ đọc, không sao nguyên những chỗ mòn trên bản dập.</p>
+      </div>
+    </details>}
+    {'note' in entry && <details><summary>{entry.noteTitle}</summary><p>{entry.note}</p></details>}
+    {scene==='sen' && <details>
+      <summary>Tòa sen dưới tượng A Di Đà ở Phật Tích</summary>
+      <svg viewBox="0 0 600 440" width="350" style="max-width:100%" fill="none" aria-label={phatTich.title} role="img"><PhatTich /></svg>
+      {phatTich.sections.map(([,body])=><p>{body}</p>)}
+      <p class="credit">{phatTich.credit}</p>
+      <h4>{phatTich.noteTitle}</h4><p>{phatTich.note}</p>
+    </details>}
+    {scene==='sen' && <details>
+      <summary>Một nhạc công bằng đá ở Phật Tích</summary>
+      <svg viewBox="0 0 600 440" width="300" style="max-width:100%" fill="none" stroke="var(--ink)" stroke-linejoin="round" aria-label="Người chim đánh trống" role="img">
+        <defs>
+          <pattern id="kinnari-lines" href="#sen-lines"/>
+          <pattern id="kinnari-grain" href="#sen-grain"/>
+        </defs>
+        <Kinnari />
+      </svg>
+      <p>Bảo tàng Lịch sử quốc gia gọi tượng người chim đánh trống năm 1057 là Kinnari. Nhìn nghiêng, ta thấy chiếc đuôi uốn lên tận mũ. Đôi tay đang đánh trống cơm, khác với hình chim thần Garuda nâng đỡ bốn góc một số bệ Phật thời Trần.</p>
+    </details>}
+    {scene==='rong' && <details>
+      <summary>Ở hồ sen đầu trang, chi tiết nào gợi thời Lý?</summary>
+      <p><a href="https://baotanglichsuquocgia.vn/vi/Articles/1002/28161/be-ke-chan-cot.html" target="_blank" rel="noreferrer">Bệ kê chân cột chùa Phật Tích, năm 1057 ↗</a>
+        Trên mặt bệ đá, bên trong mỗi cánh sen là hai con rồng uốn thành hình lá đề. Hãy nhìn hàng cánh sen ngay dưới chân Nghê: mình mượn bố cục ấy, giản lược đôi rồng thành hai nét cuộn đối nhau. Bệ Nghê trong tranh không phải bản sao của bệ đá.</p>
+      <p><a href="https://tapchimythuat.vn/hoa-van-thuy-ba-ly-tran-va-nhung-bien-doi-tren-dieu-khac-tuong-dai-duong-dai/" target="_blank" rel="noreferrer">Thủy ba ở chùa Phật Tích ↗</a>
+        Ba nét sóng dài chạy song song, xen những nét ngắn lệch nhịp. Các đỉnh sóng nhô cao, thắt lại ở chân. Hàng sóng dưới bệ Nghê phỏng theo kiểu hoa văn này.</p>
+      <p><a href="https://sovhtt.hanoi.gov.vn/so-hoa-de-di-san-hoi-sinh-va-khoi-dong-lich-su-2-uoc-mo-so-hoa-de-di-vao-qua-khu-buoc-trong-lich-su/" target="_blank" rel="noreferrer">Chùa Diên Hựu và đài sen một cột ↗</a>
+        Cột đá giữa hồ gợi cuống sen nâng cả tòa đài. Kiến trúc chùa Một Cột hiện nay được dựng lại năm 1955. Mái chùa trong tranh là hình dung của người vẽ, không phải bản phục dựng thời Lý.</p>
+      <p><a href="https://baotanglichsu.vn/vi/Articles/3091/70844/bao-ton-va-gin-giu-linh-vat-nghe-viet.html" target="_blank" rel="noreferrer">Khuyển Nghê ở đình làng Việt ↗</a>
+        Dáng chó ngồi chầu, đầu không sừng và mình không vảy là những dấu hiệu của Khuyển Nghê. Linh vật của blog lấy cảm hứng từ loại Nghê này, không mô phỏng một pho tượng thời Lý.</p>
+    </details>}
+    <details>
+      <summary>Xem hiện vật và nguồn tư liệu</summary>
+      {[...sources,...(scene==='sen'?phatTich.sources:[])].map(([label,href]) => <a href={href} target="_blank" rel="noreferrer">{label} ↗</a>)}
+    </details>
+    </div>
+    <div class="turn">
+      <button type="button" data-turn="-1" aria-label="Tranh trước">←</button>
+      <div aria-hidden="true"><SongNho count={scenes.length} active={index}/></div>
+      <button type="button" data-turn="1">{next.title} <span>→</span></button>
+    </div>
+  </dialog>
+</figure>
+<style>
+  .folio { grid-area: 1 / 2 / 3; margin: 0; align-self: center; }
+  :global(.chapter:nth-child(even)) .folio { grid-column: 1; }
+  .enlarge, form button { border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+  .enlarge { display:block; width:100%; pointer-events:none; }
+  .enlarge .label { cursor:pointer; pointer-events:auto; }
+  .enlarge .picture :global(:is(path,circle,ellipse,use,polygon,rect,line)) {
+    pointer-events:visiblePainted;
+    cursor:pointer;
+  }
+  .enlarge .picture :global(:is(.cloud-breath,.bubble,.tail-wake,.surface-life) *) { pointer-events:none; }
+  .picture { display: block; width: 112%; margin-left: -6%; }
+  .picture > svg { display: block; width:100%; overflow:visible; }
+  .label {
+    display:inline-flex; align-items:center; gap:10px; min-height:44px;
+    font:500 clamp(16px,1.35vw,19px) var(--sans); color:#244a3f;
+    text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper);
+  }
+  .sprig { width:clamp(26px,3vw,42px); color:#98632d; }
+  .sprig.right { order:1; transform:scaleX(-1); }
+  .enlarge:is(:hover,:focus-visible) .label { color:var(--son-ta); }
+  .folio.dragon { position:relative; width:min(96%,1180px); margin:auto; padding:3vw 0 2vw; }
+  .dragon .picture { margin:0 auto; width:100%; }
+  .dragon small { display:none; }
+  .folio.side { position:relative; top:auto; margin:auto; width:min(96%,960px); padding:38px 0 48px; }
+  .folio.side .enlarge .picture { width:min(100%,550px); margin:auto; }
+  .folio[data-folio="thanglong"] .label { font:300 clamp(24px,3vw,38px) var(--display); }
+  @media(min-width:851px) {
+    .folio.side .enlarge { display:grid; grid-template-columns:56% 44%; align-items:center; }
+    .folio.side .label { justify-self:center; margin-bottom:58px; font:300 clamp(30px,3.1vw,46px) var(--display); background:none; }
+    .folio.side figcaption { position:absolute; top:51%; left:78%; translate:-50% 0; width:34%; }
+    .folio.right-bank .enlarge { grid-template-columns:44% 56%; }
+    .folio.right-bank .picture { grid-area:1 / 2; }
+    .folio.right-bank figcaption { left:22%; }
+    .folio.right-bank [data-perch] { left:50%; top:calc(100% + 38px); }
+  }
+  @media(min-width:761px) {
+    .folio:not(.dragon) { position:sticky; top:8vh; align-self:start; }
+  }
+  @media(max-width:850px) {
+    .side .enlarge .label { font:300 clamp(26px,4.4vw,34px)/1.2 var(--display); }
+    .folio.side { padding-block:clamp(64px,12vw,92px) clamp(64px,13vw,106px); }
+    .folio.side .enlarge .picture { width:min(96%,470px); }
+    .folio.side figcaption { max-width:min(85%,32ch); }
+    .folio.dragon { padding:38px 0; }
+    .dragon dialog .detail { overflow-x:auto; }
+    .dragon dialog .detail .picture { width:820px; }
+    .dragon small { display:block; margin:8px 0 16px; color:var(--soft); }
+  }
+  figcaption { position:relative; margin:8px auto 0; max-width:33ch; text-align:center; font-size:16px; line-height:1.45; text-wrap:balance; color:#304b40; background:radial-gradient(ellipse,#fbfaf7e6 30%,transparent 75%); text-shadow:0 0 4px var(--paper); }
+  [data-perch] { position:absolute; top:50%; left:-28px; }
+  @media(max-width:480px) { figcaption { max-width:75%; font-size:15px; } }
+  @media(min-width:851px) {
+    .dragon .spread { display:block; padding-block:12px 24px; }
+    .dragon .legend { max-width:none; }
+    .dragon dialog .picture { width:min(100%,105svh); }
+    .dragon .legend h3 { margin:0 16px; font-size:clamp(30px,2.8vw,42px); display:inline; }
+    .dragon .history { grid-template-columns:repeat(3,1fr); gap:3%; }
+  }
+  @media(max-width:760px) {
+    .folio { grid-area:3 / 1; width:min(100%,430px); margin:0 auto; }
+    .label { font-size:16px; }
+  }
+  @media(max-width:480px) {
+    .dragon dialog .detail .picture { width:660px; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:view()) {
+      .enlarge .picture {
+        animation: drift-in linear both;
+        animation-timeline:view();
+        animation-range:entry 0% entry 95%;
+      }
+      @keyframes drift-in {
+        from { translate:0 9px; opacity:.84; }
+        to { translate:0 0; opacity:1; }
+      }
+    }
+  }
+</style>
+<script>
+  import { turnPaper } from '../lib/paper-turn';
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const folios = Array.from(document.querySelectorAll<HTMLElement>('.folio'));
+  for (const figure of folios) {
+    const dialog = figure.querySelector('dialog')!;
+    const button = figure.querySelector<HTMLButtonElement>('.enlarge')!;
+    const picture = button.querySelector('.picture')!;
+    const art = picture.querySelector('svg')!;
+    const gaze = art.querySelector<SVGGElement>('[data-gaze]');
+    const sheen = art.querySelector<SVGElement>('[data-sheen]');
+    function follow(e: PointerEvent) {
+      if (!motion.matches || (!gaze && !sheen)) return;
+      const matrix = art.getScreenCTM();
+      if (!matrix) return;
+      const p = new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+      if (gaze) {
+        const [x,y,r] = gaze.dataset.gaze!.split(' ').map(Number);
+        const dx=p.x-x, dy=p.y-y, f=r/Math.max(55,Math.hypot(dx,dy));
+        gaze.style.transform=`translate(${dx*f}px,${dy*f}px)`;
+      }
+      if (sheen) sheen.style.transform=`translateX(${Math.min(412,Math.max(180,p.x))}px)`;
+    }
+    picture.addEventListener('pointermove',follow);
+    picture.addEventListener('pointerleave',()=>{
+      gaze?.style.removeProperty('transform');
+      sheen?.style.removeProperty('transform');
+    });
+    function greet() {
+      if (!motion.matches) return;
+      for (const item of art.querySelectorAll<SVGElement>('[data-gesture]')) {
+        if (item.getAnimations().length) continue;
+        const turn = Number(item.dataset.gesture)*.65;
+        item.animate([{rotate:'0deg'},{rotate:`${turn}deg`},{rotate:'0deg'}],
+          {duration:1650,easing:'ease-in-out'});
+      }
+    }
+    figure.addEventListener('guide-arrival',greet);
+    picture.addEventListener('pointerdown',greet);
+    // Move the original so its SVG paint server IDs remain unique.
+    button.onclick = () => {
+      button.style.height = `${button.offsetHeight}px`;
+      dialog.querySelector('.detail')!.append(picture);
+      dialog.showModal();
+      dialog.querySelector('.reading')!.scrollTop = 0;
+      dialog.querySelector('.detail')!.scrollLeft = 0;
+    };
+    const coin = dialog.querySelector<HTMLElement>('.coin-study');
+    if (coin) {
+      const study = coin.closest('details')!;
+      study.ontoggle = () => {
+        if (study.open) coin.scrollIntoView({block:'nearest'});
+      };
+    }
+    function turn(direction:number) {
+      const destination = folios[(folios.indexOf(figure)+direction+folios.length)%folios.length];
+      turnPaper(dialog,destination.querySelector('dialog')!,direction,()=>{
+        const next = destination.querySelector<HTMLButtonElement>('.enlarge')!;
+        next.focus({preventScroll:true});
+        next.click();
+      });
+    }
+    dialog.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach(b=>{
+      b.onclick = () => turn(Number(b.dataset.turn));
+    });
+    dialog.onkeydown = e=>{
+      if (e.target instanceof HTMLInputElement || e.target === dialog.querySelector('.detail')) return;
+      if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+        e.preventDefault();
+        turn(e.key==='ArrowLeft' ? -1 : 1);
+      }
+    };
+    dialog.onclose = () => {
+      for (const section of dialog.querySelectorAll('details')) section.open=false;
+      button.prepend(picture);
+      button.style.height = '';
+      if (!document.querySelector('dialog[open]') && !button.matches(':hover') &&
+          (button.getBoundingClientRect().bottom < 0 || button.getBoundingClientRect().top > innerHeight))
+        button.scrollIntoView({block:'center',behavior:'instant'});
+    };
+    dialog.onpointerdown = e => {
+      if (e.target !== dialog || e.button!==0) return;
+      const box = dialog.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+    };
+  }
+</script>

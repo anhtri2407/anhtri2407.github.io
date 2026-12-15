@@ -13,4 +13,27 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
+  schema: z.object({
+    pubDate: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    year: z.number(),
+    url: z.union([z.string().url(), z.string().regex(/^\/(?![\\/])/)]).optional(),
+    repo: z.string().url().optional(),
+    status: z.enum(['đang làm', 'đã xong', 'tạm dừng']).default('đang làm'),
+    order: z.number().default(0),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, notes, projects };

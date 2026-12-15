@@ -1,16 +1,20 @@
 ---
 import Doodle from './Doodle.astro';
+import NgheMark from './NgheMark.astro';
 
 const pathname = Astro.url.pathname;
 const links = [
   { href: '/blog/', label: 'bài viết' },
+  { href: '/projects/', label: 'dự án' },
+  { href: '/notes/', label: 'ghi chú' },
   { href: '/about/', label: 'về mình' },
 ];
 ---
 
-<header class="site-header wrap">
+<header class="site-header wrap-wide">
   <a class="wordmark" href="/" aria-label="Trang chủ">
-    anhtri<Doodle name="spark" class="wordmark-spark" />
+    <NgheMark variant="ink" class="wordmark-mark" />
+    <span>anhtri</span><Doodle name="spark" class="wordmark-spark" />
   </a>
   <nav aria-label="Điều hướng chính">
     {links.map(({ href, label }) => (

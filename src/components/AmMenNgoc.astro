@@ -1,0 +1,98 @@
+---
+import CanhSen from './CanhSen.astro';
+
+const belly = 'M242 96C220 128 146 128 132 223C117 326 197 379 248 388Q303 398 363 386C441 359 493 290 466 205C444 134 378 122 357 96Z';
+---
+<defs>
+  <radialGradient id="ngoc-clay" cx=".37" cy=".29" r=".77">
+    <stop stop-color="#f8efbb"/><stop offset=".41" stop-color="#c1d197"/>
+    <stop offset=".74" stop-color="var(--men-ngoc)"/><stop offset=".95" stop-color="#497962"/>
+    <stop offset="1" stop-color="#2e594b"/>
+  </radialGradient>
+  <linearGradient id="ngoc-rim">
+    <stop stop-color="#507c64"/><stop offset=".22" stop-color="#c4d795"/>
+    <stop offset=".43" stop-color="#eee7ab"/><stop offset=".8" stop-color="#91ae76"/>
+    <stop offset="1" stop-color="#44694d"/>
+  </linearGradient>
+  <linearGradient id="ngoc-light">
+    <stop stop-color="#fff9d9" stop-opacity="0"/><stop offset=".4" stop-color="#fff9d9" stop-opacity=".49"/>
+    <stop offset=".5" stop-color="#fff9d9" stop-opacity=".17"/><stop offset="1" stop-color="#fff9d9" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="ngoc-edge"><path d={belly}/></clipPath>
+  <g id="ngoc-cloud" stroke-width="2.2">
+    <path d="M-37 0Q-26 -4 -24 -14Q-9 -7 0 -21Q8 -8 24 -14Q26 -4 37 0Q26 1 20 8C12 3 9 18 0 18S-12 4 -21 8Q-27 0 -37 0Z" fill="url(#ngoc-rim)"/>
+    <path d="M-26 -2Q-17 -7 -9 -2Q-4 -11 3 -8C14 -6 11 5 5 4Q0 4 3 0M11 8Q14 -3 25 -2M-13 4Q-3 3 0 12" stroke-width="1.6"/>
+    <path d="M-24 -10Q-10 -4 0 -16Q11 -5 23 -10" stroke="#fff2b0"/>
+  </g>
+  <g id="ngoc-leaf">
+    <CanhSen />
+  </g>
+  <g id="ngoc-lotus" stroke-width="2.1">
+    {[-66,66,-43,43,-22,22,0].map(a=><use href="#ngoc-leaf" fill="url(#ngoc-rim)" transform={`rotate(${a}) scale(.74 ${1-Math.abs(a)/270})`} />)}
+    <path d="M-34 -6Q-20 16 0 8Q19 16 34 -6Q0 2 -34 -6Z" fill="url(#ngoc-rim)"/>
+  </g>
+  <g id="ngoc-stem" stroke-width="2.1">
+    <path d="M0 0C13 -51 -89 -56 -75 -1C-67 27 -18 28 -23 0C-26 -18 -54 -11 -44 3Q-40 8 -37 2M-70 -25Q-76 -44 -100 -45Q-95 -24 -70 -25M-76 2Q-87 -19 -107 -9Q-100 10 -76 2"/>
+    <path d="M-4 4Q-5 -29 -34 -28Q-29 -21 -39 -18Q-3 -18 -9 9M-50 18Q-28 15 -29 35Q-47 33 -50 18M-58 -29Q-41 -58 -20 -42Q-38 -37 -58 -29Z"/>
+  </g>
+</defs>
+<g stroke="#416b55" stroke-width="1.7">
+  <path d="M28 379Q94 360 187 378T419 379T582 366M48 395Q172 383 266 399T543 390M139 416Q219 408 328 416M360 408H487"/>
+  <ellipse cx="306" cy="390" rx="172" ry="14" fill="#638b73" stroke="none" opacity=".21"/>
+</g>
+<g stroke="#304b38" fill="url(#ngoc-rim)" stroke-width="3.5">
+  <!-- The tail doubles back to form the handle. -->
+  <path d="M389 140C477 45 590 110 548 210C528 259 485 266 457 301L438 257Q451 229 491 218C552 187 518 102 461 137L416 176Z"/>
+  <path d="M406 139C495 50 602 153 510 231L455 272" fill="none" stroke="#e3e8a7" stroke-width="5"/>
+  <path d="M421 132Q455 95 498 101C562 115 564 198 510 230Q483 247 466 265" stroke-width="1.9" fill="none"/>
+  <path d="M425 146C427 115 475 107 475 64Q488 78 475 99Q510 77 519 43Q546 83 506 109C558 99 559 129 546 136Q522 111 482 127L439 168Z"/>
+  <path d="M437 142Q451 124 475 108Q508 94 518 70Q517 95 492 107M505 111Q535 106 544 124" fill="none" stroke-width="2"/>
+  <path d="M154 273C94 256 105 181 67 153L37 126Q42 105 63 104L106 127Q132 148 154 162L194 176Z"/>
+  <path d="M93 160Q133 195 125 234M111 166Q146 186 138 212" stroke="#d5df9e" fill="none"/>
+  <path d="M226 367L223 389Q302 406 378 389L375 361Z" fill="#9a713e"/>
+  <path d={belly} fill="url(#ngoc-clay)" stroke-width="4"/>
+  <g clip-path="url(#ngoc-edge)" fill="none" stroke="#416c4d">
+    <path d={belly} fill="url(#gom-grain)" opacity=".54"/>
+    <g opacity=".55" stroke-width="1.3">
+      {Array.from({length:13},(_,i)=><path d={`M${149+i*3} ${255+i*7}q${4+i*2} 44 ${65+i*5} 86M${453-i*2} ${189+i*6}q${20-i} 70 ${-26-i*4} 122`}/>)}
+    </g>
+    <path d="M244 114C147 159 127 317 250 387M275 118C233 189 224 319 285 397M326 117C367 198 375 311 326 398M362 115C454 164 470 313 360 390" stroke-width="8" opacity=".15"/>
+    <path d="M412 134C466 229 450 331 344 391L506 395V144Z" fill="url(#gom-lines)" opacity=".38"/>
+    <path d="M137 170Q297 219 460 169M133 175Q297 225 461 175M158 132Q300 176 444 131M164 128Q300 170 435 128" stroke-width="2.4"/>
+    <path d="M148 173Q298 218 455 172M164 130Q301 172 436 130" stroke="#faf0b7" stroke-width="2"/>
+    {[-1.5,-.5,.5,1.5].map(i=><use href="#ngoc-cloud" transform={`translate(${300+i*73} ${176-i*i*6}) rotate(${-i*8}) scale(${1.04-i*i*.08} .91)`}/>)}
+    <g transform="translate(301 291)">
+      {[-1,1].map(i=><g transform={`scale(${i} 1)`}>
+        <use href="#ngoc-stem" transform="translate(-20 21) scale(1.03 .71)"/>
+        <use href="#ngoc-lotus" transform="translate(-105 -29) rotate(16) scale(.7 .87)"/>
+        <path d="M-3 36Q-8 7 -56 7Q-87 7 -100 -22" stroke-width="1.7"/>
+      </g>)}
+      <use href="#ngoc-lotus" transform="scale(1.32)"/>
+    </g>
+    <path d="M157 311Q302 354 450 309M163 318Q305 358 441 316" stroke-width="2.3"/>
+    {Array.from({length:11},(_,n)=>n-5).map(i=><use href="#ngoc-leaf" transform={`translate(${300+i*22} ${388-i*i*.84}) rotate(${-i*5}) scale(.6 .75)`} stroke-width="2.5"/>)}
+    <path d="M152 191Q139 230 149 261M154 174L159 165M169 312Q188 345 223 356M409 316Q432 302 442 265" stroke="#ffface" opacity=".62" stroke-width="3.2"/>
+    <path d="M138 237Q148 248 153 269L176 281L184 299M151 263L166 247L163 233M424 341L420 314L436 292L457 287M420 314L399 308M437 292L433 271L440 263" opacity=".45" stroke-width="1"/>
+    <g data-sheen><path d="M-79 96Q-124 232 -56 362H49Q-25 222 56 97Z" stroke="none" fill="url(#ngoc-light)"/></g>
+    <path d="M187 164Q166 185 166 226M167 240L169 251" stroke="#fff9ce" stroke-width="5" opacity=".7"/>
+  </g>
+  <path d="M242 48L239 99Q238 114 218 119Q299 148 382 119Q364 114 361 99L358 48Z"/>
+  <path d="M241 83Q301 99 359 83M239 94Q302 109 361 94M229 113Q302 131 371 113" fill="none" stroke-width="2"/>
+  <ellipse cx="300" cy="48" rx="61" ry="12"/>
+  <ellipse cx="300" cy="48" rx="52" ry="7.5" fill="#345546" stroke-width="2"/>
+  <path d="M253 62Q282 68 321 67M246 101Q268 109 307 108" stroke="#fff2bb" fill="none"/>
+  <!-- Moulded spout, with an open lip and swept crest. -->
+  <path d="M52 117Q77 93 108 113C129 99 134 68 139 56Q157 75 141 104Q171 89 178 70Q191 109 152 132Q156 163 127 184Q104 179 88 152Q55 150 36 125Z"/>
+  <path d="M111 114Q136 119 142 79M125 125Q157 119 169 98M116 161Q135 163 141 137Q127 152 122 142M77 131Q100 138 111 160" stroke-width="2.3" fill="none"/>
+  <path d="M70 121Q50 114 51 81Q29 98 44 124Q28 120 23 103Q11 125 37 140Q59 147 81 132Z"/>
+  <ellipse cx="49" cy="131" rx="23" ry="7" transform="rotate(20 49 131)" fill="#3b5642"/>
+  <path d="M72 117Q94 87 117 120Q92 141 72 117Z" fill="#e2db94"/>
+  <circle cx="94" cy="116" r="9" fill="#55805b"/><circle cx="92" cy="114" r="2.7" fill="#fff8bf" stroke="none"/>
+  <path d="M84 100Q111 87 125 65Q125 93 103 99M63 144Q72 173 101 156Q78 164 76 145Z" stroke-width="2.3"/>
+</g>
+<style>
+  [data-sheen] { transform:translateX(245px); }
+  @media(prefers-reduced-motion:no-preference) {
+    [data-sheen] { transition:transform .9s ease-out; }
+  }
+</style>

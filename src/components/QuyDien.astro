@@ -1,0 +1,133 @@
+---
+import CanhSen from './CanhSen.astro';
+import CucDay from './CucDay.astro';
+import NepChua from './NepChua.astro';
+
+// An imagined bronze, not a reconstruction of the lost bell.
+const mantle = 'M154 344Q178 296 178 175C179 106 224 83 284 82C346 83 389 109 391 175Q394 297 417 344Q288 372 154 344Z';
+---
+<defs>
+  <linearGradient id="qd-bronze">
+    <stop stop-color="#493728"/><stop offset=".11" stop-color="var(--dong-co)"/>
+    <stop offset=".29" stop-color="var(--vang-dat)"/><stop offset=".52" stop-color="#ae7940"/>
+    <stop offset=".79" stop-color="#546e54"/><stop offset=".94" stop-color="#2a5349"/>
+    <stop offset="1" stop-color="#65482d"/>
+  </linearGradient>
+  <linearGradient id="qd-lip" x2=".08" y2="1">
+    <stop stop-color="#f3cc76"/><stop offset=".46" stop-color="#a7773e"/>
+    <stop offset="1" stop-color="#493b26"/>
+  </linearGradient>
+  <clipPath id="qd-body"><path d={mantle}/></clipPath>
+  <g id="qd-loop" fill="url(#qd-bronze)" stroke="#3c3322" stroke-width="3.1">
+    <path d="M0 21C-46 15 -43 68 -68 57Q-88 46 -85 76Q-72 97 -39 74C-19 60 -24 39 0 43Z"/>
+    <path d="M-51 65C-59 39 -34 30 -24 10Q-17 23 -32 36Q-9 31 -14 8Q5 28 -18 43Q-37 45 -39 64Z"/>
+    <path d="M-44 60Q-70 37 -79 61L-97 59Q-109 76 -89 81L-67 80Q-48 84 -44 60Z" fill="#ad8245"/>
+    <path d="M-96 65Q-81 40 -101 41Q-91 31 -82 46L-84 65M-93 71Q-63 77 -56 63M-30 54Q-22 42 -9 39M-57 58Q-50 39 -37 33" fill="none" stroke-width="2"/>
+    <circle cx="-69" cy="61" r="6" fill="#e9be6a"/><circle cx="-71" cy="61" r="2"/>
+    <path d="M-76 52L-60 49M-48 44L-31 24M-22 36L-14 28M-85 75H-73" stroke="#ecd28e" stroke-width="1.8"/>
+  </g>
+  <g id="qd-petal" transform="scale(.61 .6)" stroke-width="2.8" fill="url(#qd-lip)">
+    <CanhSen />
+  </g>
+  <g id="qd-rush" fill="#558263" stroke="#365741" stroke-width="1.6">
+    <path d="M0 0Q10 -65 -12 -114Q19 -80 0 0Q-4 -59 -49 -65Q-17 -50 0 0Q23 -58 49 -62Q23 -40 0 0Z"/>
+    <path d="M0 -4Q11 -95 2 -142" fill="none"/>
+    <path d="M2 -120Q-6 -129 -6 -162Q0 -174 4 -159L8 -128Z" fill="#ad6e39"/>
+    <path d="M-2 -157L2 -137M-27 -55L-13 -43M9 -30L27 -49" stroke="#ead386"/>
+  </g>
+</defs>
+<g class="surface-life" stroke="#658572" stroke-width="1.7">
+  <path d="M5 300Q50 244 87 275Q145 150 204 267L354 279Q423 124 492 247Q536 202 595 293Z" stroke="none" fill="var(--lam-khoi)"/>
+  <path d="M14 293Q103 277 164 290T583 292M32 308H154M427 305H555M464 316H570"/>
+  <g transform="translate(486 230) scale(.77)">
+    <path d="M-11 6H11L9 81H-9ZM-61 9Q-21 24 -8 52M61 9Q21 24 8 52" fill="#b99b68" stroke-width="5"/>
+    <path d="M-5 12V76M-57 83H57M-39 89H29" stroke="#fff6d6"/>
+    <NepChua/>
+  </g>
+  <g transform="translate(100 284) scale(.66)"><NepChua/></g>
+</g>
+<g stroke="#568174" stroke-width="1.9">
+  <path d="M24 333Q146 304 300 328T573 309M47 355Q245 341 460 354M137 390Q218 379 306 393T556 385M220 407H409"/>
+  <ellipse cx="280" cy="355" rx="187" ry="23" fill="#567a63" opacity=".21" stroke="none"/>
+  <use href="#qd-rush" transform="translate(139 332) rotate(6) scale(.32)"/>
+  <use href="#qd-rush" transform="translate(45 366) rotate(-9) scale(.43)"/>
+  <use href="#qd-rush" transform="translate(443 350) rotate(16) scale(.47)"/>
+</g>
+<g id="qd-bell" stroke="#41331f" fill="none">
+  <path d="M207 78L234 71L251 89Q228 94 207 106ZM363 78L336 71L319 89Q342 94 363 106Z" fill="url(#qd-bronze)"/>
+  <g transform="translate(285 4)">
+    <use href="#qd-loop"/><use href="#qd-loop" transform="scale(-1 1)"/>
+    <circle data-crown cx="0" cy="30" r="14" fill="url(#qd-lip)"/>
+    <circle cy="30" r="7" stroke-width="1.8"/>
+  </g>
+  <path d={mantle} fill="url(#qd-bronze)" stroke-width="4"/>
+  <g clip-path="url(#qd-body)">
+    <path d={mantle} fill="url(#chuong-grain)" stroke="none"/>
+    <path d="M337 86Q390 144 363 229T390 370H445V80Z" fill="url(#chuong-lines)" opacity=".49" stroke="none"/>
+    <path d="M180 144Q280 111 388 144M178 151Q278 118 390 151M167 190Q286 167 400 190M162 276Q287 286 405 276M162 311Q284 331 405 311" stroke-width="4"/>
+    <path d="M182 143Q280 110 389 143M177 188Q286 165 399 188M164 274Q287 284 405 274M164 309Q284 329 405 309M203 159L197 262M365 158L372 262" stroke="#ebc375" stroke-width="1.9"/>
+    {Array.from({length:11},(_,n)=>n-5).map(i=><use href="#qd-petal" transform={`translate(${285+i*19} ${130+i*i*.48}) rotate(${i*2.4}) scale(.68 .91)`}/>)}
+    {Array.from({length:13},(_,n)=>n-6).map(i=><use href="#qd-petal" transform={`translate(${285+i*19} ${284-i*i*.12}) rotate(${180-i*2}) scale(.68 .83)`}/>)}
+    <path d="M211 181Q214 232 205 278M358 181Q357 234 365 277M217 181Q220 232 211 278M352 181Q351 234 359 277" stroke-width="2.1"/>
+    <g transform="translate(285 160)" color="#513920">
+      {[-1,1].map(k=><g transform={`scale(${k} 1) rotate(3) scale(.53 .54)`}><CucDay count={2}/></g>)}
+    </g>
+    {[-1,1].map(side=><g transform={`translate(285 224) scale(${side} 1)`} stroke-width="1.9">
+      <path d="M33 -10Q41 -29 58 -29Q49 -18 57 -4Q35 -6 32 14Q39 34 56 38Q50 25 60 21Q39 22 49 8Q52 3 54 8M83 28Q101 16 90 -10Q83 -18 80 -3Q78 4 83 6"/>
+      <path d="M35 -8Q51 -23 52 -22M43 30L56 35M80 35Q105 20 94 -12" stroke="#ebbf69"/>
+    </g>)}
+    <g transform="translate(285 227)">
+      {Array.from({length:12},(_,i)=><use href="#qd-petal" transform={`rotate(${i*30}) scale(.58 1.12)`}/>)}
+      <circle r="26" fill="url(#qd-lip)"/><circle r="20" fill="url(#qd-bronze)"/>
+      <circle r="14" stroke="#e4b75c"/><path d="M-12 1Q-11 -10 0 -11" stroke="#ffe4a1" stroke-width="3"/>
+    </g>
+    {[0,5,10].map(y=><path transform={`translate(0 ${y})`} d="M152 324q16 -9 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0" stroke-width="1.8"/>)}
+  </g>
+  <path d="M154 339Q273 361 415 339L424 354Q291 379 145 354Z" fill="url(#qd-lip)" stroke-width="3.2"/>
+  <path d="M158 347Q256 364 386 351" stroke="#ffe49c" stroke-width="1.7"/>
+</g>
+<g class="petal" fill="#d87352" stroke="#983e2f" stroke-width="1.4">
+  <path d="M-13 0Q-4 -13 13 0Q4 10 -13 0Z"/><path d="M-10 0L6 -1" stroke="#ffd891"/>
+</g>
+<g stroke="#306755" stroke-width="1.9" class="water-mark">
+  {[0,1,2].map(i=><ellipse class="wave" style={`--delay:${i*.34}s`} cx="293" cy="362" rx="179" ry="28"/>)}
+  <path d="M91 365Q186 351 251 368T388 367M160 375H267M59 380H149M327 380H390"/>
+</g>
+<g transform="translate(458 362) scale(.28) translate(-395 -362)" stroke="#303f2d" stroke-width="4" fill="#779062">
+  <g class="turtle">
+    <path d="M487 345Q507 351 517 326C535 291 562 313 561 326Q563 339 540 338Q521 345 515 361L483 365Z"/>
+    <path d="M514 346L530 329Q547 335 559 327Q554 338 537 337L521 350" fill="#dbb968" stroke-width="1.7"/>
+    <circle cx="544" cy="320" r="4.8" fill="#26281c"/><circle cx="545" cy="318" r="1.5" stroke="none" fill="white"/>
+    <path d="M529 317L534 313M526 322L530 321M518 334L524 330M555 321L556 322" stroke-width="1.6"/>
+  </g>
+  <path d="M395 357Q404 321 436 317Q480 308 509 349L520 359Q461 372 395 357Z" fill="#52664b"/>
+  <path d="M398 352Q454 363 511 352L518 360Q449 372 397 358Z" fill="#c4a15d"/>
+  <path d="M433 318L449 326L466 317L483 337L470 354L439 355L431 336L449 326M431 336L412 332L407 352M483 337L498 336M422 354L414 363M446 357V365M478 356L482 363M497 353L503 361" fill="none" stroke-width="2"/>
+  <path d="M437 337L450 330L463 323L475 337L467 348H442ZM412 349L416 337L426 339L432 352M490 348L486 341L498 339" fill="none" stroke="#d5bc70" stroke-width="1.4"/>
+</g>
+<path d="M376 363Q430 355 486 364T575 359M419 372Q478 369 533 374" fill="#e2efe4" stroke="#467563" stroke-width="2"/>
+<use href="#qd-rush" transform="translate(132 385) rotate(18) scale(.22)"/>
+<style>
+  .wave { opacity:0; transform-origin:293px 362px; }
+  .petal { transform:translate(392px,358px); }
+  @media(prefers-reduced-motion:no-preference) {
+    .turtle { transform-origin:495px 352px; animation:peek 12s ease-in-out infinite; }
+    .petal { animation:slide 15s ease-in-out infinite; }
+    :global(dialog[open]) .wave { animation:spread 2.9s ease-out var(--delay); }
+    @keyframes peek {
+      0%,17%,100% { transform:translate(-22px,5px) rotate(12deg); }
+      42%,72% { transform:translate(0,-6px) rotate(-5deg); }
+    }
+    @keyframes spread {
+      from { scale:.22; opacity:.85; } to { scale:1.58; opacity:0; }
+    }
+    @keyframes slide {
+      0%,44% {transform:translate(222px,36px) rotate(55deg);opacity:0}
+      53% {transform:translate(197px,136px) rotate(-13deg);opacity:1}
+      63% {transform:translate(179px,239px) rotate(68deg)}
+      71% {transform:translate(157px,363px) rotate(5deg)}
+      90% {transform:translate(222px,378px) rotate(-9deg);opacity:1}
+      100% {transform:translate(248px,383px);opacity:0}
+    }
+  }
+</style>

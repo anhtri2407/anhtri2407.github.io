@@ -1,0 +1,40 @@
+---
+const flowers = [
+  [555, 49, 1, 1, -12],
+  [518, 28, .72, .58, 36],
+  [535, 91, .78, .86, 15],
+  [575, 14, .51, .67, 24],
+];
+---
+<defs>
+  <linearGradient id="mai-petal" x2=".2" y2="1">
+    <stop stop-color="#fff29b"/><stop offset=".46" stop-color="#ffd447"/><stop offset="1" stop-color="#dc8116"/>
+  </linearGradient>
+  <g id="mai-bloom" stroke-linecap="round">
+    {[0,74,142,218,287].map((a,i)=><g transform={`rotate(${a}) scale(${i===1?.92:1} ${i===3?.91:1})`}>
+      <path d="M0 1C-3 -3 -10 -5 -9 -12Q-9 -18 -3 -18Q0 -21 3 -18C10 -18 12 -10 6 -5L1 1Z" fill="url(#mai-petal)" stroke="#975316" stroke-width="1.2"/>
+      <path d="M-6 -13Q-5 -16 -2 -16M-1 -6Q-4 -8 -4 -11M1 -7L3 -12" stroke="#fff1a8" stroke-width="1"/>
+    </g>)}
+    <circle r="4.7" fill="#d67c16" stroke="none"/>
+    {Array.from({length:13},(_,i)=><g transform={`rotate(${i*360/13})`}>
+      <path d={`M0 0Q-1 -4 1 ${-6-i%3}`} stroke="#873d16" stroke-width=".78"/>
+      <circle cx="1" cy={-6-i%3} r="1.1" fill="#b35017" stroke="none"/>
+    </g>)}
+    <circle r="2" stroke="none" fill="#ffe994"/>
+  </g>
+  <g id="mai-bud" stroke-width="1.2">
+    <path d="M0 0C-8 -3 -5 -15 0 -15C6 -15 7 -3 0 0Z" fill="#ffcf42" stroke="#a15b1a"/>
+    <path d="M0 1Q-5 1 -6 -8L-1 -4L4 -9Q6 -3 0 1Z" fill="#71905a" stroke="#445533"/>
+    <path d="M-2 -8L-1 -12" stroke="#fff7bf"/>
+  </g>
+</defs>
+<g stroke="#533626" stroke-width="1.6">
+  <path d="M481 143L498 101L510 91L524 56L546 42L562 19L593 -8L564 23L550 48L529 60L514 94L503 104L489 144Z" fill="#84512e"/>
+  <path d="M513 92L533 90L566 71M529 58L518 30L497 12M519 33L522 9M549 46L576 43L597 31M561 23L557 -3M532 91L556 99" stroke-width="2.4"/>
+  <path d="M505 98L512 91L521 69M532 53L544 45M554 38L560 29" stroke="#daae69"/>
+  <path d="M528 57Q499 58 491 36Q512 38 528 57ZM542 86Q564 86 579 118Q557 112 542 86ZM560 22Q534 15 534 -4Q551 0 560 22Z" fill="#688755" stroke="#3b5b3f"/>
+  <path d="M522 54L497 40M549 92L574 112M557 18L537 0" stroke="#e7dc91" stroke-width="1"/>
+  {[[497,12,-42],[522,10,4],[557,-2,-15],[592,-7,42],[593,33,69],[564,72,42],[555,98,94],[577,43,112]].map(([x,y,r])=>
+    <use href="#mai-bud" transform={`translate(${x} ${y}) rotate(${r}) scale(.84)`}/>)}
+  {flowers.map(([x,y,w,h,a])=><use href="#mai-bloom" transform={`translate(${x} ${y}) rotate(${a}) scale(${w} ${h})`}/>)}
+</g>

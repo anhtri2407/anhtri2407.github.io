@@ -1,12 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Doodle from '../components/Doodle.astro';
+import NgheStyled from '../components/NgheStyled.astro';
 ---
 
 <BaseLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại.">
-  <section class="page-head wrap">
-    <Doodle name="cloud" class="lost-cloud" />
+  <section class="page-head wrap lost">
+    <div class="lost-nghe"><NgheStyled look="dongho" /></div>
     <h1>Không có trang này.</h1>
-    <p class="lede">Có thể đường dẫn đã đổi. <a href="/">Về trang chủ</a></p>
+    <p class="lede">Nghê cũng không trông thấy trang bạn tìm. <a href="/">Về trang chủ</a></p>
   </section>
 </BaseLayout>
+
+<style>
+  .lost {
+    text-align: center;
+  }
+  .lost-nghe {
+    width: min(300px, 70vw);
+    margin: 0 auto 12px;
+  }
+</style>

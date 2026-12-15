@@ -1,0 +1,88 @@
+---
+import './KhungTranh.css';
+import MucAm from './MucAm.astro';
+import SongNho from './SongNho.astro';
+
+interface Props {
+  id: string;
+  group: string;
+  titles: readonly string[];
+  index: number;
+  era: string;
+}
+const { id, group, titles, index, era } = Astro.props;
+---
+<dialog class="paper" id={id} data-book={group} aria-labelledby={`${id}-name`}>
+  <div class="gallery-head">
+    <span>{group}</span>
+    <button type="button" data-audio aria-pressed="false" aria-label="Âm thanh phong cảnh"><i aria-hidden="true"></i><span>Âm thanh</span></button>
+    <MucAm />
+    <form method="dialog"><button aria-label="Đóng tranh">×</button></form>
+  </div>
+  <div class="reading" tabindex="0" role="region" aria-labelledby={`${id}-name`}>
+    <div class="spread">
+      <div class="plate"><slot name="art"/></div>
+      <div class="legend">
+        <span class="sequence">0{index+1} / 0{titles.length}<span><SongNho count={3}/></span></span>
+        <h3 id={`${id}-name`}>{titles[index]}</h3>
+        <span class="era">{era}</span>
+        <div class="history"><slot/></div>
+      </div>
+    </div>
+    <slot name="sources"/>
+  </div>
+  <div class="turn">
+    <button type="button" aria-label="Tranh trước">←</button>
+    <div aria-hidden="true"><SongNho count={titles.length} active={index}/></div>
+    <button type="button">{titles[(index+1)%titles.length]} <span>→</span></button>
+  </div>
+</dialog>
+<script>
+  import { turnPaper } from '../lib/paper-turn';
+  const pages = Array.from(document.querySelectorAll<HTMLDialogElement>('dialog[data-book]'));
+  function show(page: HTMLDialogElement) {
+    page.showModal();
+    page.querySelector('.reading')!.scrollTop = 0;
+  }
+  function followLink() {
+    const page = pages.find(p => `#${p.id}` === location.hash);
+    if (!page || document.querySelector('dialog[open]')) return;
+    const trigger = document.querySelector<HTMLElement>(`[aria-controls="${page.id}"]`);
+    trigger?.scrollIntoView({block:'center', behavior:'instant'});
+    trigger?.focus({preventScroll:true});
+    show(page);
+    history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  window.addEventListener('hashchange',followLink);
+  window.addEventListener('load',followLink,{once:true});
+  for (const page of pages) {
+    const book = pages.filter(p => p.dataset.book === page.dataset.book);
+    const turn = (step:number) => {
+      const next = book[(book.indexOf(page)+step+book.length)%book.length];
+      turnPaper(page,next,step,()=>show(next));
+    };
+    page.querySelectorAll<HTMLButtonElement>('.turn button').forEach((button,i) => {
+      button.onclick = () => turn(i ? 1 : -1);
+    });
+    page.onkeydown = event => {
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      turn(event.key === 'ArrowLeft' ? -1 : 1);
+    };
+    page.onpointerdown = event => {
+      if (event.target !== page || event.button !== 0) return;
+      const box = page.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) page.close();
+    };
+    page.onclose = () => {
+      page.querySelectorAll('details').forEach(d => d.open = false);
+    };
+    document.querySelectorAll(`[aria-controls="${page.id}"], .desk a[href="#${page.id}"]`).forEach(trigger => {
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        show(page);
+      });
+    });
+  }
+</script>

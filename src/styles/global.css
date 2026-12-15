@@ -182,23 +182,30 @@
   --soft: #6f6b64;
   --faint: #76716a;
   --rule: #e9e5dd;
-  --marker: #e8552d;
+  --marker: #1f4fd1;
+  --cobalt: #1f4fd1;
+  --ocean: #0f5e8f;
+  --sky: #5ea8e4;
+  --jade: #2a8a55;
+  --moon: #f6d36b;
+  --amber: #c98a1b;
   --code: #f3f0e9;
   --display: 'Alvis Display', Georgia, serif;
   --sans: 'Alvis Sans', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Alvis Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --astro-code-foreground: var(--ink);
   --astro-code-background: var(--code);
-  --astro-code-token-keyword: #c2410c;
+  --astro-code-token-keyword: #1f4fd1;
   --astro-code-token-function: #1f1d1a;
-  --astro-code-token-constant: #9a3412;
-  --astro-code-token-string: #5f6b3a;
-  --astro-code-token-string-expression: #5f6b3a;
+  --astro-code-token-constant: #0f5e8f;
+  --astro-code-token-string: #3b6b63;
+  --astro-code-token-string-expression: #3b6b63;
   --astro-code-token-comment: #736e67;
   --astro-code-token-parameter: #6f6b64;
   --astro-code-token-punctuation: #7a756e;
   --astro-code-token-link: var(--marker);
   --wrap: 680px;
+  --wide: 1120px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -212,6 +219,21 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+.home {
+  --paper: #f8f5ec;
+  --ink: #263e32;
+  --cham: #284d59;
+  --men-ngoc: #83a68c;
+  --luc-non: #b9c7a1;
+  --son-ta: #a84631;
+  --vang-dat: #c99c4f;
+  --dong-co: #876037;
+  --hong-sen: #ce8276;
+  --lam-khoi: #b7d0cb;
+  --nuoc: color-mix(in srgb, var(--lam-khoi) 49%, var(--paper));
+  background-image: url('/giay-do.svg');
 }
 
 body {
@@ -269,6 +291,11 @@ a:hover {
   margin-inline: auto;
 }
 
+.wrap-wide {
+  width: min(var(--wide), 100% - 48px);
+  margin-inline: auto;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -311,10 +338,20 @@ a:hover {
 
 .wordmark {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
   font-size: 21px;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: -0.02em;
   text-decoration: none;
+}
+
+.wordmark-mark {
+  width: clamp(22px, 1.3em, 30px);
+  flex: none;
+  transform: translateY(1px);
 }
 
 .wordmark-spark {
@@ -380,6 +417,10 @@ nav a[aria-current='page'] {
   fill: var(--marker);
 }
 
+.doodle .ink-fill.jade {
+  fill: var(--jade);
+}
+
 .doodle mask path {
   fill: none;
   stroke: #fff;
@@ -441,10 +482,6 @@ h2 {
   font-size: 19.5px;
   line-height: 1.65;
   text-wrap: pretty;
-}
-
-.latest {
-  padding-top: clamp(88px, 13vw, 140px);
 }
 
 .section-head {
@@ -529,6 +566,269 @@ h2 {
   display: inline-block;
   margin-top: 28px;
   font-size: 16.5px;
+}
+
+/* ---------- home: Khuyen Nghe and Ly water motifs ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(560px, 100svh, 980px);
+  margin-top: -84px;
+  overflow: clip;
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+}
+
+/* the Nghê's bark, reused by the live sprite on the home page (and by .bark3d's keyframes) */
+.bark {
+  position: absolute;
+  left: 2%;
+  top: 22%;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 26px);
+  color: #1e1a16;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bark.on {
+  animation: bark 1.1s var(--ease) forwards;
+}
+
+@keyframes bark {
+  0% {
+    opacity: 0;
+    translate: 6px 6px;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -14px -22px;
+  }
+}
+
+.hero-nghe {
+  position: absolute;
+  left: 27%;
+  top: 82%;
+  width: min(30vw, clamp(190px, 39svh, 380px));
+  aspect-ratio: 1;
+  translate: -50% -88%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero-nghe {
+    left: 37%;
+    top: 79%;
+    width: min(72vw, 31svh, 315px);
+  }
+}
+
+.hero-inscription {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  translate: -50% -50%;
+  text-align: center;
+  width: max-content;
+  z-index: 1;
+}
+.hero-name {
+  margin: 0 0 clamp(10px,2svh,20px);
+  font: 300 min(10vw,14svh,134px)/1 var(--display);
+  color: #30271e;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.hero-down {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: max-content;
+  font-size: 15px;
+  color: #24564b;
+  display: grid;
+  justify-items: center;
+  text-decoration:none;
+  text-shadow:0 1px 3px var(--paper),0 0 6px var(--paper);
+  translate: -50% 0;
+}
+.hero-down svg { width:16px; }
+@media(max-aspect-ratio:1/1) {
+  .hero-inscription { top:34%; }
+  .hero-name { font-size:min(14vw,10svh); }
+}
+@media(max-width:600px) {
+  .hero-down { font-size:13px; }
+}
+
+/* ---------- chapters along the river ---------- */
+
+.chapters {
+  overflow-x: clip;
+}
+
+[data-sleep]:not(:has(dialog[open])) :is(svg, svg *), [data-sleep] .flight {
+  animation-play-state: paused !important;
+}
+
+.chapter {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  column-gap: 9%;
+  padding: clamp(72px, 7vw, 132px) max(7%, (100% - 1200px)/2);
+  scroll-margin-top: 24px;
+}
+
+.chapter > div {
+  grid-area: 2 / 1;
+  overflow-wrap: anywhere;
+}
+
+:is(.chapter:nth-child(even), #xuong-nho) > :is(div, .chapter-no) {
+  grid-column: 2;
+}
+
+.chapter-no {
+  grid-area: 1 / 1;
+  margin: clamp(0px, 3vw, 48px) 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--son-ta);
+  font-variant-numeric: tabular-nums;
+}
+.chapter-no svg { width: 3.1em; height: auto; }
+.chapter .empty { border-color: #335f552e; }
+.chapter:has(.empty) .chapter-no { margin-top: clamp(24px, 6vw, 88px); }
+@media(max-width: 1240px) {
+  .chapter :is(.post-list a, .project-list li, .note-list li) { grid-template-columns: minmax(0,1fr); }
+  .chapter .post-list time { grid-row:auto; padding:0 0 5px; }
+}
+main:has(.chapters) + .site-footer { margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.chapters) { scroll-behavior:smooth; }
+  @supports (animation-timeline:view()) {
+    .chapter { view-timeline-name: --chapter; }
+    .chapter-no svg {
+      animation: ink-flower linear both;
+      animation-timeline: --chapter;
+      animation-range: entry 5% entry 60%;
+    }
+    @keyframes ink-flower { from {clip-path:inset(0 49%)} to {clip-path:inset(0)} }
+  }
+}
+@media (max-width: 760px) {
+  .chapter {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto;
+    padding: 65px 7% 52px;
+  }
+  :is(.chapter:nth-child(even), #xuong-nho) > :is(div, .chapter-no) { grid-column: 1; }
+  .chapter .chapter-no, .chapter:has(.empty) .chapter-no { margin: 0 0 8px; font-size: 21px; }
+  .chapter .empty { padding: 12px 0; }
+  .chapter-head { margin-bottom: 12px; }
+}
+
+.chapter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.chapter-head h2 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 68px);
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.chapter-all {
+  color: var(--soft);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.chapter-all::after {
+  content: ' →';
+}
+
+/* ---------- projects & notes ---------- */
+
+.project-list,
+.note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.project-list li,
+.note-list li {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  column-gap: 20px;
+  padding: 24px 0 26px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-year,
+.note-date {
+  padding-top: 6px;
+  color: var(--faint);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.project-title a {
+  text-decoration: none;
+}
+
+.project-desc {
+  margin: 8px 0 0;
+  color: var(--soft);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+
+.project-meta {
+  display: flex;
+  gap: 18px;
+  margin: 10px 0 0;
+  color: var(--faint);
+  font-size: 14.5px;
+}
+
+.note-body > :first-child {
+  margin-top: 0;
 }
 
 /* ---------- pages ---------- */
@@ -712,13 +1012,34 @@ h2 {
   }
 
   nav {
-    gap: 18px;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .wordmark {
+    font-size: 18px;
+  }
+
+  .wordmark-spark {
+    right: -6px;
+    top: -9px;
+    width: 14px;
   }
 
 
-  .post-list a {
+  .post-list a,
+  .project-list li,
+  .note-list li {
     grid-template-columns: 1fr;
   }
+
+  .wrap-wide {
+    width: calc(100% - 40px);
+  }
+
+
+
 
   .post-list time {
     grid-row: auto;
@@ -735,3 +1056,29 @@ h2 {
   }
 }
 
+
+@media (max-width: 380px) {
+  nav {
+    gap: 7px;
+    font-size: 13px;
+  }
+
+  .wordmark {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  nav {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .wordmark {
+    font-size: 15.5px;
+  }
+
+  .wordmark-mark {
+    width: 21px;
+  }
+}

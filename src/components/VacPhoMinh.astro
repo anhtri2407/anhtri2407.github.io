@@ -1,0 +1,61 @@
+---
+import CanhSen from './CanhSen.astro';
+import CucDay from './CucDay.astro';
+import SongNho from './SongNho.astro';
+import NepChua from './NepChua.astro';
+const bowl='M105 136C113 290 158 330 300 333Q493 338 495 136Q301 174 105 136Z';
+---
+<defs>
+  <linearGradient id="pm-metal">
+    <stop stop-color="#365449"/><stop offset=".17" stop-color="#977039"/><stop offset=".34" stop-color="#d8ad60"/><stop offset=".59" stop-color="#a16b37"/><stop offset=".89" stop-color="#496955"/><stop offset="1" stop-color="#233f3b"/>
+  </linearGradient>
+  <g id="pm-ear">
+    <path d="M154 129V64Q154 27 183 31L216 35Q239 40 236 70L230 120L210 119L213 73Q214 60 202 59L184 57Q174 55 174 70V128Z" fill="url(#pm-metal)"/>
+    <path d="M161 116V64Q161 39 180 40L214 44Q231 48 228 71L223 105" stroke="#ffdf8f" stroke-width="2"/>
+    <path d="M150 97L178 94V108L149 112ZM206 91H235V104H206Z" fill="#c1924c"/>
+  </g>
+  <g id="pm-foot">
+    <path d="M185 285Q143 314 161 348L146 375Q175 385 200 379Q179 358 206 332L233 315Z" fill="url(#pm-metal)"/>
+    <path d="M172 349Q187 313 206 323M153 368Q180 356 193 368M154 375H195" stroke="#fed084" stroke-width="2"/>
+  </g>
+  <g id="pm-sen" stroke-width="2.3" fill="url(#pm-metal)"><CanhSen /></g>
+</defs>
+<g stroke="#527358" stroke-width="2" class="surface-life">
+  <path d="M4 338L58 223H542L596 338L576 389H24Z" fill="#ebcda3" stroke="none"/>
+  <path d="M45 248H555M30 275H570M18 306H582M9 344H591M147 224L21 379M453 224L579 379M209 224L121 379M391 224L479 379" stroke="#ba805b" stroke-width="1.4"/>
+  {[107,493].map(x=><g transform={`translate(${x} 224) scale(.9)`}><NepChua tran/></g>)}
+  {[178,422].map(x=><path transform={`translate(${x} 380)`} d="M-33 -3H33L44 12H-44ZM-41 6H40" fill="#a1ad92"/>)}
+  <g transform="translate(536 383)">
+    <path d="M0 0Q-9 -107 37 -162Q36 -74 0 0M2 0Q-12 -86 -54 -115Q-37 -51 2 0M1 0Q10 -57 53 -73Q22 -32 1 0Z" fill="#71976b"/>
+    <path d="M1 -7L26 -125M-6 -17L-39 -88M12 -29L32 -53" stroke="#f5cf78"/>
+    <path d="M-46 -29Q-24 -53 3 -11M-15 -99Q-8 -48 0 -11M-24 -1H22"/>
+  </g>
+  <path d="M12 381Q127 369 259 384T579 378M41 397H204M232 403Q360 394 509 400M466 411H552"/>
+  <ellipse cx="304" cy="373" rx="209" ry="15" fill="#456249" opacity=".24" stroke="none"/>
+</g>
+<g id="pm-vessel" stroke="#49311e" stroke-width="3.6">
+  <use href="#pm-foot" x="122" y="-17"/>
+  <use href="#pm-foot"/><use href="#pm-foot" transform="translate(600 0) scale(-1 1)"/>
+  <path d={bowl} fill="url(#pm-metal)"/>
+  <path d={bowl} fill="url(#vac-grain)" stroke="none"/>
+  <path d="M118 151Q121 293 228 313Q126 269 118 151M482 159Q463 289 365 318Q478 307 482 159" fill="#2a5143" stroke="none" opacity=".38"/>
+  <path d="M469 147Q450 290 311 333Q488 343 495 139Z" fill="url(#vac-lines)" opacity=".62" stroke="none"/>
+  <path d="M85 115Q301 63 515 115V143Q310 191 85 143Z" fill="url(#pm-metal)"/>
+  <ellipse cx="300" cy="116" rx="215" ry="28" fill="#c39654"/>
+  <ellipse cx="300" cy="116" rx="178" ry="16" fill="#353323"/>
+  <ellipse cx="300" cy="116" rx="188" ry="20" stroke="#f7d389" stroke-width="2"/>
+  <path d="M96 119Q160 150 300 143T504 118" stroke="#ffe39c" stroke-width="1.6"/>
+  <path d="M95 137Q300 182 505 137M116 166Q280 209 484 166M122 207Q300 247 478 207M142 253Q300 288 458 253" stroke="#f9cf83" stroke-width="2"/>
+  <path d="M117 170Q280 213 483 170M125 212Q300 251 475 212M143 257Q300 292 457 257"/>
+  {[-1,1].map(k=><g transform={`translate(300 0) scale(${k} 1)`}>
+    <use href="#pm-ear" x="-300"/>
+    <g transform="translate(0 208) rotate(-5) scale(.66 .8)" color="#51361e"><CucDay count={3}/></g>
+    <g transform="translate(0 234) rotate(-4)" color="#ffda8b"><svg width="149" height="33"><SongNho /></svg></g>
+  </g>)}
+  {Array.from({length:13},(_,i)=>i-6).map(i=><use href="#pm-sen" transform={`translate(${300+i*22} ${327-i*i*1.15}) rotate(${-i*6}) scale(.57 .72)`}/>)}
+  <path d="M164 181Q178 236 202 263M170 190L177 209" stroke="#ffe6a4" opacity=".56" stroke-width="4"/>
+  {[-1,1].map(k=><g transform={`translate(300 0) scale(${k} 1)`} stroke="#ffe09b" stroke-width="2">
+    <path d="M23 176Q45 165 66 186Q80 163 110 166Q82 174 76 187L88 190L70 191L60 198L61 190Q41 174 23 176Z" fill="#76522c"/>
+    <path d="M39 176L60 184M75 184L87 176M10 184Q22 177 35 186Q43 176 55 180"/>
+  </g>)}
+</g>

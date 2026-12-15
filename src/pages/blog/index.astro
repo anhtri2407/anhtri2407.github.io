@@ -1,13 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
 import Doodle from '../../components/Doodle.astro';
 import { SITE_TITLE } from '../../consts';
+import { getPosts } from '../../lib/content';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = await getPosts();
 ---
 
 <BaseLayout title={`Bài viết · ${SITE_TITLE}`} description="Tất cả bài viết trên blog của Anh Trí.">

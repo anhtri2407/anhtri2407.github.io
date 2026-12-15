@@ -1,0 +1,21 @@
+<defs>
+  <linearGradient id="tre-than">
+    <stop stop-color="#385841"/><stop offset=".36" stop-color="#90a35e"/><stop offset=".6" stop-color="#c8be70"/><stop offset="1" stop-color="#58784c"/>
+  </linearGradient>
+  <g id="tre-la" stroke="#375842" stroke-width="1.4">
+    <path d="M0 0C5 -33 34 -48 33 -91C48 -52 30 -22 0 0Z" fill="currentColor"/>
+    <path d="M1 -2Q31 -35 33 -71" fill="none" stroke="#e8d68a" stroke-width="1.05"/>
+  </g>
+</defs>
+<g stroke="#3d6045" stroke-width="2.1">
+  <path d="M483 418Q534 227 489 47L493 46Q544 219 496 418Z" fill="url(#tre-than)"/>
+  <path d="M488 412Q531 240 504 111" stroke="#e3ce84" stroke-width="1.6"/>
+  {[[509,334,9],[519,239,1],[515,157,-7],[502,92,-13]].map(([x,y,r],i)=>
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${1-i*.09})`}>
+      <path d="M-7 -3Q-3 0 7 -3L9 3Q1 6 -9 2Z" fill="#b4b073"/>
+      <path d="M-5 9Q1 11 5 9M-3 -9V-23" stroke-width="1.2"/>
+    </g>)}
+  <path d="M509 332Q520 301 558 268M534 293L541 244M519 239Q512 214 477 187L440 169M478 189L467 148M515 157Q529 113 556 100L576 80M536 119L538 83M502 93L470 65L449 56M492 51L484 31"/>
+  {[[554,271,5,.61],[552,274,51,.49],[541,260,-20,.62],[527,304,74,.66],[475,186,-27,.61],[467,165,-42,.67],[457,177,-94,.72],[491,202,-109,.62],[538,115,-23,.69],[552,103,32,.52],[550,106,73,.51],[567,88,-4,.5],[487,78,-93,.55],[468,65,-69,.61],[470,65,-30,.51],[486,37,-52,.37]].map(([x,y,r,s],i)=>
+    <use href="#tre-la" transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} color={['#416e53','#83a174','#62875e'][i%3]}/>)}
+</g>

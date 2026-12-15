@@ -1,0 +1,52 @@
+---
+// The simplified Nghê head: a small woodblock mark for the header, favicon
+// and social images. All linework is generated with the shared brush pipeline.
+import { ngheMarkArt, type NgheMarkVariant } from '../lib/nghe-mark';
+
+interface Props {
+  variant?: NgheMarkVariant;
+  class?: string;
+}
+
+const { variant = 'ink', class: className } = Astro.props;
+const art = ngheMarkArt(variant);
+---
+
+<svg class:list={['nghe-mark', `nghe-mark-${variant}`, className]} viewBox={`0 0 ${art.box[0]} ${art.box[1]}`} aria-hidden="true" focusable="false">
+  {variant === 'print' && (
+    <g class="mark-fill" transform="translate(0.35 0.3)">
+      {art.fills.map((p) => <path class={p.tone} d={p.d} />)}
+    </g>
+  )}
+  <g class="mark-lines">
+    {art.strokes.map((p) => <path class={p.tone} d={p.d} />)}
+    <circle class="paper" cx={art.catchlight.cx} cy={art.catchlight.cy} r={art.catchlight.r} />
+  </g>
+</svg>
+
+<style>
+  .nghe-mark {
+    display: block;
+    overflow: visible;
+  }
+
+  .nghe-mark path {
+    stroke: none;
+  }
+
+  .nghe-mark .ink {
+    fill: #1e1a16;
+  }
+
+  .nghe-mark .jade {
+    fill: #2e7d52;
+  }
+
+  .nghe-mark .gold {
+    fill: #e8b54a;
+  }
+
+  .nghe-mark .paper {
+    fill: #fbfaf7;
+  }
+</style>

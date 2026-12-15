@@ -1,0 +1,10 @@
+<input data-level type="range" min="0" max="100" value="55" aria-label="Âm lượng phong cảnh" />
+<style>
+  [data-level] { display:none; margin:0; width:clamp(64px,8vw,108px); height:44px; accent-color:var(--son-ta); cursor:pointer; }
+  :global([data-audio][aria-pressed=true]) + [data-level] { display:block; }
+  @media(max-width:600px) {
+    :global(.gallery-head:has([data-audio][aria-pressed=true]) > span) { text-wrap:balance; line-height:1.2; padding-block:8px; }
+    :global(.gallery-head [data-audio] span) { display:none; }
+    :global(.gallery-head [data-audio]) { min-width:38px; justify-content:center; }
+  }
+</style>

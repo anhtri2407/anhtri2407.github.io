@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NgheThree from '../components/NgheThree.astro';
+---
+
+<BaseLayout title="Khuyển Nghê" description="Tượng Nghê ngồi chầu, lấy cảm hứng từ linh vật đình làng Việt Nam.">
+  <article class="gallery">
+    <h1>Khuyển Nghê</h1>
+    <p>Kéo để xoay tượng. Chạm vào Nghê để nghe tiếng sủa.</p>
+    <NgheThree gallery />
+    <a href="/#xuong-nho">Về Xưởng nhỏ</a>
+  </article>
+</BaseLayout>
+
+<style>
+  .gallery { width: min(100% - 36px, 580px); margin: 32px auto 64px; text-align: center; }
+  h1 { margin: 0; font: 300 clamp(40px, 6vw, 64px)/1.1 var(--display); }
+  p { margin: 10px 0 0; color: var(--soft); font: 400 15px/1.5 var(--sans); }
+  a { display: inline-block; margin-top: 32px; font: 500 14px var(--sans); color: var(--cobalt); }
+</style>

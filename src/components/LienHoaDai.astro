@@ -1,0 +1,86 @@
+---
+import CucDay from './CucDay.astro';
+
+// An imagined lotus pavilion, not a reconstruction of the lost Ly building.
+const tiles = Array.from({ length: 15 }, (_, i) => i / 15);
+---
+
+<svg class="pavilion" viewBox="-180 0 360 305" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="dai-tile" stroke-width="1.1" stroke="#703921">
+      <circle r="5.2" fill="#f5cc80"/>
+      {Array.from({length:6},(_,i)=><path transform={`rotate(${60*i})`} d="M0 0Q-2 -2 0 -4Q2 -2 0 0Z" fill="#974627" stroke="none"/>)}
+      <circle r="1" fill="var(--vang-dat)"/>
+    </g>
+    <linearGradient id="roof-glaze" x2="0" y2="1">
+      <stop stop-color="#8d3426"/><stop offset=".32" stop-color="#dc784c"/>
+      <stop offset=".72" stop-color="#bc4a30"/><stop offset="1" stop-color="#7f3022"/>
+    </linearGradient>
+    <linearGradient id="stone">
+      <stop stop-color="#74978a"/><stop offset=".58" stop-color="#eed9a8"/><stop offset="1" stop-color="#a18e65"/>
+    </linearGradient>
+    <g id="dai-wing">
+      <path d="M0 163H99V181H0 M0 174H99 M95 181Q95 195 80 195H0" fill="var(--paper)" />
+      <path d="M14 251L73 196H58L14 235M15 220L40 196H30L14 209M14 240L63 197" fill="#a75b39"/>
+      <path d="M0 182H97 Q94 192 75 192H0" fill="currentColor" fill-opacity=".16"/>
+      <path d="M0 94H79V165H0" fill="#633629" />
+      <path d="M8 118H69V158H8Z M18 121V155 M26 121V155 M34 121V155 M42 121V155 M50 121V155 M58 121V155" fill="#33756a" stroke="#f3ca7b" stroke-width="1.7"/>
+      <path d="M80 104V162H72V104M31 109V163H24V110M0 111H85L98 99M75 133L98 103M79 141L113 100" fill="#bc5230"/>
+      <path d="M0 162H106M0 168H110M0 145H99V163" stroke="#e4a440" stroke-width="4"/>
+      {Array.from({length: 6}, (_, i) => (
+        <path transform={`translate(${i*17+6} 0)`} d="M0 164V143L-2 139L2 135L6 139L4 143V164Z" fill="#f6ca73"/>
+      ))}
+      <path d="M0 169H115Q110 179 90 180H0" fill="#ab4d2e"/>
+      <g transform="translate(0 174.5) scale(.28 .25)" color="#ffdf95"><CucDay count={4}/></g>
+      {Array.from({length: 5}, (_, i) => (
+        <path transform={`translate(${i*18} 0)`} d="M0 181Q10 182 9 193Q3 191 0 181ZM0 181Q-10 182 -9 193Q-3 191 0 181Z" fill="#f6c863" />
+      ))}
+      <path d="M0 52Q59 56 73 46Q103 81 151 78Q132 111 0 112" fill="url(#roof-glaze)" stroke-width="3"/>
+      <path d="M0 60Q61 62 76 52 M0 98Q103 101 151 78 M0 105Q97 104 143 87 M66 51Q85 88 107 98" stroke="#edbb62"/>
+      {tiles.map(t => <path d={`M${t*62} ${62-5*t*t} Q${t*71} 77 ${t*101} ${98-7*t*t}`} stroke="#ffce89" stroke-width="1.35" />)}
+      {Array.from({length:10},(_,i)=><use href="#dai-tile" transform={`translate(${5+i*10} ${105-i*i*.085})`}/>)}
+      <path d="M0 45Q53 49 71 40Q68 22 86 24Q77 30 86 37Q94 44 80 51Q60 60 0 53" fill="#cb8a31"/>
+      <path d="M78 42Q75 36 80 35 M75 49C110 77 148 80 154 64Q139 60 157 49Q153 58 162 58Q158 89 117 88Q96 87 78 62" fill="#e9b955" />
+      <path d="M85 54Q135 98 154 69 M6 45Q20 41 29 26Q32 42 26 47 M37 44Q48 38 50 29Q57 40 52 45" fill="#dda538" />
+      <path class="chime" d="M134 94V100M129 111Q130 102 134 100Q140 104 140 111Z M134 111V116" fill="#ebb344"/>
+    </g>
+  </defs>
+  <path d="M-14 188L-12 274Q0 280 12 274L14 188" fill="url(#stone)" stroke-width="3"/>
+  <path d="M-5 218V270M4 212V272M-21 276L-16 267H16L21 276" />
+  <use href="#dai-wing" /><use href="#dai-wing" transform="scale(-1 1)"/>
+  <path d="M-18 50Q-13 43 -20 35Q-24 26 -12 18Q-5 13 0 3Q5 13 12 18Q24 26 20 35Q13 43 18 50Z" fill="#ecc169"/>
+  {[-1,1].map(k=><g transform={`scale(${k} 1)`} stroke-width="1.6">
+    <path d="M0 9C4 18 24 26 15 37Q8 46 4 39C-2 29 13 30 10 24Q8 20 4 22Q1 26 4 28M15 36L9 38L13 41M3 31L1 35M14 25L9 17" fill="var(--son-ta)"/>
+    <circle cx="5" cy="24" r="1.1"/>
+  </g>)}
+  <circle cy="30" r="2" fill="#fff3d2"/>
+  <path d="M-120 278Q-52 274 2 278T122 278M-74 285Q-47 281 57 287M-28 293H13" stroke="#397869"/>
+  <g class="echo">
+    <path d="M-74 271Q-114 277 -65 282 M71 271Q119 277 68 282" />
+  </g>
+</svg>
+
+<style>
+  .pavilion {
+    position: absolute;
+    width: min(18vw, 27svh, 270px);
+    left: 82%;
+    bottom: 31%;
+    translate: -50% 0;
+    color: #59382a;
+    opacity: .89;
+    pointer-events: none;
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .pavilion { left: 78%; bottom: 31%; width: min(37vw, 24svh); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chime { transform-origin:134px 94px; animation:breeze 5.1s ease-in-out infinite; }
+    @keyframes breeze { 0%,40%,100% {rotate:0deg} 53% {rotate:16deg} 68% {rotate:-10deg} 80% {rotate:6deg} }
+    .echo { animation: echo 3.8s ease-out infinite; }
+    @keyframes echo {
+      from { transform: scaleX(.4); }
+      to { transform: scaleX(1.9); opacity: 0; }
+    }
+  }
+</style>

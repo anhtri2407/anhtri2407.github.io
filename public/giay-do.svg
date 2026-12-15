@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".58 .83" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .37  0 0 0 0 .25  0 0 0 0 .12  .23 0 0 0 -.092"/>
+  </filter>
+  <path fill="#fff" filter="url(#grain)" d="M0 0H384V384H0Z"/>
+  <path stroke="#8b7243" stroke-opacity=".105" stroke-width=".7" fill="none"
+    d="M12 47l5 -2m57 -16q8 -1 11 -5m103 39l6 2m106 -5l-7 3M97 154l3 -4m71 26q3 4 9 3m108 -45l5 -2m62 96l-9 1M38 241l-6 7m104 -18l9 -5m67 67l7 2m58 38l9 -1m53 21l-2 4M85 357l3 2m64 -35l7 -4"/>
+</svg>

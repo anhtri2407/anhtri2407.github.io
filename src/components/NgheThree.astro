@@ -1,0 +1,132 @@
+---
+// The Nghê in Three.js: drag to turn it, click to bark.
+const { gallery = false } = Astro.props;
+---
+
+<div class="nghe-three" id="tuong" data-nghe-gallery={gallery || undefined}>
+  <canvas data-nghe-three aria-label="Khuyển Nghê 3D. Kéo hoặc dùng phím trái, phải để xoay. Chạm hoặc nhấn Enter để sủa." role="button" tabindex="0"></canvas>
+  <div class="nghe-controls" aria-label="Biểu cảm của Nghê">
+    {!gallery && <nav class="nghe-row" aria-label="So sánh tượng">
+      <span class="nghe-label">Phiên bản</span>
+      <div class="nghe-pills">
+        <a class="nghe-pill" data-edition="" href="?#tuong">Gốc</a>
+        <a class="nghe-pill" data-edition="jade" href="?head=jade#tuong">Ngọc Vân</a>
+        <a class="nghe-pill" data-edition="artisan" href="?head=artisan#tuong">Nghệ nhân</a>
+        <a class="nghe-pill" data-edition="r2" href="?head=r2#tuong">Trấn môn R2</a>
+        <a class="nghe-pill" data-edition="r3" href="?head=r3#tuong">Trấn môn R3</a>
+        <a class="nghe-pill" data-edition="r4" href="?head=r4#tuong">Trấn môn R4</a>
+        <a class="nghe-pill" data-edition="r5" href="?head=r5#tuong">Trấn môn R5</a>
+      </div>
+    </nav>}
+    {!gallery && <nav class="nghe-row" aria-label="Chất liệu">
+      <span class="nghe-label">Chất liệu</span>
+      <div class="nghe-pills">
+        <a class="nghe-pill" data-finish="" href="?#tuong">Thếp vàng</a>
+        <a class="nghe-pill" data-finish="clay" href="?finish=clay#tuong">Đất nung</a>
+      </div>
+    </nav>}
+    {!gallery && <nav class="nghe-row" aria-label="Góc xem tượng">
+      <span class="nghe-label">Góc xem</span>
+      <div class="nghe-pills">
+        <a class="nghe-pill" data-view="" href="?#tuong">Toàn thân</a>
+        <a class="nghe-pill" data-view="head" href="?view=head#tuong">Cận mặt</a>
+        <a class="nghe-pill" data-view="paws" href="?view=paws#tuong">Bàn chân</a>
+      </div>
+    </nav>}
+    <div class="nghe-row" role="group" aria-label="Biểu cảm">
+      <span class="nghe-label">Biểu cảm</span>
+      <div class="nghe-pills">
+        <button type="button" class="nghe-pill is-active" data-expr="calm">Hiền minh</button>
+        <button type="button" class="nghe-pill" data-expr="happy">Vui</button>
+        <button type="button" class="nghe-pill" data-expr="curious">Tò mò</button>
+        <button type="button" class="nghe-pill" data-expr="fierce">Oai nghiêm</button>
+        <button type="button" class="nghe-pill" data-expr="sleepy">Ngủ gật</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .nghe-three { position: relative; width: 100%; }
+  .nghe-three canvas { width: 100%; aspect-ratio: 1; display: block; cursor: grab; touch-action: none; }
+  .nghe-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .nghe-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nghe-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--soft);
+    min-width: 62px;
+  }
+  .nghe-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nghe-pill {
+    text-decoration: none;
+    appearance: none;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    line-height: 1.2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--soft);
+    cursor: pointer;
+    transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+  }
+  .nghe-pill:hover {
+    color: var(--ink);
+    border-color: var(--soft);
+  }
+  .nghe-pill.is-active {
+    color: var(--cobalt);
+    border-color: var(--cobalt);
+    background: rgba(31, 79, 209, 0.06);
+    font-weight: 500;
+  }
+  [data-nghe-gallery] .nghe-controls { border-top: 0; margin: 0; padding: 0; }
+  [data-nghe-gallery] .nghe-label { display: none; }
+  [data-nghe-gallery] :is(.nghe-row, .nghe-pills) { justify-content: center; }
+  [data-nghe-gallery] .nghe-pill { padding: 9px 12px; font-size: 14px; }
+  [data-nghe-gallery] .nghe-pills { justify-content: center; text-wrap: balance; }
+  @media (max-width: 480px) {
+    [data-nghe-gallery] .nghe-pills { max-width: 308px; }
+    [data-nghe-gallery] .nghe-pill { padding: 11px 14px; }
+  }
+  :global(.bark3d) { position: absolute; left: 18%; top: 22%; font-family: var(--display); font-style: italic; font-size: 26px; color: #1e1a16; opacity: 0; pointer-events: none; }
+  :global(.bark3d.on) { animation: bark 1.1s var(--ease) forwards; }
+</style>
+
+<script>
+  import { initNgheThree } from '../lib/nghe-three';
+  const current = new URL(location.href);
+  document.querySelectorAll<HTMLAnchorElement>('#tuong a.nghe-pill').forEach(link => {
+    const url = new URL(current);
+    url.hash = 'tuong';
+    const key = link.hasAttribute('data-edition') ? 'head' : link.hasAttribute('data-finish') ? 'finish' : 'view';
+    const value = link.dataset.edition ?? link.dataset.finish ?? link.dataset.view ?? '';
+    if (value === (current.searchParams.get(key) ?? '')) {
+      link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
+    }
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+    link.href = url.href;
+  });
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-nghe-three]').forEach(initNgheThree);
+</script>

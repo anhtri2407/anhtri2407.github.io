@@ -1,0 +1,76 @@
+---
+import CucDay from './CucDay.astro';
+import ThuanThien from './ThuanThien.astro';
+---
+<defs>
+  <linearGradient id="tl-tile" x2="0" y2="1">
+    <stop stop-color="#7b3623"/><stop offset=".62" stop-color="#cc6538"/><stop offset="1" stop-color="#efae62"/>
+  </linearGradient>
+  <g id="tl-hall">
+    <path d="M-194 154H194L207 171H-207Z" fill="#ddc597"/>
+    <path d="M-172 81H172V155H-172Z" fill="#63382a"/>
+    {Array.from({length:9},(_,i)=><g transform={`translate(${(i-4)*38} 0)`}>
+      <path d="M-13 108H13V150H-13Z" fill="#416b58"/>
+      <path d="M-9 112V145M-3 112V145M3 112V145M9 112V145M-13 132H13" stroke="#e3bd79" stroke-width="1.5"/>
+    </g>)}
+    {Array.from({length:10},(_,i)=><g transform={`translate(${(i-4.5)*38} 0)`}>
+      <path d="M-5 92H5V154H-5Z" fill="#b54828"/>
+      <path d="M-8 156L-5 150H5L8 156ZM-12 93L-6 104H6L12 93Z" fill="#efcc88"/>
+    </g>)}
+    <path d="M-183 87H183V103H-183Z" fill="#783326"/>
+    <g transform="translate(-176 96) scale(.4 .33)" color="#f6cd73"><CucDay count={10}/></g>
+    <path d="M-118 25Q0 37 118 25Q174 83 222 51Q198 104 0 89Q-198 104 -222 51Q-174 83 -118 25Z" fill="url(#tl-tile)"/>
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      {Array.from({length:25},(_,i)=> <g transform={`translate(${i*4.75} ${30-i*i*.009})`}>
+        <path d={`M0 2Q${i*.28} 25 ${i*2.75} ${57-i*i*.01}`} stroke="#ffce81" stroke-width="1.55"/>
+        <circle cx={i*2.75} cy={57-i*i*.01} r="3.4" fill="#f0b55d" stroke-width="1.7"/>
+      </g>)}
+      <path d="M0 29Q90 29 121 21Q108 1 133 3Q121 16 139 20Q128 32 0 36M122 30Q174 63 213 51Q199 39 219 31Q216 48 231 40Q225 78 171 80Z" fill="#d49a47"/>
+      {[26,54,85].map(x=><path transform={`translate(${x} ${29-x*.04})`} d="M-7 0Q-11 -9 0 -17Q11 -9 7 0Z" fill="#c86436"/>)}
+    </g>)}
+    <g transform="translate(0 31)" stroke-width="1.7">
+      <path d="M0 -51C-4 -34 -35 -22 -20 -4Q-13 4 0 0Q13 4 20 -4C35 -22 4 -34 0 -51Z" fill="#ba502b"/>
+      {[-1,1].map(side=><g transform={`scale(${side} 1)`} stroke="#ffce72">
+        <path d="M0 -42C-6 -31 -28 -16 -17 -6Q-10 0 0 -4M-3 -25C-19 -26 -6 -11 -13 -10C-19 -9 -12 -19 -7 -14S-2 -6 -8 -6" />
+        <path d="M-4 -25L-12 -29L-10 -24L-5 -21Z" fill="#fac664"/>
+      </g>)}
+      <path d="M0 -24Q-6 -30 0 -35Q6 -30 0 -24Z" fill="#f5be6d" stroke="none"/>
+    </g>
+  </g>
+  <linearGradient id="tl-leaf" x2="0" y2="1">
+    <stop stop-color="#b7c489"/><stop offset=".6" stop-color="#7e9963"/><stop offset="1" stop-color="#446448"/>
+  </linearGradient>
+  <g id="tl-tree" stroke="#445e3d">
+    <path d="M0 0L-6 -55L8 -55L4 0Z" fill="#805531"/>
+    <path d="M-26 -29Q-51 -46 -29 -65Q-23 -102 -4 -87Q16 -97 23 -69Q47 -51 28 -38Q31 -19 0 -32Q-7 -15 -26 -29Z" fill="url(#tl-leaf)"/>
+    <path d="M-32 -42Q-17 -45 -18 -57Q1 -50 23 -69Q47 -51 28 -38Q31 -19 0 -32Q-7 -15 -26 -29Z" fill="url(#thanglong-lines)" stroke="none" opacity=".43"/>
+    <path d="M-33 -50Q-30 -62 -19 -57M-19 -70Q-11 -78 -4 -69Q1 -87 13 -77M17 -67Q24 -59 18 -56M-21 -40Q-12 -45 -9 -40" stroke="#d7d99e" stroke-width="1.9"/>
+    <path d="M0 -13L-4 -56L-17 -70M-3 -44L16 -60M-6 -77Q-20 -85 -24 -62M13 -41Q27 -37 28 -51" fill="none"/>
+  </g>
+</defs>
+<g class="surface-life" stroke="none">
+  <circle cx="789" cy="105" r="63" fill="#d78356"/>
+  <path d="M0 232Q44 169 92 172Q164 32 224 151Q247 102 306 163Q375 180 451 229L694 195Q730 162 758 181Q828 54 880 122Q949 27 987 141Q1060 118 1100 236Z" fill="var(--lam-khoi)"/>
+  <path d="M0 274Q81 172 144 216Q226 144 306 226L799 221Q873 147 915 190Q1024 123 1100 276Z" fill="var(--men-ngoc)"/>
+  <path d="M16 157H215M94 171H280M677 103H887M744 118H830M904 165H1090" stroke="var(--paper)" stroke-width="5"/>
+</g>
+<g stroke="#563722" stroke-width="2.4">
+  {[-1,1].map(k=><g transform={`translate(550 0) scale(${k} 1)`}>
+    <use href="#tl-hall" transform="translate(301 131) scale(.67)"/>
+    <use href="#tl-hall" transform="translate(391 201) scale(.54)"/>
+    {[159,193,264,427,459,503].map((x,i)=><use href="#tl-tree" transform={`translate(${x} 292) scale(${.7+i%3*.2})`}/>)}
+  </g>)}
+  <use href="#tl-hall" transform="translate(550 39) scale(1.17)"/>
+  <path d="M46 262Q537 253 1054 262L1065 322Q553 339 35 322Z" fill="#deb587"/>
+  <path d="M46 262Q537 253 1054 262L1065 322Q553 339 35 322Z" fill="url(#thanglong-grain)"/>
+  <path d="M41 272H1059M36 316H1063M49 293H1056" stroke="#935830"/>
+  <use href="#tl-hall" transform="translate(550 151) scale(1.08)"/>
+  <path d="M503 323L597 323L630 367H470Z" fill="#efd8a7"/>
+  {[0,1,2,3,4,5].map(i=><path d={`M${502-i*5} ${326+i*7}h${96+i*10}`}/>)}
+  {[-1,1].map(k=><g transform={`translate(550 0) scale(${k} 1)`}>
+    <path d="M51 325L79 368H94L66 325ZM100 329H505M146 347H322M58 381Q228 371 402 384M180 400H292" fill="#dac295" stroke="#57765b"/>
+    <use href="#tl-tree" transform="translate(301 336) scale(.81)"/>
+    <use href="#tl-tree" transform="translate(348 343) scale(1.13)"/>
+  </g>)}
+</g>
+<ThuanThien />

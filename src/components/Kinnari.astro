@@ -1,0 +1,90 @@
+---
+const tail = 'M317 348C435 347 467 226 442 131C427 72 383 43 329 46Q283 30 248 43Q197 20 184 54L224 98Q248 78 261 63Q299 71 311 106C259 96 274 135 247 145Q280 144 292 130Q319 135 324 178L282 226Z';
+const wing = 'M248 274C268 200 336 211 373 164Q396 133 425 128C419 165 458 228 410 289Q372 336 288 309Q248 301 248 274Z';
+---
+<defs>
+  <linearGradient id="kin-stone" x2=".8" y2="1">
+    <stop stop-color="#fff1be"/><stop offset=".52" stop-color="#deba78"/><stop offset="1" stop-color="#986339"/>
+  </linearGradient>
+  <linearGradient id="kin-plume" x2=".24" y2="1">
+    <stop stop-color="#dfe2ad"/><stop offset=".62" stop-color="var(--men-ngoc)"/><stop offset="1" stop-color="#366151"/>
+  </linearGradient>
+  <g id="kin-curl" stroke-width="1.8">
+    <path d="M-13 7C-18 -6 -7 -18 5 -13S20 3 9 10C2 16 -10 11 -7 2S5 -6 4 1Q2 5 -1 2" fill="url(#kin-stone)"/>
+    <path d="M-9 -5Q-3 -15 8 -7" fill="none" stroke="#fff4cc"/>
+  </g>
+  <g id="kin-toe" stroke-width="2.2">
+    <path d="M-2 0Q-5 -22 11 -18Q21 -15 20 -1Z" fill="url(#kin-stone)"/>
+    <path d="M-7 3Q-6 -10 4 -10L9 -2Z" fill="#f6dea0"/>
+  </g>
+</defs>
+<g class="surface-life" stroke="#608470" stroke-width="1.6">
+  <path d="M50 392Q132 381 232 396T545 388M96 407H194M250 412Q310 418 441 403M448 414H487"/>
+  <path transform="translate(-15 -35)" d="M31 162Q91 166 98 151C77 136 108 122 117 142Q121 128 133 131M39 169Q87 170 117 166"/>
+  <path d="M465 176Q499 174 514 156C494 144 475 157 479 169C464 139 517 119 538 149Q548 162 526 166Q556 171 581 167M490 185H556"/>
+</g>
+<g fill="url(#kin-stone)" stroke="#483722" stroke-width="3">
+  <path d="M149 356L194 342L424 350L433 371L415 392H156Z"/>
+  <path d="M150 361L416 367L433 359L431 381L416 392H156Z" fill="#ac7849"/>
+  <path d="M157 367L410 373M167 385L334 387M417 372L417 384" stroke="#f7d08c" stroke-width="2"/>
+  <path d="M155 365L410 372V390H160Z" fill="url(#kinnari-lines)" stroke="none"/>
+  <path d={tail}/>
+  <path d={tail} fill="url(#kinnari-grain)" stroke="none"/>
+  <path d="M256 58C292 44 345 90 343 163M309 107Q332 109 340 131M290 127Q303 114 317 122M333 53Q420 99 387 193" fill="none"/>
+  <path d="M339 175Q332 89 265 63Q282 62 299 65Q282 44 265 43Q331 43 369 97L391 175Z" fill="url(#kin-plume)"/>
+  <g fill="none" stroke-width="2.2">
+    {Array.from({length:9},(_,i)=><path d={`M${340+i*8} ${170-i*3}Q${350+i*6} ${95-i*3} ${306+i*13} ${50+i*i*1.22}`}/>)}
+    <path d="M356 154Q362 92 334 61M400 138Q403 113 419 109M413 148Q415 139 432 131" stroke="#ffdfa1"/>
+  </g>
+  <path d="M262 278Q339 363 412 301L414 351Q359 375 268 345L212 353L170 333L176 282Z" fill="url(#kin-plume)"/>
+  <path d="M309 310Q352 340 412 315Q383 345 342 336L391 353Q329 365 274 339Z" fill="url(#kin-stone)"/>
+  {[0,1,2,3,4].map(i=><path d={`M${297+i*11} ${317+i*4}l26 21`} stroke-width="1.4"/>)}
+  <path d={wing} fill="url(#kin-plume)"/>
+  <path d={wing} fill="url(#kinnari-grain)" stroke="none"/>
+  {Array.from({length:8},(_,i)=>
+    <g transform={`translate(${321+i*4} ${242+i*9}) rotate(${-44+i*4}) scale(${1-i*.053} .83)`}>
+      <path d="M-7 7Q50 33 153 -6Q116 23 45 26Q5 27 -7 7Z" fill="url(#kin-stone)" stroke-width="2.1"/>
+      <path d="M13 16Q64 34 122 6" fill="none" stroke-width="1.4"/>
+    </g>)}
+  <path d="M243 258Q251 211 320 196Q353 185 379 158Q370 203 388 210Q362 211 367 234Q341 232 346 255Q318 249 318 275Q281 257 267 282Z" fill="var(--men-ngoc)"/>
+  {[[353,193],[328,208],[304,221],[277,235],[348,221],[322,235],[295,249]].map(([x,y])=>
+    <use href="#kin-curl" transform={`translate(${x} ${y}) scale(.89)`}/>)}
+  <path d="M171 344Q190 317 222 337Q233 345 239 358H165Z"/>
+  {[0,1,2].map(i=><use href="#kin-toe" transform={`translate(${165+i*19} 355)`}/>)}
+  <path d="M223 347Q250 299 292 311Q271 329 294 356H217Z"/>
+  {[0,1,2].map(i=><use href="#kin-toe" transform={`translate(${226+i*21} 359)`}/>)}
+  <path d="M175 157Q181 187 150 193Q124 229 162 275Q191 332 256 333Q306 324 316 277Q283 209 232 174L226 135Z"/>
+  <path d="M161 184Q192 205 228 166L258 183Q215 234 148 206Z" fill="var(--son-ta)"/>
+  <path d="M158 191Q192 211 239 173M154 201Q198 223 244 182" fill="none" stroke="#f8d276"/>
+  <!-- The cheek, ear and stepped crown follow the side view of the stone figure. -->
+  <path d="M153 92Q133 112 141 130L126 146L138 150Q139 160 145 161Q143 181 170 183Q207 185 224 155Q255 113 223 87Z"/>
+  <path d="M151 114Q168 104 183 119Q165 110 151 114M147 125Q158 132 173 124Q161 136 147 125Z" fill="#493420" stroke-width="1.6"/>
+  <path d="M151 121Q158 125 171 120M146 147Q143 142 138 146M140 157Q150 153 157 158Q148 159 144 163M168 173Q192 168 195 152" stroke-width="1.7" fill="none"/>
+  <path d="M183 92Q210 113 199 140Q215 134 218 151Q258 147 247 94Z" fill="#53412a"/>
+  <path d="M195 142Q192 112 211 116C229 121 214 152 203 154Q194 153 195 142Z"/>
+  <path d="M199 132Q208 112 211 130L204 139" fill="none" stroke-width="2"/>
+  <circle cx="204" cy="153" r="8" fill="#edc169"/><circle cx="204" cy="153" r="3" fill="var(--son-ta)"/>
+  <path d="M132 101Q135 70 163 73Q158 43 184 36Q209 22 228 47Q249 73 242 115L220 121Q196 89 132 101Z"/>
+  <path d="M135 91Q177 72 224 106L244 93L245 111L220 124Q194 91 132 104Z" fill="var(--son-ta)"/>
+  <path d="M140 96Q179 84 221 115L240 105M168 71Q169 53 185 45M219 50Q235 76 228 95" fill="none" stroke="#ffe19d" stroke-width="2"/>
+  <use href="#kin-curl" transform="translate(197 65) scale(1.35)"/>
+  <path d="M158 96Q142 83 158 63Q175 85 158 96Z" fill="url(#kin-plume)"/>
+  <path d="M169 203Q119 182 112 233L121 266L146 255L148 216" />
+  <g transform="translate(182 260) rotate(9)">
+    <path d="M-65 -40Q-8 -27 50 -43V42Q-11 28 -65 38Z" fill="var(--son-ta)"/>
+    <ellipse cx="-63" cy="-1" rx="11" ry="39" fill="#f7dc95"/>
+    <path d="M-56 -35L-2 25L38 -36L-4 -24L-51 32L-1 21L42 34L-3 -23Z" stroke="#ffda88" stroke-width="2" fill="none"/>
+    <path d="M-11 -35H0V35H-11Z" fill="#f3c879"/>
+    <ellipse cx="50" rx="29" ry="43" fill="#ac6938"/>
+    <ellipse cx="53" rx="24" ry="38" fill="#f3d598"/>
+    <ellipse cx="55" rx="11" ry="16" fill="#966139" stroke-width="1.4"/>
+  </g>
+  <path d="M115 221Q92 222 98 246L106 263Q112 271 118 265L112 247L121 228Z"/>
+  <path d="M233 185Q261 159 289 201Q325 243 301 263L255 290L235 271L271 238Q247 228 233 211" />
+  <path d="M256 190Q284 207 287 231L272 240M277 254L257 274M262 197L277 218" fill="none" stroke-width="1.8"/>
+  <path d="M226 173Q250 159 266 182L245 211L226 206Z" fill="url(#kin-plume)"/>
+  <use href="#kin-curl" transform="translate(245 187) scale(.82)"/>
+  <path d="M252 258L267 282L254 291L240 266Z" fill="#edb653"/>
+  <path d="M244 264Q222 263 205 250Q197 247 196 254Q187 253 186 261Q181 268 187 274Q183 279 198 286Q223 299 252 285Z"/>
+  <path d="M196 254L219 268M186 261L214 276M187 274L209 282" fill="none" stroke-width="1.8"/>
+</g>

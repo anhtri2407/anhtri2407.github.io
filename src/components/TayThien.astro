@@ -1,0 +1,19 @@
+---
+interface Props { id:string; skin:string; shade:string }
+const {id,skin,shade}=Astro.props;
+---
+<g stroke="#56331f" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2">
+  <defs>
+    <linearGradient id={id} x2=".12" y2="1">
+      <stop stop-color={skin}/><stop offset=".6" stop-color={skin}/><stop offset="1" stop-color={shade}/>
+    </linearGradient>
+  </defs>
+  <path d="M-93 -31Q-68 -52 -49 -29Q-40 -15 -25 -10L23 -4Q30 2 23 5Q34 10 24 15Q19 23 -19 24C-46 24 -75 16 -98 -4Z" fill={`url(#${id})`}/>
+  <path d="M-74 -11Q-55 -4 -35 3L16 6M-34 11L18 15M-63 3Q-48 14 -32 17" stroke-width="1.65"/>
+  <path d="M92 -29Q76 -45 59 -35C41 -26 42 -14 22 -11L-15 -8Q-22 -7 -21 -2C-30 0 -29 6 -25 8Q-29 14 -20 16Q-22 23 -8 23Q54 28 96 -5Z" fill={`url(#${id})`}/>
+  <path d="M-21 -2Q-6 -4 13 -3M-25 8Q-8 5 16 7M-20 16Q-6 14 18 15M43 -6Q35 15 20 17" stroke-width="1.7"/>
+  {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+    <path d="M77 -24C60 -48 43 -24 36 -18Q24 -12 7 -16C-1 -17 -4 -11 5 -7C14 -2 29 -4 39 -5Q52 -4 63 -16" fill={skin}/>
+    <path d="M5 -14Q14 -15 14 -10L6 -10M62 -10Q65 -5 62 -2M47 3L40 11" stroke={shade} stroke-width="1.7"/>
+  </g>)}
+</g>

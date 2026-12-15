@@ -1,0 +1,170 @@
+---
+// Follow the normal of a tapering spine, so the gilt lines keep an even spacing
+// through every bend. Six crests and six troughs, with shorter waves at the tail.
+const spine = (t:number) => ({
+  x: 238 + 1100*t - 270*t*t,
+  y: 175 - 49*t - (62-47*t)*Math.cos(12*Math.PI*t) + 7*Math.sin(3*Math.PI*t),
+});
+function edge(t:number, offset:number) {
+  const p = spine(t), next = spine(t+.00001);
+  const dx = next.x-p.x, dy = next.y-p.y;
+  const d = offset*(1-t**1.45)/Math.hypot(dx,dy);
+  return `${(p.x-d*dy).toFixed(1)} ${(p.y+d*dx).toFixed(1)}`;
+}
+const points = Array.from({length:205},(_,i)=>i/204);
+function band(top:number, bottom:number) {
+  return `M${points.map(t=>edge(t,top)).join('L')}L${points.slice().reverse().map(t=>edge(t,bottom)).join('L')}Z`;
+}
+const spines = Array.from({length:106},(_,i)=>i/106);
+---
+<defs>
+  <linearGradient id="ly-gilt" x2=".1" y2="1">
+    <stop stop-color="#ffe599"/><stop offset=".38" stop-color="#e8aa3f"/><stop offset=".76" stop-color="var(--vang-dat)"/><stop offset="1" stop-color="#8c401e"/>
+  </linearGradient>
+  <radialGradient id="ly-pearl" cx=".34" cy=".28" r=".76">
+    <stop stop-color="#fff5b5"/><stop offset=".35" stop-color="#eb9d43"/><stop offset=".78" stop-color="#c64724"/><stop offset="1" stop-color="#822d23"/>
+  </radialGradient>
+  <g id="ly-foot" stroke-width="2.3">
+    <path d="M4 0Q19 8 8 27Q-1 41 14 46Q-5 51 -7 32Q-18 43 -34 28Q-12 33 -9 14Z" fill="#bb4927"/>
+    <path d="M-6 -6Q-27 12 -16 25Q-13 32 15 25L30 35L38 26Q22 6 -6 16L6 1Z" fill="url(#ly-gilt)"/>
+    <path d="M20 28Q24 17 35 20Q57 16 56 34Q50 24 38 28Q64 33 51 51Q53 40 37 37Q46 53 30 54Q36 49 29 39Q18 38 20 28Z" fill="#f6c868"/>
+    <path d="M-9 2Q-31 29 1 21Q25 17 32 31M26 26L34 25M28 29L36 32M26 33L32 37" fill="none" stroke-width="1.6"/>
+  </g>
+  <g id="ly-scroll" stroke="#7a7449" stroke-width="1.8">
+    <path d="M0 0C54 12 70 -14 110 -5C141 -51 180 -13 165 -4C149 6 140 -10 153 -11M52 8Q105 11 129 -9Q141 8 156 5T256 6M180 -6Q193 -22 210 -10Q244 -18 274 -14M106 18Q139 10 165 14T219 16"/>
+  </g>
+</defs>
+<g opacity=".75" class="cloud-breath">
+  <use href="#ly-scroll" transform="translate(378 54) scale(.8)"/>
+  <use href="#ly-scroll" transform="translate(1070 81) scale(-.97 .97)"/>
+  <use href="#ly-scroll" transform="translate(40 243) scale(.7)"/>
+  <use href="#ly-scroll" transform="translate(713 221) scale(1.26 .94)"/>
+</g>
+<g stroke="#4e321c" class="dragon-body">
+  <g data-spine>
+  <use href="#ly-foot" transform="translate(320 228) scale(-.86 .86) rotate(-10)"/>
+  <use href="#ly-foot" transform="translate(650 183) scale(.79) rotate(-14)"/>
+  <path d={spines.map(t=>`M${edge(t,-14)}Q${edge(t+.004,-30)} ${edge(t+.011,-26)}Q${edge(t+.008,-20)} ${edge(t+.010,-14)}Z`).join('')} fill="#b54925" stroke-width="1.6"/>
+  <path d={band(-16,16)} fill="url(#ly-gilt)" stroke-width="3.2"/>
+  <path d={band(-13,-6)} fill="#527d55" stroke-width="1.65"/>
+  <path d={band(-4,0)} fill="#ffe398" stroke="none"/>
+  <path class="glint" d={`M${points.map(t=>edge(t,-2)).join('L')}`} pathLength="1000" stroke="#fff9cd" stroke-width="3.3" stroke-dasharray="10 5 1 2 38 944"/>
+  <path d={band(7,14)} fill="#ffe0a1" stroke-width="1.35"/>
+  <path d={spines.map(t=>`M${edge(t,7)}Q${edge(t+.002,10)} ${edge(t+.001,15)}`).join('')} stroke-width="1.2"/>
+  <path d="M1065 112Q1080 91 1104 108Q1119 124 1137 101C1118 136 1098 96 1065 112Z" fill="#c87432" stroke-width="1.6"/>
+  <use href="#ly-foot" transform="translate(252 119) rotate(23) scale(-1 1)"/>
+  <use href="#ly-foot" transform="translate(568 121) rotate(15) scale(-.84 .84)"/>
+  </g>
+  <!-- The backward sweep of the mane meets the long upper lip, not antlers. -->
+  <path d="M234 131C174 147 185 209 124 186Q091 170 105 124Q122 103 147 112C157 169 171 76 236 98L247 99L243 129Z" fill="url(#ly-gilt)" stroke-width="3.5"/>
+  <path d="M240 118C187 108 188 196 135 179Q102 169 111 143M237 127C190 133 187 198 133 185M235 103Q207 103 190 129" stroke="#895322" stroke-width="2"/>
+  <path d="M225 98Q245 93 260 104L251 116Q236 103 216 112Z" fill="#527d55" stroke-width="1.8"/>
+  <path d="M197 136Q221 99 248 115" stroke="#ffe3a0" stroke-width="3.8"/>
+  <path d="M197 144Q221 111 247 123L246 129Q223 118 199 151Z" fill="#ffe0a1" stroke-width="1.4"/>
+  <path d="M208 133L212 137M216 127L220 132M225 122L227 127M236 121L236 127" stroke-width="1.5"/>
+  <path d="M141 102C165 47 225 83 255 28Q252 67 224 74Q267 71 279 42Q273 86 229 88Q178 84 159 132Z" fill="#b84925"/>
+  <path d="M148 103C179 55 222 88 246 50C221 91 186 67 161 121Q194 83 217 87C185 104 193 124 161 140Z" fill="#ffcb69" stroke-width="2.2"/>
+  <path d="M155 142Q188 115 200 107Q185 133 193 147Q174 136 169 165Q152 180 141 152Z" fill="#3d8061"/>
+  <path d="M145 159Q179 151 158 134L114 104Q90 113 81 132Q72 147 49 130Q40 154 96 161Z" fill="#742b1d"/>
+  <path d="M151 150Q123 148 96 153Q54 161 49 131Q38 140 52 156Q55 160 78 164Q48 180 39 158Q44 190 84 177C94 194 72 197 65 186Q75 212 104 191Q132 186 151 150Z" fill="url(#ly-gilt)"/>
+  <path d="M58 155Q73 175 103 164Q132 151 146 157M76 174Q109 179 124 165M101 186Q104 171 129 164" stroke-width="2"/>
+  <path d="M100 151L93 139L89 152L81 144L80 152L73 145L71 152" fill="#fff0bd" stroke-width="1.6"/>
+  <path d="M117 117Q95 158 63 146Q94 159 117 133" fill="#d65131" stroke-width="2"/>
+  <path d="M41 85C61 72 86 95 99 85C114 67 143 62 151 90Q169 96 162 120Q159 141 142 146Q123 143 122 127Q129 105 106 115Q81 104 69 105Q43 112 35 97Z" fill="url(#ly-gilt)" stroke-width="3.7"/>
+  <path d="M102 89C76 59 55 76 61 52Q70 38 81 50Q76 31 53 42C31 55 47 81 74 87C53 88 21 74 20 52Q8 90 43 101C59 106 83 91 103 109Z" fill="#d49534"/>
+  <path d="M103 96Q85 72 66 74Q39 61 56 51Q62 46 68 51M81 92Q30 95 23 69M35 96Q44 105 67 97" stroke-width="2.3"/>
+  <path d="M101 87C104 62 124 70 134 53Q148 35 170 44Q156 48 154 57Q180 52 193 37Q179 71 154 73L139 87Z" fill="#3b7759"/>
+  <path d="M106 86Q110 70 128 71Q153 67 170 56M120 74Q136 70 142 58" stroke="#ffdf88" stroke-width="2.3"/>
+  <circle cx="123" cy="93" r="17" fill="#995023"/>
+  <circle cx="122" cy="93" r="12.8" fill="#fff1b5"/>
+  <g data-gaze="120 94 3.2">
+    <circle cx="120" cy="94" r="8" fill="#2e261b"/>
+    <circle cx="117" cy="91" r="3" fill="white" stroke="none"/>
+  </g>
+  <path d="M148 102Q132 122 148 127Q155 127 152 118M67 101Q83 106 96 107" stroke-width="2"/>
+  <path d="M125 112Q140 101 151 108Q132 138 156 125Q145 151 125 135Z" fill="url(#rong-lines)" stroke="none"/>
+  <path d="M152 101Q146 82 176 73Q165 89 159 98Q166 137 134 142M98 76Q73 66 61 56M115 130Q121 155 139 151M48 84Q72 87 69 81M65 70Q90 73 95 86" stroke-width="1.6"/>
+  <path d="M52 80Q34 70 45 50Q60 35 76 47M161 103Q170 87 207 76M135 76L155 65M62 158Q87 163 108 155" stroke="#ffda89" stroke-width="2"/>
+  <path d="M50 80Q20 65 17 55Q11 88 61 99L99 103L103 93Q69 98 50 80ZM137 88Q163 93 160 117Q152 153 120 135L138 110ZM171 101Q184 83 214 77L243 60Q231 84 202 84Z" fill="url(#rong-grain)" stroke="none"/>
+  <path d="M102 112L98 125L92 111L85 120L81 109L74 116L71 105" fill="#ffedac" stroke-width="1.7"/>
+  <path d="M114 113C141 98 105 158 68 127C98 140 118 106 96 77C113 82 117 103 114 113Z" fill="#fff0bc" stroke-width="2.5"/>
+  <g class="pearl">
+    <circle cx="54" cy="122" r="16" fill="url(#ly-pearl)"/>
+    <path d="M42 120Q45 111 52 111" stroke="#fff2af" stroke-width="2"/>
+    <path d="M48 132Q60 138 66 122" stroke="#933720" stroke-width="1.5"/>
+  </g>
+  <g data-gesture="8" style="transform-origin:88px 179px">
+    <path class="whiskers" d="M95 176C71 215 35 183 21 204M94 190Q58 211 36 198" stroke-width="2"/>
+  </g>
+  <path d="M61 105Q11 123 18 163" stroke-width="2"/>
+</g>
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    [data-gaze] { transition:transform .22s ease-out; }
+    .dragon-body { animation: soar 6s ease-in-out infinite alternate; transform-origin:55% 48%; }
+    .cloud-breath { animation: wind 9s ease-in-out infinite alternate; }
+    .glint { animation: trace 7.2s linear infinite; }
+    .whiskers { animation: silk 2.8s ease-in-out infinite alternate; transform-origin:95px 176px; }
+    .pearl { animation: pearl 3.8s ease-in-out alternate infinite; }
+    @keyframes pearl { to { translate:-8px -3px; } }
+    @keyframes wind { to {translate:22px 2px} }
+    @keyframes trace { to {stroke-dashoffset:-1000} }
+    @keyframes soar { from {translate:0 5px;rotate:-.45deg} to {translate:0 -6px;rotate:.55deg} }
+    @keyframes silk { to {rotate:-8deg} }
+  }
+</style>
+<script>
+  const spine = document.querySelector<SVGGElement>('[data-spine]')!;
+  const art = spine.closest('svg')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // The gilt bands, fins and feet share the same displacement at each x.
+  // Precompute a small set of poses, rather than rebuilding thousands of points per tick.
+  const frames = 18;
+  function offset(x: number, angle: number) {
+    const u = Math.max(0,(x-238)/900);
+    const phase = angle-9.5*u;
+    const k = Math.min(1,u*7);
+    return [k*(5+6*u)*Math.cos(phase), k*(12+14*u)*Math.sin(phase)];
+  }
+  const parts = Array.from(spine.children, part => {
+    const attr = part.tagName === 'use' ? 'transform' : 'd';
+    const original = part.getAttribute(attr)!;
+    // Paths in this group only contain absolute M/L/Q/C coordinates.
+    const poses = Array.from({length:frames},(_,i) => {
+      const phase = i*Math.PI*2/frames;
+      if (attr === 'transform') {
+        const x = Number(original.match(/translate\((\d+)/)![1]);
+        return offset(x,phase).join(' ');
+      }
+      return original.replace(/([\d.]+) ([-\d.]+)/g,(_,x,y)=>{
+        const [dx,dy] = offset(+x,phase);
+        return `${(+x+dx).toFixed(1)} ${(+y+dy).toFixed(1)}`;
+      });
+    });
+    return {part, attr, poses};
+  });
+  const animations = parts.map(({part,attr,poses})=>{
+    const track = document.createElementNS('http://www.w3.org/2000/svg',attr==='transform'?'animateTransform':'animate');
+    if (attr==='transform') {
+      track.setAttribute('type','translate');
+      track.setAttribute('additive','sum');
+    }
+    track.setAttribute('attributeName',attr);
+    track.setAttribute('values',[...poses,poses[0]].join(';'));
+    track.setAttribute('dur','7.6s');
+    track.setAttribute('repeatCount','indefinite');
+    return {part,track};
+  });
+  function syncDragon() {
+    for (const {part,track} of animations) {
+      if (reduced.matches) track.remove();
+      else part.append(track);
+    }
+  }
+  syncDragon();
+  reduced.addEventListener('change',syncDragon);
+  new IntersectionObserver(([entry])=>{
+    if (entry.isIntersecting) art.unpauseAnimations();
+    else art.pauseAnimations();
+  }).observe(art);
+</script>

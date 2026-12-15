@@ -1,0 +1,66 @@
+---
+import CucDay from './CucDay.astro';
+import NepChua from './NepChua.astro';
+---
+<defs>
+  <linearGradient id="bt-tile" x2="0" y2="1">
+    <stop stop-color="#40594a"/><stop offset=".44" stop-color="#886136"/><stop offset=".78" stop-color="#d4a459"/><stop offset="1" stop-color="#504127"/>
+  </linearGradient>
+  <linearGradient id="bt-leaf" x2=".23" y2="1">
+    <stop stop-color="#bbc68b"/><stop offset=".58" stop-color="#648964"/><stop offset="1" stop-color="#295f4a"/>
+  </linearGradient>
+  <g id="bt-storey" stroke-width="1.9">
+    <path d="M-81 0H81V31H-81Z" fill="#a36336"/>
+    <path d="M-76 0H76V28H-76Z" fill="#45604e"/>
+    {[-2,-1,0,1,2].map(i=><path transform={`translate(${i*29} 0)`} d="M-9 26V14Q0 2 9 14V26M-14 9V28" stroke="#edbd64" fill="#3c3224"/>)}
+    <path d="M-70 -9Q-92 4 -117 -6Q-109 12 -78 12H78Q109 12 117 -6Q92 4 70 -9Z" fill="url(#bt-tile)"/>
+    {Array.from({length:21},(_,i)=><path transform={`translate(${(i-10)*7} 0)`} d={`M0 -7L${(i-10)*2} 6`} stroke="#efa95c" stroke-width="1.4"/>)}
+    <path d="M-117 -7Q-111 8 -79 7H79Q111 8 117 -7M-77 13H77" stroke="#ffdb83"/>
+    {[-1,1].map(k=><path transform={`scale(${k} 1)`} d="M101 1Q115 -3 109 -14Q128 -9 116 2L104 7V14L110 20H98L102 14Z" fill="#e5ae54"/>)}
+  </g>
+  <g id="bt-pine" stroke="#355441">
+    <path d="M0 0Q13 -39 1 -85L-23 -109L6 -96L16 -129L13 -71L42 -98L15 -54L13 0Z" fill="#9f7549"/>
+    {[[12,-140,1],[-31,-106,.84],[44,-92,.86],[-16,-66,.76]].map(([x,y,s])=>
+      <g transform={`translate(${x} ${y}) scale(${s})`}>
+        <path d="M-49 0Q-57 -15 -34 -19Q-23 -38 -5 -26Q14 -44 24 -22Q51 -28 49 -7Q21 5 -49 0Z" fill="url(#bt-leaf)"/>
+        <path d="M-34 -6Q-23 -16 -7 -9Q4 -24 11 -13M18 -9L36 -13M-29 -17Q-23 -25 -12 -21M2 -24Q11 -30 18 -20" stroke="#d6da9a" stroke-width="2"/>
+        <path d="M-45 -5L-40 -10M-41 -4L-36 -9M-14 -3L-8 -8M-7 -3L-3 -7M18 -4L21 -9M25 -4L28 -9" stroke-width="1.5"/>
+      </g>)}
+  </g>
+</defs>
+<g class="surface-life" stroke-width="1.6">
+  <circle cx="359" cy="149" r="105" fill="#efd28d" stroke="none"/>
+  <path d="M11 325Q48 208 85 265Q122 127 154 214L194 199L250 331L350 325L413 241Q466 103 499 248Q530 187 586 330Z" fill="var(--lam-khoi)" stroke="none"/>
+  <path d="M95 296L126 202M138 223L151 254M459 197L433 259M482 239L491 268M513 244L531 275" stroke="#679180"/>
+  <path d="M23 161Q94 162 105 150C71 144 102 100 125 132Q147 109 157 137Q191 131 176 150Q207 148 238 151M57 168H150M399 94Q453 92 441 82Q421 65 453 66Q461 44 481 69Q510 66 488 87L561 86M452 100H519" fill="var(--paper)" stroke="#a8753d"/>
+  <path d="M63 335Q220 292 414 312Q501 314 552 362L46 368Z" fill="#a5b788" stroke="#50735a"/>
+  <path d="M54 349Q145 312 223 329L394 331Q495 323 548 362L46 368Z" fill="url(#thap-lines)" stroke="none" opacity=".45"/>
+  <path d="M62 365Q92 346 124 348M450 351Q482 341 521 358M486 361L496 358M70 353L82 349" stroke="#577151"/>
+</g>
+{[58,156,444,542].map((x,i)=><g transform={`translate(${x} ${i===0||i===3?339:323}) scale(.48)`}><NepChua/></g>)}
+<use href="#bt-pine" transform="translate(124 359) scale(.83)"/>
+<use href="#bt-pine" transform="translate(473 364) scale(-.68 .68)"/>
+<g transform="translate(300 0)" id="bt-tower">
+  <path d="M-91 348L-29 42H29L91 348Z" fill="#74512c"/>
+  <path d="M-69 354L-113 376H113L69 354ZM-120 381H120V365H-120Z" fill="#bf985b"/>
+  <path d="M-97 361H97L87 333H-87Z" fill="#694029"/>
+  <g transform="translate(-88 350) scale(.4 .48)" color="#eacf84"><CucDay count={5}/></g>
+  {Array.from({length:12},(_,i)=><use href="#bt-storey" transform={`translate(0 ${47+26*i}) scale(${.35+i*.057} .95)`}/>)}
+  <path d="M-30 40Q-8 32 -4 18H4Q8 32 30 40ZM-7 21L0 2L7 21Z" fill="url(#bt-tile)"/>
+  <path d="M-13 31H13M-10 25H10" stroke="#764720"/>
+  <path d="M-116 379H116M-83 385H84M-37 394H38" stroke="#8d6136"/>
+  <path d="M-21 343H21L51 394H-51Z" fill="#e6bd7a" stroke-width="2"/>
+  {Array.from({length:8},(_,i)=><path d={`M${-21-i*3.6} ${348+i*6} h${42+i*7.2}`} stroke-width="1.6"/>)}
+</g>
+<path d="M20 368Q111 359 199 371M412 372L576 368M50 388Q139 381 225 390T548 387M133 400H193M239 407Q319 399 419 407M264 417H376" stroke="#477965" stroke-width="1.8"/>
+{[80,490].map((x,i)=><g transform={`translate(${x} ${406-i*15}) scale(${i?-.83:1} 1)`} stroke-width="1.7"><g class="sail" style={`animation-delay:${-i*13}s`}>
+  <path d="M-47 -12Q-5 0 49 -13L35 0H-30Z" fill="#995132"/>
+  <path d="M-10 -7L-8 -57M-8 -54Q21 -37 28 -17L-9 -13Z" fill="#f2d79f"/>
+  <path d="M-6 -40L9 -38M-6 -26L20 -25M-51 4H46M-29 10H18" stroke="#7b8d68"/>
+</g></g>)}
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    .sail { animation:crossing 21s ease-in-out infinite alternate; }
+    @keyframes crossing { to { transform:translate(58px,2px) rotate(-1.4deg); } }
+  }
+</style>

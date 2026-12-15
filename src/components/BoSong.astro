@@ -1,0 +1,58 @@
+---
+interface Props { bank: 'ridge' | 'reeds' | 'rice'; right?: boolean }
+const {bank,right} = Astro.props;
+---
+<svg class:list={['bank',bank,{right}]} aria-hidden="true" viewBox="0 0 520 202" fill="none" stroke="#588173" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  {bank==='ridge' && <>
+    <path d="M-15 147V20Q25 12 56 65C94 118 98 12 139 20Q157 21 171 51L215 109Q233 54 265 89L315 135Q381 80 420 137L501 157Z" fill="#c7dcd1" stroke="none"/>
+    <path d="M94 98Q134 -10 157 47M126 41L140 29M167 59L197 112M239 94Q262 77 280 119M342 126L370 117"/>
+    <path d="M-8 74Q41 79 68 115C84 142 111 45 138 82Q195 133 214 131Q288 97 335 158L397 171H-8" fill="#8aaf97"/>
+    <path d="M0 81L48 122M7 104L31 125M92 134Q116 85 133 87L175 135M118 110L131 98L142 121M246 136Q265 127 298 146" stroke="#f8eac2"/>
+    <path d="M-15 177C69 124 120 147 161 150Q278 139 325 171T510 179M2 192L158 190M150 183H341M375 186H431" fill="#e5e7cd"/>
+    <g class="mist" fill="#fbf6e6" stroke="#bc9150">
+      <path d="M95 75Q191 78 203 66C175 51 220 27 234 54C241 24 291 47 260 59C245 64 245 50 254 54Q258 47 248 48M263 58Q285 38 300 63L391 70Q222 68 95 75"/>
+      <path d="M207 75H324M334 75H360M60 141Q141 137 141 130Q147 115 165 122Q183 101 196 128Q226 126 231 137L289 141ZM145 146H209"/>
+    </g>
+    <path d="M340 33q10 0 16 7q4 -10 19 -13q-14 6 -18 18ZM384 48q9 -1 12 4q6 -9 16 -9l-15 14Z" fill="#517864"/>
+  </>}
+  {bank==='reeds' && <>
+    <path d="M-4 163C45 109 81 165 136 142S245 162 288 171Q145 167 -4 185" fill="#a1b897"/>
+    <path d="M0 161Q112 173 214 162M12 187H113M141 181L358 178M272 190H446M390 166H486" />
+    {[26,49,76,104,122,163,197,234].map((x,i)=><g transform={`translate(${x} ${161+i%3*4}) scale(${1-i*.075})`}>
+      <g class="blade" style={`animation-delay:${-i*1.7}s`}>
+        <path d="M0 0Q4 -58 -34 -119M1 0Q6 -68 48 -86Q19 -53 1 0Q-24 -54 -55 -54Q-27 -35 0 0Z" fill="#6f9573"/>
+        <path d="M-34 -119Q-54 -133 -51 -154Q-33 -146 -34 -119Z" fill="#c08c49" stroke="#956536"/>
+        <path d="M-48 -147L-38 -127M4 -12L26 -56" stroke="#f3d492"/>
+      </g>
+    </g>)}
+    <path d="M205 149Q245 132 287 148Q258 165 205 149M299 161Q333 143 361 161Q323 172 299 161" fill="#739e83"/>
+    <path d="M248 148Q210 122 221 99Q245 105 248 131Q260 101 278 109Q276 139 248 148Z" stroke="#b16a4b" fill="#e9a980"/>
+    <path d="M249 147Q225 123 245 92Q267 116 249 147Z" stroke="#b16a4b" fill="#ffe1bd"/>
+  </>}
+  {bank==='rice' && <>
+    <path d="M-5 92Q114 5 271 102T505 158Q304 210 -5 190" fill="#edd698" stroke="#af854f"/>
+    <path d="M-5 113Q97 42 267 115T491 161M-5 137Q91 62 267 129T441 174M-5 168Q103 81 254 142T382 181M51 184Q122 122 259 165" stroke="#bb833d" stroke-width="3"/>
+    <path d="M-5 116Q97 45 267 118T491 164M-5 140Q91 65 267 132T441 177M-5 171Q103 84 254 145T382 184" stroke="#fff3c9"/>
+    {Array.from({length:9},(_,i)=><g transform={`translate(${15+i*32} 176) scale(${1.1-i*.067})`}>
+      <g class="blade" style={`animation-delay:${-i*.55}s`}>
+        <path d="M0 0Q9 -94 -20 -125Q6 -115 5 -45Q16 -104 42 -93Q11 -78 0 0Q-8 -58 -34 -64Q-3 -63 0 0Z" fill="#849552"/>
+        <path d="M2 -38Q7 -135 47 -116Q67 -109 64 -78M44 -116L42 -98M52 -112L52 -94M58 -105L61 -90M64 -100L70 -84" stroke="#bf822e" stroke-width="3"/>
+      </g>
+    </g>)}
+  </>}
+</svg>
+<style>
+  .bank { position:absolute; width:min(34vw,450px); left:-2%; top:4px; z-index:-1; pointer-events:none; opacity:.77; }
+  .right { left:auto; right:-2%; transform:scaleX(-1); }
+  .reeds,.rice { top:auto; bottom:0; width:min(30vw,430px); }
+  @media(max-width:850px) {
+    .bank { width:min(38%,210px); top:0; opacity:.62; }
+    .reeds,.rice { width:min(40%,208px); top:auto; bottom:0; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .mist { animation:breeze 28s ease-in-out infinite alternate; }
+    .blade { animation:sway 9s ease-in-out infinite; }
+    @keyframes breeze { to {transform:translateX(38px)} }
+    @keyframes sway { 0%,32%,100% {transform:rotate(0)} 62% {transform:rotate(4deg)} 77% {transform:rotate(2deg)} }
+  }
+</style>

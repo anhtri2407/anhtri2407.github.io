@@ -1,0 +1,40 @@
+---
+import engraving from '../lib/nghe-khac.svg?raw';
+---
+<button class="print" data-print type="button" aria-label="Khuyển Nghê. Chạm để nghe Nghê sủa." set:html={engraving}></button>
+
+<style>
+  .print {
+    position:absolute; inset:0; width:100%; height:100%; padding:0;
+    border:0; background:transparent; cursor:pointer; touch-action:manipulation;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print]')!;
+  const pupil = button.querySelector<SVGGElement>('[data-pupil]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  pupil.style.transition = 'transform .2s ease-out';
+  button.addEventListener('pointermove', e => {
+    if (reduced.matches || e.pointerType !== 'mouse') return;
+    const box = button.getBoundingClientRect();
+    const dx=(e.clientX-box.left)/box.width-.59;
+    const dy=(e.clientY-box.top)/box.height-.19;
+    const k=2.45/Math.max(.09,Math.hypot(dx,dy));
+    pupil.style.transform=`translate(${dx*k}px,${dy*k}px)`;
+  });
+  button.addEventListener('pointerleave',()=>pupil.style.removeProperty('transform'));
+
+  const audio = new Audio('/audio/nghe-bark.mp3');
+  audio.volume = .42;
+  let close: number;
+  button.addEventListener('click', () => {
+    clearTimeout(close);
+    button.classList.remove('calling');
+    void button.offsetWidth;
+    button.classList.add('calling');
+    audio.currentTime = 0;
+    void audio.play().catch(() => {});
+    close = window.setTimeout(() => button.classList.remove('calling'), 480);
+  });
+</script>

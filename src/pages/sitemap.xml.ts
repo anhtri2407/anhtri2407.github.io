@@ -3,7 +3,7 @@ import { SITE_URL } from '../consts';
 
 export async function GET() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  const staticPages = ['/', '/about/', '/blog/'];
+  const staticPages = ['/', '/about/', '/blog/', '/projects/', '/notes/', '/khuyen-nghe/'];
   const postPages = posts.map((post) => `/blog/${post.id}/`);
   const urls = [...staticPages, ...postPages];
 

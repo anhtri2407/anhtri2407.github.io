@@ -1,0 +1,45 @@
+---
+import CanhSen from './CanhSen.astro';
+
+// The petal spacing contracts towards the turned edges of the plinth.
+const leaves = Array.from({ length: 11 }, (_, i) => (i - 5) * Math.PI / 12);
+---
+<svg viewBox="-178 0 356 103" aria-hidden="true" fill="none" stroke="#523421" stroke-width="1.6">
+  <defs>
+    <g id="be-doi-rong" transform="scale(.73 .42)" stroke="#ffdf91" color="#ffdf91" stroke-width="3" fill="#28644f">
+      <CanhSen dragons />
+    </g>
+    <linearGradient id="be-rim">
+      <stop stop-color="#9d6436"/><stop offset=".22" stop-color="#f9de89"/>
+      <stop offset=".7" stop-color="#c8944a"/><stop offset="1" stop-color="#77452a"/>
+    </linearGradient>
+    <linearGradient id="be-jade" x2=".15" y2="1">
+      <stop stop-color="#a5ce9b"/><stop offset=".5" stop-color="#4b9475"/><stop offset="1" stop-color="#175342"/>
+    </linearGradient>
+  </defs>
+  <ellipse cy="81" rx="147" ry="11" fill="#41796b" opacity=".2" stroke="none"/>
+  <path d="M-106 27Q-77 45 -121 58L-143 68V76Q0 91 143 76V68L121 58Q77 45 106 27Z" fill="url(#be-jade)"/>
+  <path d="M-121 58Q0 72 121 58L143 68Q0 86 -143 68Z" fill="url(#be-rim)"/>
+  <path d="M-100 45Q0 55 100 45L111 54Q0 68 -111 54Z" fill="#983e27"/>
+  {leaves.map(a => (
+    <g transform={`translate(${105*Math.sin(a)} ${54-6*(1-Math.cos(a))}) scale(${Math.cos(a)} 1)`}>
+      <path d="M-12 0Q-6 -7 0 0T12 0M-6 2Q0 -3 6 2" stroke="#efd191" stroke-width="1.2"/>
+      <path d="M-14 17Q-11 12 0 8Q11 12 14 17Q0 21 -14 17Z" fill="#306d57"/>
+    </g>
+  ))}
+  <path d="M-165 83Q-119 77 -68 84T36 84M76 81Q112 77 170 84M-98 93Q-5 84 120 94M-37 98H66" stroke="#37786a"/>
+  <path d="M-104 30L-116 42Q0 53 116 42L104 30Z" fill="url(#be-rim)"/>
+  <path d="M-112 26Q0 33 112 26L104 37Q0 47 -104 37Z" fill="#973f25"/>
+  <path d="M-127 13Q-119 37 0 37T127 13" fill="#234f42"/>
+  {leaves.map(a => (
+    <g transform={`translate(${116*Math.sin(a)} ${-6*(1-Math.cos(a))}) scale(${Math.cos(a)} 1)`}>
+      <use href="#be-doi-rong" transform="translate(0 14) scale(1 -1)"/>
+    </g>
+  ))}
+  <path d="M-130 10V15C-124 26 124 26 130 15V10" fill="url(#be-rim)"/>
+  <ellipse cy="10" rx="130" ry="8" fill="#edce87"/>
+  <ellipse cy="10" rx="111" ry="6" fill="#ad7642" stroke="none" opacity=".55"/>
+</svg>
+<style>
+  svg { position: absolute; width: 88%; left: 6%; top: 85.7%; pointer-events: none; }
+</style>

@@ -1,0 +1,179 @@
+---
+const body = 'M132 196C156 138 240 108 310 144C367 172 369 219 428 219L433 252C371 244 320 315 221 293C165 281 131 248 128 215Z';
+---
+<defs>
+  <linearGradient id="scales-flash" x2="1" y2=".24">
+    <stop stop-color="#fff3af" stop-opacity="0"/>
+    <stop offset=".54" stop-color="#fff5b9" stop-opacity=".56"/>
+    <stop offset="1" stop-color="#fff3af" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="carp" x2=".2" y2="1">
+    <stop stop-color="#873e21"/><stop offset=".31" stop-color="#d3552b"/><stop offset=".69" stop-color="#ed9d3e"/><stop offset=".95" stop-color="#ffdf98"/>
+  </linearGradient>
+  <linearGradient id="petal-sen" x2=".12" y2="1">
+    <stop stop-color="var(--son-ta)"/><stop offset=".45" stop-color="var(--hong-sen)"/><stop offset="1" stop-color="#ffe2af"/>
+  </linearGradient>
+  <clipPath id="fish-outline"><path d={body}/></clipPath>
+  <g id="sen-beo" stroke="#437054" stroke-width="1.2">
+    <path d="M0 0C-18 1 -12 -9 0 -2C5 -12 17 -6 3 0Q13 7 0 5Z" fill="var(--luc-non)"/>
+    <path d="M-6 -2L1 0L6 -3" fill="none"/>
+  </g>
+  <g id="sen-suong" stroke-width="1">
+    <ellipse cy="3" rx="9" ry="4" fill="#285342" stroke="none" opacity=".65"/>
+    <path d="M-7 1C-7 -7 6 -9 7 0Q4 6 -5 3Z" fill="#b9dacf" stroke="#fdf4c5"/>
+    <path d="M-4 -2L-1 -4" stroke="#fff" stroke-width="2"/>
+  </g>
+  <g id="pad-sen" stroke="#214f42">
+    <path d="M0 0Q-20 -17 -47 -20C-77 -29 -128 -5 -97 13Q-71 26 -55 23Q-45 35 -20 32Q19 45 48 25C92 29 126 1 86 -17Q57 -29 28 -21Q13 -18 0 0Z" fill="#599879"/>
+    <path d="M-103 1Q-94 16 -65 13T-18 20Q15 30 44 14Q97 13 99 -5Q107 19 48 25Q15 44 -16 32Q-39 36 -55 23Q-98 24 -103 1Z" fill="#235f50"/>
+    <path d="M-99 -4Q-46 -9 0 0L-76 10M-41 -17L0 0L-33 19M0 0L5 22M0 0Q45 0 81 -14M0 0L51 15M0 0L92 5" stroke="#eed995" stroke-width="1.35"/>
+    <path d="M-80 -10Q-55 -14 -32 -8M31 -16L9 -3M-59 15L-18 6M24 11L45 18" stroke-width="1.25"/>
+    <path d="M-77 -4L-87 -13M-60 -4L-69 1M-32 -12L-34 -19M-17 11L-33 10M34 -6L42 -15M59 3L74 -3M24 8L34 6M-52 6L-62 13" stroke="#d9d686" stroke-width=".95"/>
+    <use href="#sen-suong" transform="translate(39 -6) scale(.86)"/>
+  </g>
+  <g id="bloom-sen" stroke="#743923">
+    <path d="M0 0Q-63 -12 -62 -51Q-24 -49 0 0Q20 -53 63 -51Q60 -6 0 0" fill="url(#petal-sen)"/>
+    {[-45,-23,0,23,45].map((a,i)=><g transform={`rotate(${a}) scale(${1-Math.abs(i-2)*.1})`}>
+      <path d="M0 0Q-39 -28 0 -89Q39 -30 0 0Z" fill="url(#petal-sen)"/>
+      <path d="M0 -8Q-8 -36 0 -76M4 -11Q14 -42 5 -64" stroke-width="1.4" stroke="#fff1c4"/>
+    </g>)}
+    <path d="M0 0Q-30 -44 -76 -29Q-43 9 0 0Q30 -44 76 -29Q42 8 0 0Z" fill="url(#petal-sen)"/>
+    <path d="M0 0Q-27 -14 0 -55Q25 -18 0 0Z" fill="url(#petal-sen)"/>
+    <path d="M-54 -23L-13 -5M52 -23L16 -6M0 -40V-9" stroke-width="1.4"/>
+  </g>
+</defs>
+<g stroke="#447967" stroke-width="1.6">
+  <path d="M55 131Q109 118 190 131T386 127M104 142H211M418 153H572M384 146Q426 140 490 145M0 311Q98 296 146 311T314 310M45 323H213M355 318Q421 306 537 321M421 331H495"/>
+  <path d="M484 154Q444 137 478 58M396 140Q461 81 415 35M103 378Q72 332 82 269" stroke-width="5"/>
+  <path d="M417 60Q381 48 414 6Q446 49 417 60Z" fill="url(#petal-sen)" stroke="#81332b"/>
+  <path d="M417 59L415 20M402 41L416 59L429 38"/>
+</g>
+<use href="#pad-sen" transform="translate(372 107) rotate(-12) scale(.76)"/>
+<g class="tail-wake" fill="none" stroke="#477e6d" stroke-width="1.6">
+  <path d="M454 283Q530 275 567 289M483 292Q524 288 549 296"/>
+  <path d="M469 287Q526 281 554 292"/>
+</g>
+<g class="floating-pad">
+  <use href="#pad-sen" transform="translate(481 138) rotate(4) scale(.9)"/>
+  <use href="#sen-suong" transform="translate(528 137)"/>
+  <use href="#sen-suong" transform="translate(542 141) scale(.46)"/>
+</g>
+<g class="lotus-wind"><use href="#bloom-sen" transform="translate(465 107) rotate(14) scale(.98)"/></g>
+<g class="koi">
+  <g class="attention" transform="rotate(12 294 214)">
+    <g class="trunk">
+    <g data-gesture="-16" style="transform-origin:420px 233px"><g class="fins">
+      <path d="M411 221C437 217 431 155 507 128Q480 155 496 171Q525 193 453 230Q481 240 511 221Q530 218 557 198C547 289 461 306 414 247Z" fill="url(#carp)"/>
+      {Array.from({length:9},(_,i)=><path d={`M${418+i*3} ${241-i}Q${482+i*4} ${331-i*11} ${545-i*6} ${219+i*2}M${422+i*2} ${219+i}Q${441+i*10} 180 ${489+i/2} ${144+i*5}`} stroke-width="1.35"/>)}
+      <path d="M420 222Q439 176 457 164M429 244Q469 290 521 257M444 242Q479 254 519 233" stroke="#ffe09a"/>
+    </g></g>
+    <path d="M195 162C215 121 239 77 321 77Q305 97 338 99Q338 124 367 129L365 181L267 186Z" fill="#d56d32"/>
+    {Array.from({length:12},(_,i)=><path d={`M${214+i*12} ${151+i*2}q${4+i*1.8} -44 ${46-i*3} ${-62+(i>7?i*3:0)}`} stroke-width="1.45"/>)}
+    <path d="M242 279Q261 335 337 327Q314 304 319 266ZM325 270Q354 277 382 262L391 291Q347 311 325 270" fill="#bc482b"/>
+    <path d="M265 290L311 318M275 288L317 315M286 283L311 307M345 276L378 290M352 275L377 284" stroke="#fdbd61" stroke-width="2"/>
+    <path d={body} fill="url(#carp)" stroke-width="4"/>
+    <g clip-path="url(#fish-outline)">
+      {Array.from({length:10},(_,col)=>(
+        <g transform={`translate(${239+col*19} ${218+col*2}) scale(${1-col*.044} ${1-col*.062})`}>
+          {Array.from({length:10},(_,row)=>(
+            <g transform={`translate(0 ${(row-5)*26+col%2*13}) rotate(${(row-5)*-4})`}>
+              <path d="M-4 -14Q23 0 -4 14" stroke="#6e301e" stroke-width="2.2"/>
+              <path d="M0 -8Q13 0 0 9M-4 -5L3 -1" stroke="#ffda87" stroke-width="1.65"/>
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M178 136Q284 120 338 178T440 226L420 146L209 106Z" fill="url(#sen-lines)"/>
+      <path d={body} fill="url(#sen-grain)" stroke="none"/>
+      <rect data-sheen x="-39" y="120" width="78" height="180" stroke="none" fill="url(#scales-flash)"/>
+    </g>
+    </g>
+    <path d="M132 194Q165 144 224 137Q261 162 231 199Q256 245 208 286Q140 263 128 215" fill="url(#carp)"/>
+    <path d="M227 152C263 203 188 191 221 239Q239 259 207 279M208 162Q237 166 217 195T212 243M207 277Q168 267 159 245" stroke-width="2"/>
+    <path d="M224 224Q190 205 212 191M228 233Q255 272 201 286L190 275Q227 284 224 224Z" fill="url(#sen-lines)" stroke-width="1.6"/>
+    <path d="M147 203Q123 179 115 191Q110 201 135 210Q106 211 116 224Q129 235 154 220" fill="#ee8550"/>
+    <path d="M141 213C99 213 92 176 73 178C53 181 67 199 74 190M136 225C106 237 105 269 64 254Q46 244 55 233" stroke-width="3"/>
+    <circle cx="176" cy="184" r="19" fill="#ffe8ab"/>
+    <g data-gaze="176 184 4">
+      <circle cx="175" cy="184" r="12" fill="#282319"/>
+      <circle cx="170" cy="179" r="4" fill="#fff7d5" stroke="none"/>
+    </g>
+    <path d="M143 188Q155 143 201 165M187 220Q203 228 206 246M205 172Q225 178 206 204Q197 217 204 228M159 229Q156 243 178 253M181 254L186 261" stroke-width="1.5" stroke="#7d401d"/>
+    <path d="M153 167Q162 157 178 158M143 218Q141 230 153 234M219 236Q221 254 210 260" stroke="#ffd891" stroke-width="2.1"/>
+    <path d="M151 184Q159 153 193 164M165 221Q184 214 196 238M170 228Q184 224 192 237" stroke-width="2"/>
+    <g class="paddle">
+    <path d="M211 221Q250 197 296 239Q275 237 284 248Q251 282 211 221Z" fill="#e8963c"/>
+    <path d="M220 222L275 245M220 225L266 249M235 221L278 236M230 232L252 249" stroke-width="1.5"/>
+    </g>
+  </g>
+</g>
+<use href="#pad-sen" transform="translate(130 370) rotate(-3)"/>
+<use href="#sen-suong" transform="translate(146 371) scale(1.28)"/>
+<use href="#sen-suong" transform="translate(127 376) scale(.5)"/>
+<g class="surface-life">
+  {[[29,393,1],[48,405,.64],[213,397,.9],[233,391,.64],[246,401,1.1],[273,393,.5],[553,341,.65],[574,336,1]].map(([x,y,s],i)=>
+    <use href="#sen-beo" transform={`translate(${x} ${y}) rotate(${i*43}) scale(${s})`}/>)}
+  <g transform="translate(432 383) rotate(-10)" stroke-width="1.6">
+    {[-1,1].map(side=><g transform={`scale(${side} 1)`}>
+      <g stroke="#578978" stroke-width="1">
+        <ellipse cx="40" cy="-11" rx="10" ry="2.7"/>
+        <ellipse cx="27" cy="15" rx="7" ry="2"/>
+      </g>
+      <path d="M1 0L17 -15L40 -11M1 1L9 2L27 15M0 -5L9 -10" stroke="var(--ink)"/>
+    </g>)}
+    <path d="M0 -7Q5 -5 0 12Q-4 -4 0 -7Z" fill="var(--dong-co)"/>
+    <circle cy="-8" r="2.3" fill="var(--ink)"/>
+  </g>
+</g>
+<use href="#bloom-sen" transform="translate(84 343) rotate(-19) scale(.66)"/>
+<g stroke="#386857" stroke-width="1.8">
+  {[0,1,2].map(i=><path transform={`translate(${i*23} ${i*8})`} d="M219 356Q301 342 349 355T514 353M281 375Q353 363 405 375"/>)}
+  <path d="M55 408Q89 412 161 406M95 416H183"/>
+  {[7,4,9].map((r,i)=><g class="bubble" style={`animation-delay:${-i*1.35}s`}>
+    <circle cx={i===1?108:95} cy="166" r={r} fill="#f2f9ef" fill-opacity=".62"/>
+    <path d={`M${(i===1?108:95)-r*.6} 166q0 -3 3 -3`} stroke="white"/>
+  </g>)}
+</g>
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    [data-gaze] { transition:transform .18s ease; }
+    [data-sheen] { transition:transform .58s ease-out; }
+    .bubble { animation: surface 4.05s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+    .paddle { transform-origin:211px 221px; animation: fin 1.1s ease-in-out infinite alternate; }
+    .lotus-wind { transform-origin:465px 107px; animation: fin 5s ease-in-out infinite alternate; }
+    @keyframes fin { from {rotate:-4deg} to {rotate:6deg} }
+    @keyframes surface {
+      0% { translate:14px 0; scale:.25; opacity:0; }
+      25% { translate:-3px -29px; scale:.78; opacity:.9; }
+      68% { translate:6px -68px; opacity:.84; }
+      100% { translate:-14px -105px; scale:1.2; opacity:0; }
+    }
+    .koi { transform-origin:286px 214px; animation: swim 8s ease-in-out infinite; }
+    .trunk { transform-origin:170px 212px; animation: flex 3.8s ease-in-out infinite; }
+    .fins { transform-origin:420px 233px; animation: sweep 3.8s -.55s ease-in-out infinite; }
+    .attention { transform-origin:294px 214px; transition:rotate .9s ease-in-out; }
+    .koi.watching .attention { rotate:7deg; }
+    .koi.watching [data-gaze] { transform:translate(-1px,-4px); }
+    .tail-wake { transform-origin:509px 285px; animation:propagate 3.8s linear infinite; }
+    .floating-pad { transform-origin:481px 138px; animation:rock 3.8s ease-in-out infinite; }
+    @keyframes propagate {
+      0%,32% { opacity:0; transform:translateY(0) scaleX(.32); }
+      46% { opacity:.62; }
+      89%,100% { opacity:0; transform:translateY(-136px) scaleX(1.28); }
+    }
+    @keyframes rock { 0%,74%,100% {rotate:0deg} 88% {rotate:-4deg;translate:0 -3px} }
+    @keyframes swim {
+      0%,100% { transform:translate(12px,8px) rotate(-3deg); }
+      35% { transform:translate(-19px,-12px) rotate(3deg); }
+      70% { transform:translate(-8px,7px) rotate(-1deg); }
+    }
+    @keyframes flex {
+      0%,100% {transform:skewY(-2.6deg) scaleX(.98)}
+      50% {transform:skewY(3.2deg) scaleX(1.012)}
+    }
+    @keyframes sweep {
+      0%,100% { transform:rotate(-13deg) scaleX(.88); }
+      50% { transform:rotate(14deg) scaleX(1.03); }
+    }
+  }
+</style>

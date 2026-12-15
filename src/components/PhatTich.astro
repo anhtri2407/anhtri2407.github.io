@@ -1,0 +1,51 @@
+---
+import CanhSen from './CanhSen.astro';
+import CucDay from './CucDay.astro';
+---
+<defs>
+  <linearGradient id="pt-stone" x2="0" y2="1">
+    <stop stop-color="#789083"/><stop offset=".37" stop-color="#ede3bf"/><stop offset=".73" stop-color="#bcc6ab"/><stop offset="1" stop-color="#729284"/>
+  </linearGradient>
+  <g id="pt-petal" fill="url(#pt-stone)" stroke-width="2.9"><CanhSen /></g>
+  <g id="pt-half">
+    <path d="M0 139Q37 128 58 148Q71 157 83 206L96 266Q61 287 0 273" fill="url(#pt-stone)"/>
+    <path d="M42 145Q63 182 55 220L81 241Q89 185 59 151M58 166Q70 187 76 218M53 187Q46 220 53 237" fill="none"/>
+    <path d="M80 222Q106 268 69 271L21 269L23 246Q57 248 63 224Z" fill="url(#pt-stone)"/>
+    {[0,5,11,17].map(i=><path transform={`translate(${i} 0)`} d="M43 246Q35 254 42 269" fill="none" stroke-width="1.4"/>)}
+    <path d="M0 273Q60 272 106 263Q149 256 145 293Q149 324 103 332L0 338" fill="url(#pt-stone)"/>
+    {[0,1,2,3,4,5].map(i=><path d={`M${13+i*17} ${289-i*3}Q${5+i*20} 313 ${32+i*17} 330`} fill="none" stroke-width="1.5"/>)}
+    <path d="M99 269Q146 272 124 311M107 277Q128 286 119 298" fill="none"/>
+    <path d="M35 79Q51 65 44 99Q40 122 30 120L29 105M36 91Q45 76 39 97L33 109" fill="url(#pt-stone)"/>
+  </g>
+</defs>
+<g transform="translate(300 0)" stroke="#365244" stroke-width="2.2">
+  <circle cy="132" r="123" fill="#efe0af" stroke="#bf8d42"/>
+  <circle cy="132" r="114" stroke="#fff3d4" stroke-width="4"/>
+  <g stroke-width="1.6" stroke="#688d7f" class="surface-life">
+    {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+      <path d="M93 277Q119 216 132 228Q162 104 184 193Q216 143 234 240L265 282" fill="var(--lam-khoi)" stroke="none"/>
+      <path d="M127 258L157 174M165 187L178 216M191 194Q208 174 218 221M119 274H268M159 288H218"/>
+      <path d="M82 159Q155 155 127 139Q113 131 112 146Q91 129 113 120Q129 109 142 133Q167 113 176 141Q182 149 246 145M159 154H210" fill="var(--paper)" stroke="#ae8646"/>
+      <path d="M0 416Q132 407 256 417M124 425H184M11 433H95"/>
+    </g>)}
+  </g>
+  <path d="M-112 372H112L139 396L123 411H-123L-139 396Z" fill="#76927e"/>
+  <path d="M-139 396H139M-105 384H105M-122 403H122" stroke="#f4d391"/>
+  <g transform="translate(-103 385) scale(.39 .36)" color="#fae6a9"><CucDay count={6}/></g>
+  {[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(i=><use href="#pt-petal" transform={`translate(${i*23} ${373-i*i*.55}) rotate(${i*7}) scale(.75 .85)`}/>)}
+  {[-4,-3,-2,-1,0,1,2,3,4].map(i=><use href="#pt-petal" transform={`translate(${i*30} ${324-i*i*.6}) rotate(${180-i*6}) scale(.83 .58)`}/>)}
+  <path d="M-28 120V154H28V120Z" fill="url(#pt-stone)"/>
+  <path d="M-123 299Q0 258 123 299L105 326H-105Z" fill="#aabb9e" stroke="none"/>
+  {[-1,1].map(k=><use href="#pt-half" transform={`scale(${k} 1)`}/>)}
+  <path d="M-45 149Q-7 188 46 149Q25 188 -42 210Q-6 209 38 184Q12 215 -29 225M-28 165L20 195M-31 148Q0 161 31 148M-25 141Q0 151 25 141M-22 135Q0 143 22 135" fill="none" stroke-width="1.8"/>
+  <path d="M-30 246Q-15 250 9 241L23 244L34 248L29 267Q1 277 -28 265Z" fill="url(#pt-stone)"/>
+  <path d="M-26 252Q4 260 26 250M-21 257Q-9 268 24 258M-14 263Q-7 270 17 264M-66 276Q0 300 66 276M-79 286Q-10 349 79 285M-72 303Q0 368 72 303" fill="none" stroke-width="1.8"/>
+  <path d="M-34 77Q-35 45 0 48Q39 49 34 88C34 114 15 133 0 133Q-33 125 -34 77Z" fill="url(#pt-stone)"/>
+  <path d="M-34 88Q-47 43 -19 38Q-13 14 6 23Q17 24 21 38Q46 48 34 88Q29 57 0 63Q-29 57 -34 88Z" fill="#38584b"/>
+  {[0,1,2,3].map(i=><path d={`M${-31+i*3} ${60-i*5}q${31-i*3} -12 ${62-6*i} 0`} stroke="#91a489" stroke-width="1.6"/>)}
+  {[-1,1].map(k=><g transform={`scale(${k} 1)`}>
+    <path d="M3 86Q10 75 26 81Q14 73 3 86M7 90Q15 96 24 86Q16 91 7 90Z" fill="#314b43" stroke-width="1.4"/>
+  </g>)}
+  <path d="M1 87L-3 102Q-9 103 -4 106Q1 108 6 104M-10 114Q-1 117 10 113Q1 121 -10 114" fill="none" stroke-width="1.6"/>
+  <circle cy="73" r="1.6" fill="#886938" stroke="none"/>
+</g>

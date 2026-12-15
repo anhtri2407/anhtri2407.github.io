@@ -1,0 +1,61 @@
+---
+import DongNuoc from './DongNuoc.astro';
+const relics = [
+  ['Tháp Báo Thiên', 'bao-thien'],
+  ['Chuông Quy Điền', 'quy-dien'],
+  ['Tượng Di Lặc', 'quynh-lam'],
+  ['Vạc Phổ Minh', 'pho-minh'],
+];
+---
+<header class="threshold">
+  <DongNuoc bridge />
+  <h2 id="h-treasure">An Nam tứ đại khí</h2>
+  <p>Bốn báu vật gắn với nghề đúc đồng thời Lý, Trần: chuông, tượng, vạc và các tầng trên cùng ngọn tháp Báo Thiên. Cả bốn nguyên bản đều đã mất.</p>
+  <nav aria-label="Đến từng báu vật">
+  {relics.map(([title,id],i)=><a href={`#${id}`}>
+      <svg viewBox="0 0 90 86" stroke="#5c4029" fill="#c79c5b" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        {i===0 && <>
+          <path d="M45 2V22M21 78L37 17H53L69 78Z" fill="#97704a"/>
+          {Array.from({length:7},(_,n)=><path transform={`translate(45 ${16+n*9}) scale(${.48+n*.1} 1)`} d="M-16 -4H16L31 3H-31ZM-5 4H5V9H-5Z"/>)}
+        </>}
+        {i===1 && <path d="M32 23Q36 0 45 12Q55 0 59 23M11 73Q19 61 21 32Q22 18 45 18T69 32Q71 61 79 73Q45 81 11 73ZM22 32H68M20 60H70M17 66H73M45 33V59M21 46H69M38 46A7 7 0 1 0 52 46A7 7 0 1 0 38 46"/>}
+        {i===2 && <path d="M35 21Q29 7 40 6Q45 -2 50 6Q61 8 55 21Q54 27 60 28L67 48Q89 60 69 65H21Q1 60 23 48L30 28Q36 27 35 21ZM32 30Q45 46 58 30M23 48Q45 56 67 48M23 66L27 73H63L67 66ZM17 79H73"/>}
+        {i===3 && <path d="M18 32V15H31V32M59 32V15H72V32M14 32H76L66 62H24ZM9 26H81V34H9ZM24 62L19 78H29L33 62M56 62L61 78H71L66 62M18 44H72M21 54H69"/>}
+      </svg>
+      {title}
+  </a>)}
+  </nav>
+  <details>
+    <summary>Đặt bốn báu vật cạnh một người cao 1,7 mét</summary>
+    <p>Đây là một phép thử bằng hình. Tượng lấy mốc khoảng 20 m. Để cùng đặt lên một đường đất, tranh giả định tháp cao 70 m, chuông 8 m và vạc 4 m tính cả quai. Ba chiều cao này chỉ dùng để so sánh, không phải số đo hiện vật.</p>
+    <svg class="scale" viewBox="0 0 690 454" fill="none" stroke="#493721" stroke-width="2.6" stroke-linejoin="round" role="img" aria-label="Tháp, tượng, chuông, vạc và người đứng trên cùng đường chuẩn theo tỉ lệ minh họa">
+      <g stroke="#547969" stroke-width="1" opacity=".6">
+        <path d="M10 404H680"/>
+        {[20,40,60].map(h=><path stroke-dasharray="3 8" d={`M57 ${404-h*5.6}H674`}/>)}
+      </g>
+      <use href="#bt-tower" transform="translate(-131 10)"/>
+      <use href="#ql-statue" transform="translate(357 284) scale(.296)"/>
+      <use href="#qd-bell" transform="translate(439 358) scale(.126)"/>
+      <use href="#pm-vessel" transform="translate(553 380) scale(.063)"/>
+      <path d="M647 404V397M645 400L647 398L649 400M647 401L645 404" stroke-width="1.7"/>
+      <circle cx="647" cy="395.5" r="1" fill="#493721" stroke="none"/>
+      <g fill="#26493e" stroke="none" font-size="17">
+        {[20,40,60].map(h=><text x="6" y={409-h*5.6}>{h} m</text>)}
+        {['Tháp Báo Thiên','Di Lặc','Quy Điền','Phổ Minh','Người'].map((label,i)=><text text-anchor="middle" x={[169,357,475,572,647][i]} y={i%2?447:427}>{label}</text>)}
+      </g>
+    </svg>
+  </details>
+</header>
+<style>
+  header { isolation:isolate; position:relative; padding:60px 16px 32px; text-align:center; text-shadow:0 0 6px var(--paper); }
+  h2 { margin:0; font:300 clamp(36px,5vw,67px)/1.2 var(--display); }
+  p { max-width:48ch; margin:16px auto 22px; font-size:16px; line-height:1.6; text-wrap:balance; }
+  nav { display:grid; grid-template-columns:repeat(4,1fr); max-width:680px; margin:auto; gap:12px; }
+  a { color:var(--ink); text-decoration:none; font-size:15px; line-height:1.4; }
+  a:hover { color:var(--son-ta); text-decoration:underline; text-underline-offset:5px; }
+  svg { display:block; width:54px; margin:0 auto 5px; }
+  details { max-width:780px; margin:28px auto 0; }
+  summary { color:var(--son-ta); cursor:pointer; padding:10px 0; }
+  .scale { width:100%; }
+  @media(max-width:560px){nav { grid-template-columns:repeat(2,1fr); max-width:328px; }}
+</style>

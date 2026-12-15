@@ -1,0 +1,15 @@
+---
+// Local origin at the root; the outer contour is 40 wide and 65 high.
+interface Props { dragons?: boolean }
+const { dragons = false } = Astro.props;
+---
+<path d="M0 0C-27 -17 -23 -34 -11 -46Q-3 -54 0 -65C3 -53 10 -49 16 -40Q30 -19 0 0Z"/>
+<g fill="none" stroke-width="1.65">
+  <path d="M0 -6Q-25 -25 -9 -43L0 -55Q4 -46 10 -41Q24 -24 0 -6Z"/>
+  {dragons ? [-1,1].map(side =>
+    <g transform={`scale(${side} 1)`} stroke-width="2.4">
+      <path d="M1 -50C-3 -41 -16 -37 -10 -27S-4 -19 -6 -18L-2 -13M-9 -38Q-1 -36 -5 -31T-5 -22M-9 -27L-13 -31"/>
+      <path d="M-8 -18L-3 -24L-1 -18L-5 -15Z" fill="currentColor"/>
+    </g>
+  ) : <path d="M0 -10Q-5 -24 0 -43Q5 -30 2 -21M-13 -33Q-13 -25 -8 -21M10 -37L12 -29"/>}
+</g>

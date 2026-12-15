@@ -10,10 +10,14 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "three": "0.187.0"
   },
   "overrides": {
     "css-select": "7.0.0",
     "css-what": "8.1.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0"
   }
 }
