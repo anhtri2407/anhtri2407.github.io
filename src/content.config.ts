@@ -27,6 +27,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    titleEn: z.string().optional(),
+    descriptionEn: z.string().optional(),
     year: z.number(),
     url: z.union([z.string().url(), z.string().regex(/^\/(?![\\/])/)]).optional(),
     repo: z.string().url().optional(),

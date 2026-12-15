@@ -1,19 +1,4 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import NoteList from '../../components/NoteList.astro';
-import Doodle from '../../components/Doodle.astro';
-import { SITE_TITLE } from '../../consts';
-import { getNotes } from '../../lib/content';
-
-const notes = await getNotes();
+import View from '../../views/Notes.astro';
 ---
-
-<BaseLayout title={`Ghi chú · ${SITE_TITLE}`} description="Những ghi chú ngắn của Anh Trí.">
-  <section class="page-head wrap">
-    <h1><span class="ink">Ghi chú<Doodle name="underline" class="hero-underline" delay={300} /></span></h1>
-    <p class="lede">{notes.length ? `${notes.length} ghi chú, mới nhất ở trên cùng.` : 'Chưa có ghi chú nào.'}</p>
-  </section>
-  <section class="wrap">
-    {notes.length > 0 && <NoteList notes={notes} />}
-  </section>
-</BaseLayout>
+<View />

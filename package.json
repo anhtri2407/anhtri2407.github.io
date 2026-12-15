@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fonts": "uv run scripts/alvis/build.py",
+    "fonts": "uv run scripts/vu/build.py",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

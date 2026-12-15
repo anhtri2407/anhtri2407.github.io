@@ -1,4 +1,6 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import './KhungTranh.css';
 import MucAm from './MucAm.astro';
 import SongNho from './SongNho.astro';
@@ -15,9 +17,9 @@ const { id, group, titles, index, era } = Astro.props;
 <dialog class="paper" id={id} data-book={group} aria-labelledby={`${id}-name`}>
   <div class="gallery-head">
     <span>{group}</span>
-    <button type="button" data-audio aria-pressed="false" aria-label="Âm thanh phong cảnh"><i aria-hidden="true"></i><span>Âm thanh</span></button>
+    <button type="button" data-audio aria-pressed="false" aria-label={en ? 'Ambient sound' : 'Âm thanh phong cảnh'}><i aria-hidden="true"></i><span>{en ? 'Sound' : 'Âm thanh'}</span></button>
     <MucAm />
-    <form method="dialog"><button aria-label="Đóng tranh">×</button></form>
+    <form method="dialog"><button aria-label={en ? 'Close' : 'Đóng tranh'}>×</button></form>
   </div>
   <div class="reading" tabindex="0" role="region" aria-labelledby={`${id}-name`}>
     <div class="spread">
@@ -32,7 +34,7 @@ const { id, group, titles, index, era } = Astro.props;
     <slot name="sources"/>
   </div>
   <div class="turn">
-    <button type="button" aria-label="Tranh trước">←</button>
+    <button type="button" aria-label={en ? 'Previous' : 'Tranh trước'}>←</button>
     <div aria-hidden="true"><SongNho count={titles.length} active={index}/></div>
     <button type="button">{titles[(index+1)%titles.length]} <span>→</span></button>
   </div>

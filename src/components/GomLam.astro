@@ -1,0 +1,122 @@
+---
+const jar = 'M265 26C281 73 201 64 177 111C136 185 232 310 205 385Q292 404 379 385C352 310 448 185 407 111C383 64 303 73 319 26Z';
+---
+<defs>
+  <linearGradient id="porcelain">
+    <stop stop-color="#fffcef" stop-opacity="0"/>
+    <stop offset=".39" stop-color="#fffcef" stop-opacity=".29"/>
+    <stop offset=".43" stop-color="#fffcef" stop-opacity=".5"/>
+    <stop offset=".48" stop-color="#fffcef" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#fffcef" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="glaze">
+    <stop stop-color="#749c9a"/><stop offset=".1" stop-color="#cbd9c7"/><stop offset=".33" stop-color="#fff9df"/>
+    <stop offset=".57" stop-color="#f6f0d7"/><stop offset=".87" stop-color="#aec4b6"/><stop offset="1" stop-color="#779995"/>
+  </linearGradient>
+  <clipPath id="glaze-edge"><path d={jar}/></clipPath>
+  <g id="bamboo" fill="#32705b" stroke="#234b3a" stroke-width="1.8">
+    <path d="M0 0Q36 -45 93 -48Q51 -30 0 0ZM21 -17Q45 -70 62 -74Q53 -39 21 -17ZM-4 1Q53 -27 99 0Q64 -11 -4 1ZM34 -5Q55 0 95 47Q60 25 34 -5ZM2 0Q48 39 43 61Q24 23 2 0Z"/>
+    <path d="M0 0L77 -42M32 -4L74 26" stroke="#e7bb65" fill="none" stroke-width="1"/>
+  </g>
+  <g id="swan" stroke="#153f64" stroke-width="2.3" fill="#eff1da">
+    <path d="M-48 -6Q-20 1 -11 -8Q8 -14 20 -5C26 -17 6 -43 29 -51Q40 -55 42 -43Q38 -38 34 -41C21 -39 43 -17 34 3C20 23 -25 17 -48 -6Z"/>
+    <path d="M-45 -15Q-13 -13 4 -2Q-22 -16 -19 -27Q-5 -13 12 -10Q28 -5 12 5Q-16 15 -45 -15Z" fill="#436e87"/>
+    <path d="M-27 -6Q-12 6 5 3M-17 -5Q0 2 11 0" fill="none" stroke="#fff7dc" stroke-width="1.5"/>
+    <circle cx="36" cy="-47" r="1.3"/><path d="M41 -46L54 -41L41 -42Z" fill="#143c5e"/>
+    <path d="M-58 12Q-42 9 -20 14T58 12M-23 22H25" fill="none" stroke-width="1.55"/>
+  </g>
+</defs>
+<g stroke="#477260" stroke-width="1.7">
+  <path d="M90 383Q139 365 232 378T570 373M46 407Q175 398 229 406T502 402M297 418H443"/>
+  <path d="M15 264Q62 253 128 266M0 279H114M434 273Q496 271 563 281"/>
+</g>
+<g class="reeds">
+  <path d="M142 361Q30 151 158 29M116 310Q133 143 32 110M96 180L158 120" stroke="#42644e" stroke-width="5"/>
+  <use href="#bamboo" transform="translate(128 63) rotate(164) scale(.84)"/>
+  <use href="#bamboo" transform="translate(111 106) rotate(-23) scale(.72)"/>
+  <use href="#bamboo" transform="translate(93 167) rotate(147) scale(.88)"/>
+  <use href="#bamboo" transform="translate(152 127) rotate(22) scale(.6)"/>
+  <use href="#bamboo" transform="translate(109 219) rotate(-30) scale(.61)"/>
+  <use href="#bamboo" transform="translate(121 282) rotate(158) scale(.75)"/>
+</g>
+<ellipse cx="295" cy="389" rx="138" ry="13" fill="#296752" opacity=".19" stroke="none"/>
+<g stroke="#143c5e" stroke-width="3">
+  <path d={jar} fill="url(#glaze)"/>
+  <g clip-path="url(#glaze-edge)">
+    <path d="M154 112Q296 151 432 112L429 149Q299 194 148 149ZM196 309Q297 336 398 309L390 358Q300 394 192 358Z" fill="#235177"/>
+    {[0,5,12,47,54,176,182,190,196,244,252,258].map(y=>(
+      <path d="M144 102Q291 148 440 102" transform={`translate(0 ${y})`} stroke-width={y%2 ? 3.7 : 1.7}/>
+    ))}
+    {Array.from({length:13},(_,i)=>{
+      const a=(i-6)*.23;
+      return <g transform={`translate(${292+128*Math.sin(a)} ${128+21*Math.cos(a)}) scale(${Math.cos(a)} 1)`}>
+        <path d="M-14 -10Q0 -19 14 -10V1L0 12L-14 1Z" stroke="#edebcb" stroke-width="2"/>
+        <path d="M-10 -3Q0 -14 10 -3Q2 5 0 6Q-3 -3 4 -4" stroke="#edebcb" stroke-width="1.7"/>
+      </g>
+    })}
+    {Array.from({length:11},(_,i)=>{
+      const a=(i-5)*.27;
+      return <g transform={`translate(${292+93*Math.sin(a)} ${353+16*Math.cos(a)}) scale(${Math.cos(a)} 1)`}>
+        <path d="M-12 -4Q-17 -24 0 -38Q17 -24 12 -4Z" fill="#e4e7ce" stroke-width="1.6"/>
+        <path d="M-8 -7Q-11 -20 0 -31Q10 -22 8 -8Q-4 -4 -4 -14Q-4 -22 2 -18Q6 -15 2 -13" stroke-width="2"/>
+      </g>
+    })}
+    <path d="M171 99Q216 81 249 102T311 99T372 92T413 84M230 68Q285 81 348 68M245 57Q291 69 334 57" stroke-width="2.4"/>
+    {[214,253,292,331,370].map((x,i)=><g transform={`translate(${x} ${104-3*(i-2)**2})`}>
+      {Array.from({length:8},(_,j)=><path d="M0 0Q-6 -9 0 -15Q6 -9 0 0Z" fill="#427292" stroke-width="1.2" transform={`rotate(${j*45})`}/>)}
+      <circle r="4.6" fill="#e5e5c2" stroke-width="1.6"/>
+    </g>)}
+    <g stroke-width="1.7">
+      <path d="M165 234Q201 219 238 231T346 234T439 224M160 268Q208 254 267 268T412 260M212 284Q255 275 296 284T389 281"/>
+      <path d="M240 192Q268 170 296 198Q325 173 344 185L354 200L367 197L389 221H348Q321 204 302 212Q273 200 239 205" fill="#56849b" opacity=".53"/>
+      <path d="M196 268Q219 195 183 138M197 269Q214 178 246 158M352 295Q356 246 399 231M374 304Q353 271 389 236" stroke-width="3.1"/>
+      {Array.from({length:7},(_,i)=><path transform={`translate(${210-i*.6} ${180+i*10}) rotate(${i*12-47})`} d="M0 0Q-22 -22 -36 -15Q-14 -12 0 0Q11 -22 32 -18Q24 -9 0 0Z" fill="#245886"/>)}
+      <path d="M355 281L351 249L359 277L370 237L366 275Q381 249 400 254L372 277L398 269L364 295Z" fill="#1b5075"/>
+    </g>
+    <g class="on-glaze">
+      <use href="#swan" transform="translate(271 248) rotate(-5) scale(1.15)"/>
+      <use href="#swan" transform="translate(350 217) scale(-.51 .51)"/>
+    </g>
+    <g stroke-width="1.45">
+      <path d="M210 263Q226 254 243 258M212 272Q229 265 246 269M281 280Q302 274 329 280M302 283L333 284M320 220Q334 211 346 221M311 212Q321 201 335 209"/>
+      <path d="M227 298Q242 287 253 296T279 296T305 296T331 296T357 296M219 302Q236 296 253 301T279 301T305 301T331 301T357 301"/>
+      <path d="M256 42Q266 55 281 49Q294 42 307 50Q316 53 325 45"/>
+      <path d="M249 174Q251 182 257 183Q271 171 277 186Q284 191 293 185M292 200L301 194L313 197M308 193L315 189L323 191"/>
+    </g>
+    <path d={jar} stroke="none" fill="url(#gom-grain)" opacity=".66"/>
+    <path d="M257 61C122 149 286 289 231 398L155 395L122 109Z" fill="url(#gom-lines)" opacity=".62" stroke="none"/>
+    <path d="M373 94Q410 115 386 189" stroke="#fffcef" opacity=".67" stroke-width="6"/>
+    <g data-sheen>
+      <path d="M-48 20C-99 156 -24 273 -49 396H23Q26 280 42 167T23 20Z" stroke="none" fill="url(#porcelain)"/>
+    </g>
+  </g>
+  <path d="M264 26V40Q292 46 320 40V26M209 377L205 390Q293 409 379 390L375 377Q292 395 209 377Z" fill="url(#glaze)"/>
+  <ellipse cx="292" cy="26" rx="30" ry="6" fill="#34678a" stroke-width="2.5"/>
+  <ellipse cx="292" cy="26" rx="24" ry="4" stroke="#ecebd2" stroke-width="1.7"/>
+</g>
+<g transform="translate(452 365) rotate(-5)" stroke="#343724">
+  <path d="M-52 -11Q-55 15 -31 23H27Q49 17 53 -11Z" fill="url(#glaze)"/>
+  <ellipse cy="-11" rx="53" ry="12" fill="#264c64"/>
+  <ellipse class="ink-wake" cy="-11" cx="8" rx="31" ry="6" stroke="#f1e9c2" stroke-width="1.5"/>
+  <path d="M-48 -3Q0 12 49 -3M-43 9Q0 19 44 9" stroke="#1e5475"/>
+</g>
+<g data-gesture="-8" style="transform-origin:458px 356px">
+<g transform="translate(465 340) rotate(23)">
+  <path d="M-6 0L-3 -201Q0 -211 4 -200L6 0Z" fill="#cb7637"/>
+  <path d="M-6 -30H6V-5H-6Z" fill="#daa94b"/>
+  <path d="M-7 -2Q-18 18 3 37Q17 7 6 -2Z" fill="url(#glaze)"/>
+  <path d="M-7 12Q-4 31 3 37L11 13Z" fill="#1e4a69"/>
+  <path d="M-5 -25H5M-5 -19H5M-5 -16H5M-5 -8H5M-2 -191V-44M0 2Q-5 16 3 25" stroke-width="1.3"/>
+</g>
+</g>
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    [data-sheen] { transform:translateX(218px); transition:transform .75s ease; }
+    .ink-wake { transform-origin:8px -11px; animation: dissolve 4.3s infinite ease-out; }
+    .on-glaze { animation: glide 6s infinite alternate ease-in-out; }
+    @keyframes glide { from {translate:-4px 1px} to {translate:4px -2px} }
+    @keyframes dissolve { from {scale:.13} 72%,to {scale:1.28; opacity:0} }
+    .reeds { transform-origin:142px 361px; animation: reed 5s ease-in-out alternate infinite; }
+    @keyframes reed { to { rotate:3deg; } }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Doodle from '../components/Doodle.astro';
+import { ARCHEE_URL, LINKEDIN_URL, SITE_TITLE, X_URL } from '../consts';
+import { langOf } from '../lib/i18n';
+
+const en = langOf(Astro.url) === 'en';
+const links = [
+  ['LinkedIn', LINKEDIN_URL],
+  ['X', X_URL],
+  ['GitHub', 'https://github.com/anhtri2407'],
+  ['RSS', en ? '/rss.xml' : '/rss.xml'],
+].filter(([, href]) => href);
+---
+
+<BaseLayout title={`${en ? 'About' : 'Giới thiệu'} | ${SITE_TITLE}`} description={en ? 'Who Anh Trí is and what this blog is for.' : 'Anh Trí là ai và trang này để làm gì.'}>
+  <section class="about-hero wrap-wide">
+    <div class="about-text">
+      <Doodle name="cup" class="about-cup" delay={300} />
+      <h1>{en ? "Hi, I'm " : 'Xin chào, mình là '}<span class="ink">Anh Trí<Doodle name="underline" class="hero-underline" delay={700} /></span>.</h1>
+      <div class="prose">
+        {en ? <>
+          <p>I'm a third-year student at HCMUS (University of Science, VNU-HCM), working out my way to drop out of university.</p>
+          <p>I'm one of the four current co-founders of <a href={ARCHEE_URL}>Archee Studio</a>. We're building an Agentic CAD platform, where people stop asking “what do I need to draw?” and start asking “what do I want to have?”</p>
+        </> : <>
+          <p>Mình là sinh viên năm 3 HCMUS (Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM), đang tìm đường dropout đại học.</p>
+          <p>Mình là một trong bốn co-founder hiện tại của <a href={ARCHEE_URL}>Archee Studio</a>. Tụi mình đang xây một nền tảng Agentic CAD, nơi người dùng không còn phải nghĩ “mình cần vẽ cái gì” mà chỉ cần nghĩ “mình muốn có cái gì”.</p>
+        </>}
+      </div>
+    </div>
+    <figure class="stamp-wrap">
+      <div class="stamp">
+        <img src="/anh-tri.webp" width="800" height="1000" alt={en ? 'Portrait of Anh Trí, 2024' : 'Ảnh chân dung Anh Trí, năm 2024'} />
+        <figcaption><span>Anh Trí</span><span>2024</span></figcaption>
+      </div>
+    </figure>
+  </section>
+  <section class="prose wrap-wide about-more">
+    <div>
+      <h2>{en ? 'What this site is for' : 'Trang này để làm gì'}</h2>
+      <p>{en ? "It's my blog: things I want to share, my thoughts, and my projects." : 'Để viết blog: những chia sẻ, cảm nhận và dự án của mình.'}</p>
+    </div>
+    <div>
+      <h2>{en ? 'Find me' : 'Tìm mình ở đâu'}</h2>
+      <p class="about-links">{links.map(([label, href]) => <a href={href}>{label}</a>)}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:clamp(32px, 6vw, 88px);
+    align-items:center; padding:clamp(56px, 9vw, 104px) 0 clamp(40px, 6vw, 64px);
+  }
+  .about-hero h1 {
+    margin:0 0 28px; font-weight:200; font-size:clamp(42px, 6vw, 72px); line-height:1.14;
+  }
+  .about-hero .prose p:last-child { margin-bottom:0; }
+  .stamp-wrap {
+    margin:0; justify-self:center; width:100%; max-width:420px;
+    transform:rotate(2deg);
+    filter:drop-shadow(0 1px 1px #0000001f) drop-shadow(0 16px 22px #1f4fd126);
+  }
+  /* a postage stamp: paper margin with perforated edges cut by the mask */
+  .stamp {
+    --hole:7px; --step:21px;
+    position:relative; isolation:isolate;
+    display:flex; flex-direction:column; gap:12px;
+    padding:20px 20px 14px;
+  }
+  .stamp::before {
+    content:''; position:absolute; inset:0; z-index:-1; background:#fffdf8;
+    -webkit-mask:
+      linear-gradient(#000 0 0),
+      radial-gradient(circle var(--hole), #000 96%, #0000) 0 calc(var(--hole) * -1) / var(--step) calc(var(--hole) * 2) round no-repeat,
+      radial-gradient(circle var(--hole), #000 96%, #0000) 0 calc(100% + var(--hole)) / var(--step) calc(var(--hole) * 2) round no-repeat,
+      radial-gradient(circle var(--hole), #000 96%, #0000) calc(var(--hole) * -1) 0 / calc(var(--hole) * 2) var(--step) no-repeat round,
+      radial-gradient(circle var(--hole), #000 96%, #0000) calc(100% + var(--hole)) 0 / calc(var(--hole) * 2) var(--step) no-repeat round;
+    -webkit-mask-composite:source-out, source-over, source-over, source-over;
+    mask-composite:subtract, add, add, add;
+  }
+  .stamp img {
+    display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
+    outline:1px solid #00000024; outline-offset:-1px;
+  }
+  .stamp figcaption {
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#3b3023;
+  }
+  .stamp figcaption span:last-child { color:var(--cobalt, #1f4fd1); font-variant-numeric:tabular-nums; }
+  .about-more {
+    display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px, 6vw, 88px);
+    padding-bottom:clamp(64px, 9vw, 112px); border-top:1px solid #0000001a;
+  }
+  .about-more > div { margin:0; }
+  .about-links { display:flex; flex-wrap:wrap; gap:8px 24px; }
+  .about-more h2 { margin-top:clamp(40px, 6vw, 64px) !important; }
+  @media (max-width: 760px) {
+    .about-hero { grid-template-columns:1fr; padding-top:40px; }
+    .stamp-wrap { order:-1; justify-self:start; max-width:320px; }
+    .about-more { grid-template-columns:1fr; gap:0; }
+  }
+</style>

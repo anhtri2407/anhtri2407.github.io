@@ -5,7 +5,11 @@ interface Props {
   projects: CollectionEntry<'projects'>[];
 }
 
+import { langOf } from '../lib/i18n';
+
 const { projects } = Astro.props;
+const en = langOf(Astro.url) === 'en';
+const status = { 'đang làm': 'in progress', 'đã xong': 'done', 'tạm dừng': 'paused' } as const;
 ---
 
 <ol class="project-list">
@@ -14,12 +18,12 @@ const { projects } = Astro.props;
       <span class="project-year">{data.year}</span>
       <div>
         <h3 class="project-title">
-          {data.url || data.repo ? <a href={data.url ?? data.repo}>{data.title}</a> : data.title}
+          {data.url || data.repo ? <a href={en && data.url?.startsWith('/') ? `/en${data.url}` : data.url ?? data.repo}>{en ? data.titleEn ?? data.title : data.title}</a> : en ? data.titleEn ?? data.title : data.title}
         </h3>
-        <p class="project-desc">{data.description}</p>
+        <p class="project-desc">{en ? data.descriptionEn ?? data.description : data.description}</p>
         <p class="project-meta">
-          <span>{data.status}</span>
-          {data.repo && data.url && <a href={data.repo}>mã nguồn</a>}
+          <span>{en ? status[data.status] : data.status}</span>
+          {data.repo && data.url && <a href={data.repo}>{en ? 'source' : 'mã nguồn'}</a>}
         </p>
       </div>
     </li>

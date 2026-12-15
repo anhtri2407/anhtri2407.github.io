@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NgheTurn from '../components/NgheTurn.astro';
+import NgheThree from '../components/NgheThree.astro';
+const sheet = Array.from({ length: 24 }, (_, i) => i * 15);
+---
+
+<BaseLayout title="Nghê, nét gốc trên khung xương" description="Nét vẽ tay gốc gắn lên khung xương 2.5D.">
+  <section class="wrap-wide sheet">
+    <h1>Nét vẽ tay gốc, gắn lên khung xương 2.5D</h1>
+    <div class="top">
+      <figure><NgheTurn angles={[0]} play class="spin" /><figcaption>Xoay 360°, kéo thanh trượt để dừng ở góc bất kỳ</figcaption></figure>
+      <input class="turn" type="range" min="0" max="359" value="0" aria-label="Góc xoay" />
+    </div>
+    <h2>Thử 3D với Three.js, kéo để xoay</h2>
+    <div class="top"><NgheThree /></div>
+    <h2>24 góc, mỗi khung 15°</h2>
+    <div class="row">{sheet.map((a) => <figure><NgheTurn angles={[a]} /><figcaption>{a}°</figcaption></figure>)}</div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sheet { padding: 40px 0 80px; }
+  .sheet h1 { font-weight: 200; font-size: 40px; margin: 0 0 20px; }
+  .sheet h2 { font-family: var(--sans); font-weight: 500; font-size: 15px; color: var(--soft); margin: 36px 0 10px; }
+  .top { max-width: 460px; }
+  .turn { width: 100%; accent-color: var(--cobalt); }
+  .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  figure { margin: 0; }
+  figcaption { color: var(--soft); font-size: 13px; }
+</style>

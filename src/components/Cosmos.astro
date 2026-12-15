@@ -1,0 +1,41 @@
+---
+import { cosmos } from '../lib/cosmos';
+
+interface Props {
+  shape: 'wide' | 'tall';
+  part: 'back' | 'front';
+}
+
+const { shape, part } = Astro.props;
+const [w, h] = shape === 'wide' ? [1600, 1000] : [800, 1400];
+const layers = cosmos(w, h, shape === 'wide' ? 2407 : 1704)[part];
+const halo = `halo-${shape}`;
+---
+
+<svg class:list={['cosmos', `cosmos-${shape}`, `cosmos-${part}`]} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {part === 'back' && (
+    <defs>
+      <radialGradient id={halo}>
+        <stop offset="0" stop-color="var(--sky)" stop-opacity="0.55" />
+        <stop offset="0.45" stop-color="var(--sky)" stop-opacity="0.16" />
+        <stop offset="1" stop-color="var(--sky)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  )}
+  {layers.map((layer, i) => (
+    <g class:list={['layer', `tone-${layer.tone}`]} style={`--depth:${layer.depth};--n:${part === 'front' ? 1 : i}`}>
+      {layer.marks.map((m) =>
+        'circle' in m ? (
+          <circle cx={m.circle[0].toFixed(1)} cy={m.circle[1].toFixed(1)} r={m.circle[2].toFixed(2)} class:list={{ paper: m.paper }} opacity={m.o?.toFixed(2)} />
+        ) : m.twinkle && m.at ? (
+          <g class="glow-star" style={`--t:${m.twinkle.toFixed(2)}s`}>
+            <circle class="halo" cx={m.at[0].toFixed(1)} cy={m.at[1].toFixed(1)} r={(m.at[2] * 3.2).toFixed(1)} fill={`url(#${halo})`} />
+            <path d={m.d} />
+          </g>
+        ) : (
+          <path d={m.d} opacity={m.o?.toFixed(2)} />
+        ),
+      )}
+    </g>
+  ))}
+</svg>

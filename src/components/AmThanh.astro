@@ -1,9 +1,11 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import MucAm from './MucAm.astro';
 ---
 <div class="mix">
-<button type="button" class="listen" data-audio aria-pressed="false" aria-label="Âm thanh phong cảnh">
-  <i aria-hidden="true"></i><span>Âm thanh</span>
+<button type="button" class="listen" data-audio aria-pressed="false" aria-label={en ? 'Ambient sound' : 'Âm thanh phong cảnh'}>
+  <i aria-hidden="true"></i><span>{en ? 'Sound' : 'Âm thanh'}</span>
 </button>
 <MucAm />
 </div>

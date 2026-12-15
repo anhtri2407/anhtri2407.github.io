@@ -14,6 +14,7 @@ import DiLac from './DiLac.astro';
 import KhachChua from './KhachChua.astro';
 import VacPhoMinh from './VacPhoMinh.astro';
 import SongNho from './SongNho.astro';
+import { langOf } from '../lib/i18n';
 
 const relicSource = ['Bảo tàng Lịch sử quốc gia: Di sản văn hóa Phật giáo Việt Nam', 'https://baotanglichsu.vn/vi/Articles/3090/13716/thong-cao-bao-chi-trung-bay-di-san-van-hoa-phat-giao-viet-nam.html'];
 const bronzeSource = ['Bảo tàng Lịch sử quốc gia: An Nam tứ đại khí', 'https://baotanglichsu.vn/vi/Articles/2001/65700/so-phan-ham-huu-cua-an-nam-tu-djai-khi.html'];
@@ -22,12 +23,9 @@ const scaleSource = ['Bảo tàng Lịch sử quốc gia: Đồ đồng Việt N
 const phatTich = {
     title: 'Phật A Di Đà',
     sections: [
-      ['Một pho tượng đá thời Lý', 'Tượng Phật A Di Đà là tên ghi trong hồ sơ bảo vật quốc gia của Cục Di sản văn hóa. Pho tượng được lưu giữ tại chùa Phật Tích, trên núi Lạn Kha ở Bắc Ninh.'],
-      ['Nhìn từ đôi tay xuống tòa sen', 'Hai bàn tay ngửa, đặt chồng lên nhau trên đùi. Cổ có ba ngấn. Dưới những nếp áo rủ kín đôi chân xếp bằng là hai tầng cánh sen. Trên bệ còn có rồng, mây lửa và sóng nước.'],
+      ['Nguồn gốc', 'Tượng A Di Đà bằng đá thời Lý ở chùa Phật Tích, Bắc Ninh, nay là bảo vật quốc gia. A Di Đà là vị Phật cõi Tây phương Cực Lạc, người niệm danh hiệu ngài mong được về cõi ấy.'],
+      ['Có thể bạn chưa biết', 'Cổ tượng có ba ngấn. Dưới tòa sen hai tầng còn chạm cả rồng, mây lửa và sóng nước.'],
     ],
-    noteTitle: 'Chùa Dâu cũng có tượng A Di Đà?',
-    note: 'Có. Theo khảo tả của Nguyễn Quang Khải, tại tòa Thiêu hương chùa Dâu, tượng A Di Đà ở phía sau tượng Thích Ca sơ sinh. Còn ở chính giữa Thượng điện là tượng Pháp Vân, tức Bà Dâu. Đó là những pho tượng khác với bảo vật đá thế kỷ XI ở chùa Phật Tích.',
-    credit: 'Tranh diễn họa tượng ở Phật Tích. Vầng sáng, màu sắc và các nét trang trí trên bệ là phần cách điệu.',
     sources: [
       ['Cục Di sản văn hóa: Ảnh và hồ sơ tượng Phật A Di Đà', 'https://dsvh.gov.vn/tuong-phat-a-di-da-3033'],
       ['Tạp chí Nghiên cứu Phật học: Đặc điểm thờ tự ở chùa Dâu', 'https://tapchinghiencuuphathoc.vn/dac-diem-tho-tu-o-chua-dau.html'],
@@ -41,17 +39,13 @@ const phatTich = {
 const collection = {
   rong: {
     Art: RongLy, title: 'Rồng thời Lý',
-    lead: 'Mào như ngọn lửa, thân uốn như sóng. Người thợ thời Lý đã tạc rồng thế nào?',
+    lead: 'Mào như ngọn lửa, thân uốn như sóng.',
     era: 'Triều Lý, từ năm 1009 đến năm 1225',
     sound: 'Chuông đồng',
     sections: [
-      ['Rồng Lý hình thành thế nào?', 'Ở Hoa Lư, các nhà khảo cổ tìm thấy hình cá hóa rồng trên một dụng cụ tán thuốc từ thế kỷ X. Đến thời Lý, khi xây cung điện và chùa tháp, các nghệ nhân đã tạo nên dáng rồng đặc trưng trên ngói đất nung và đá chạm.'],
-      ['Nhận ra rồng Lý thế nào?', 'Nhìn từ đầu đến đuôi: đầu ngẩng, mào cong như ngọn lửa, miệng há vờn ngọc. Thân dài, tròn, uốn nhiều khúc đều đặn rồi thon dần. Chân thường có ba móng cong, nhưng rồng trên cột đá chùa Dạm có bốn.'],
-      ['Rồng mang ý nghĩa gì?', 'Trên mái cung điện Thăng Long, rồng biểu thị quyền vua. Với người trồng lúa, rồng gắn với mưa và nguồn nước. Ở chùa Phật Tích, Bắc Ninh, đôi rồng được chạm đối xứng trong hình lá bồ đề, một biểu tượng Phật giáo.'],
+      ['Nguồn gốc', 'Hình rồng đã có ở Hoa Lư từ thế kỷ X; sang thời Lý, rồng có dáng riêng: thân tròn, uốn khúc đều, thon dần về đuôi. Rồng là quyền uy của vua, và với nhà nông là mưa thuận cho đồng lúa.'],
+      ['Có thể bạn chưa biết', 'Kinh đô được đặt tên theo một con rồng: sử chép năm 1010 rồng vàng hiện bên thuyền vua Lý Thái Tổ, nên Đại La đổi tên thành Thăng Long.'],
     ],
-    note: 'Năm 1010, Lý Thái Tổ dời đô từ Hoa Lư ra Đại La. Đại Việt sử ký toàn thư kể rằng rồng vàng hiện bên thuyền vua, nên kinh đô được đổi tên thành Thăng Long, nghĩa là “rồng bay lên”. Đây là tích đặt tên kinh đô, không phải mốc ra đời của hình tượng rồng.',
-    noteTitle: 'Chuyện rồng vàng năm 1010',
-    credit: 'Tranh phỏng theo dáng rồng Lý. Số khúc uốn và màu sắc không cố định ở mọi hiện vật.',
     sources: [
       ['Hoàng thành Thăng Long: Xem ngói úp nóc gắn lá đề chạm rồng, thế kỷ XI và XII (3D)', 'https://trungbayonline.hoangthanhthanglong.vn/HienVat3D/Httl/24'],
       ['Bảo tàng Lịch sử quốc gia: Dấu tích cá hóa rồng ở Hoa Lư', 'https://baotanglichsu.vn/vi/Articles/3096/72811/kinh-djo-hoa-lu-su-that-va-hu-ao.html'],
@@ -63,15 +57,13 @@ const collection = {
   },
   thanglong: {
     Art: ThangLong, title: 'Hoàng thành Thăng Long',
-    lead: 'Từ những chân cột còn lại dưới lòng đất, làm sao hình dung được một cung điện thời Lý?',
+    lead: 'Năm 1010, một tờ chiếu dời đô mở ra nghìn năm Thăng Long.',
     era: 'Hà Nội, từ năm 1010',
     sound: 'Nước ven thành',
     sections: [
-      ['Từ Hoa Lư đến Đại La', 'Năm 1010, vua Lý Thái Tổ dời đô ra Đại La và đổi tên thành Thăng Long. Trong Chiếu dời đô, nhà vua nhắc đến thế đất rộng, bằng phẳng, cao ráo và thuận đường đi lại.'],
-      ['Dấu chân của một tòa nhà', 'Tại 18 Hoàng Diệu, các nhà khảo cổ tìm thấy những hàng móng trụ gia cố bằng sỏi. Ở hố A20, tám chân tảng đá vẫn ở nguyên vị trí. Cùng với gạch và mảnh lá đề, những cánh sen trên chân tảng giúp nhận diện dấu tích kiến trúc thời Lý.'],
-      ['Đọc đồng Thuận Thiên Đại Bảo', 'Nhìn quanh lỗ vuông: trên là Thuận, dưới là Thiên, phải là Đại, trái là Bảo. Thuận Thiên là niên hiệu của Lý Thái Tổ (từ năm 1010 đến năm 1028). Danh mục Numista xếp mẫu tiền đồng này vào triều ông.'],
+      ['Nguồn gốc', 'Năm 1010, Lý Thái Tổ dời đô từ Hoa Lư ra Đại La, nơi đất rộng, bằng phẳng, thuận đường đi lại. Từ đó Thăng Long là trung tâm của đất nước suốt nhiều thế kỷ.'],
+      ['Có thể bạn chưa biết', 'Đồng Thuận Thiên Đại Bảo đọc theo chữ thập quanh lỗ vuông: trên Thuận, dưới Thiên, phải Đại, trái Bảo.'],
     ],
-    credit: 'Cung điện là hình dung từ dấu tích, không phải phục dựng. Đồng tiền được phóng lớn để đọc chữ, không ngụ ý từng được tìm thấy tại hố A20.',
     sources: [
       ['Hoàng thành Thăng Long: Dấu tích kiến trúc', 'https://hoangthanhthanglong.vn/nhan-dang-di-tich-kien-truc-hoang-thanh-thang-long/'],
       ['Hoàng thành Thăng Long: Lý Thái Tổ', 'https://hoangthanhthanglong.vn/ly-thai-to-vi-vua-dat-moc-son-cho-lich-su-thang-long/'],
@@ -82,31 +74,24 @@ const collection = {
   },
   thap: {
     Art: BaoThien, title: 'Tháp Báo Thiên',
-    lead: 'Bên hồ Lục Thủy, tháp cao mấy chục trượng, các tầng trên và ngọn đúc bằng đồng.',
+    lead: 'Báu vật đầu tiên: ngọn tháp bên hồ Lục Thủy, đỉnh đúc bằng đồng.',
     era: 'Thăng Long, năm 1057',
     sound: 'Nước hồ Lục Thủy',
     sections: [
-      ['Từ bậc đá đến ngọn tháp', 'Từ bóng người ở chân tháp, hãy đếm dần lên mười hai tầng mái. Đại Việt sử ký toàn thư chép số tầng ấy. Tòa Đại Thắng Tư Thiên bảo tháp cao đến mấy chục trượng, do vua Lý Thánh Tông cho dựng bên hồ Lục Thủy năm 1057.'],
-      ['Có phải cả tháp bằng đồng?', 'Không. Nền tháp xây bằng đá và gạch. Những viên gạch mang niên hiệu Long Thụy Thái Bình năm thứ tư. Phần trên và ngọn tháp được đúc bằng đồng.'],
+      ['Nguồn gốc', 'Vua Lý Thánh Tông cho dựng tháp năm 1057, thân xây đá và gạch, cao đến mấy chục trượng. Tháp đứng giữa kinh thành như dấu ấn của Phật giáo thời Lý.'],
+      ['Có thể bạn chưa biết', 'Sử chép số tầng không khớp nhau: Việt sử lược ghi 30 tầng, Đại Việt sử ký toàn thư ghi 12. Tranh vẽ 12.'],
     ],
-    noteTitle:'Tháp có bao nhiêu tầng?',
-    note:'Việt sử lược chép 30 tầng, Đại Việt sử ký toàn thư chép 12 tầng. Tranh chọn cách kể thứ hai, không coi đây là kết luận khảo cổ.',
-    credit:'Minh họa theo sử liệu. Hình dáng mái, màu ngói và cảnh ven hồ là sáng tác.',
     sources:[['Bảo tàng Lịch sử quốc gia: Tháp Báo Thiên','https://baotanglichsu.vn/vi/Articles/3096/10170/thap-bao-thien.html'],relicSource],
   },
   chuong: {
     Art: QuyDien, title: 'Chuông Quy Điền',
-    lead: 'Chuyện kể chuông nặng đến nỗi không treo lên được. Vì sao chuông lại nằm giữa ruộng rùa?',
+    lead: 'Hai mươi ba năm sau đến quả chuông lớn. Sao chuông lại nằm giữa ruộng rùa?',
     era: 'Thăng Long, năm 1080, đời Lý Nhân Tông',
     sound: 'Nước ruộng',
     sections: [
-      ['Quả chuông không ngân', 'Đại Việt sử ký toàn thư chép rằng tháng hai năm Canh Thân, triều đình cho đúc một quả chuông lớn cho chùa Diên Hựu. Khi đánh thử, chuông không kêu. Vì chuông đã đúc thành hình, người ta quyết định giữ lại.'],
-      ['Từ gác chuông đến ruộng rùa', 'Một lời kể khác cho rằng chuông nặng đến nỗi không treo lên được. Sử chép người ta đưa chuông ra thửa ruộng trũng đầy rùa của chùa. Tên ruộng Quy Điền từ đó thành tên chuông.'],
-      ['Chuông nặng bao nhiêu?', 'Mục năm 1080 không ghi khối lượng. Con số 12.000 cân đồng thường được nhắc đến cũng có trong sử liệu về một quả chuông khác, đúc năm 1056 cho chùa Sùng Khánh Báo Thiên.'],
+      ['Nguồn gốc', 'Năm 1080, triều Lý đúc một quả chuông lớn cho chùa Diên Hựu, tức chùa Một Cột. Chuông còn có tên Giác Thế, nghĩa là thức tỉnh cõi đời, như tiếng chuông chùa gọi người tỉnh ngộ.'],
+      ['Có thể bạn chưa biết', 'Đúc xong đánh thử, chuông không kêu, bị đem bỏ ra thửa ruộng trũng nhiều rùa của chùa. Từ đó chuông mang tên Quy Điền, nghĩa là ruộng rùa.'],
     ],
-    noteTitle: 'Quốc sư Nguyễn Minh Không có đúc chuông này không?',
-    note: 'Một số truyền thuyết về tổ nghề đúc đồng gắn Nguyễn Minh Không với An Nam tứ đại khí, trong đó có chuông Quy Điền. Nhưng mục năm 1080 trong Đại Việt sử ký toàn thư không nêu tên người đúc. Chưa đủ căn cứ để khẳng định đích thân ngài đúc quả chuông này.',
-    credit: 'Chuông gốc không còn. Tỉ lệ với người đứng bên ruộng, quai rồng và cánh sen đều là ước lệ.',
     sources: [
       scaleSource,
       ['Đại Việt sử ký toàn thư: Bản kỷ, quyển III, năm Canh Thân', 'https://lib.dangnho.com/sach/dai-viet-su-ky-toan-thu/chuong/ban-ky-toan-thu-3-nha-ly-1054-1138'],
@@ -116,16 +101,13 @@ const collection = {
   },
   tuong: {
     Art: DiLac, title: 'Tượng Di Lặc',
-    lead: 'Tượng đồng cao sáu trượng, khoảng 20 mét. Điện thờ chỉ cao hơn tượng một trượng.',
-    era: 'Chùa Quỳnh Lâm, Đông Triều, Quảng Ninh',
+    lead: 'Báu vật thứ ba là một pho tượng đồng cao ngang tòa nhà sáu, bảy tầng.',
+    era: 'Chùa Quỳnh Lâm, Đông Triều, đời Lý Thần Tông',
     sound: 'Nước ven chùa',
     sections: [
-      ['Sáu trượng trong tòa điện bảy trượng', 'Theo cách quy đổi của báo Nhân Dân, pho Di Lặc thời Lý cao khoảng 20 mét, gần bằng mười hai người cao 1,7 mét đứng nối nhau. Tục truyền từ cách chùa mười dặm, người ta vẫn thấy mái điện như chạm đỉnh đầu tượng.'],
-      ['Hai lần đúc tượng ở Quỳnh Lâm', 'Báo Nhân Dân kể thiền sư Nguyễn Minh Không cho đúc pho thời Lý, thường được xếp vào tứ đại khí. Chưa rõ pho ấy mất khi nào. Pho Di Lặc do thiền sư Pháp Loa cho đúc xong năm 1327 là một pho khác, thuộc thời Trần.'],
+      ['Nguồn gốc', 'Tương truyền thiền sư Nguyễn Minh Không cho đúc pho Di Lặc này khi dựng chùa Quỳnh Lâm, đời Lý Thần Tông. Di Lặc là vị Phật của tương lai, mang niềm hoan hỷ và no đủ.'],
+      ['Có thể bạn chưa biết', 'Tòa điện thờ chỉ cao hơn tượng đúng một trượng, nên tượng gần như chạm mái.'],
     ],
-    noteTitle:'Bia đá còn lưu dấu gì?',
-    note:'Trên trán và diềm một tấm bia bên trái cổng chùa, người thợ chạm những con rồng trong ô vuông đặt chéo. Thân rồng uốn nhiều khúc nhỏ dần về đuôi. Những nét chạm giúp ta hình dung mỹ thuật của ngôi chùa, nhưng không cho biết diện mạo pho tượng.',
-    credit:'Diễn họa đương đại, không phải bản phục dựng. Dáng ngồi, cổ ba ngấn và nếp áo gợi từ tượng A Di Đà ở Phật Tích. Vầng lửa và hoa sen lấy cảm hứng từ mỹ thuật Mật tông. Tháp nhỏ trên búi tóc là dấu hiệu nhận biết Di Lặc trong một số tác phẩm Phật giáo.',
     sources:[
       ['Cục Di sản văn hóa: Tượng Phật A Di Đà ở Phật Tích','https://dsvh.gov.vn/tuong-phat-a-di-da-3033'],
       ['The Met: Dấu hiệu nhận biết Di Lặc, hình 6 (PDF tiếng Anh)','https://resources.metmuseum.org/resources/metpublications/pdf/Tibet_and_India_Buddhist_Traditions_and_Transformations.pdf'],
@@ -134,28 +116,24 @@ const collection = {
   },
   vac: {
     Art: VacPhoMinh, title: 'Vạc Phổ Minh',
-    lead: 'Tương truyền vành vạc rộng đến mức hai người có thể chạy đuổi nhau trên đó.',
+    lead: 'Sang thời Trần, báu vật cuối cùng ra đời: một chiếc vạc mà hai người chạy đuổi nhau được trên miệng.',
     era: 'Chùa Phổ Minh, Thiên Trường, năm 1262',
     sound: 'Nước sân chùa',
     sections: [
-      ['Miệng vạc rộng hơn mười thước', 'Bảo tàng Lịch sử quốc gia dẫn một ghi chép: vạc sâu bốn thước, rộng hơn mười thước, nặng 6.150 cân. Người xưa kể hai người có thể chạy đuổi nhau ngay trên vành miệng vạc.'],
-      ['Bên cung Trùng Quang', 'Năm 1262, nhân dịp Thượng hoàng Trần Thái Tông về Tức Mặc, triều đình cho dựng chùa Phổ Minh ở phía tây cung Trùng Quang. Người thợ đúc vạc đồng và khắc lên đó một bài minh. Chiếc vạc đã mất, khác với ngôi tháp còn đứng trong sân chùa.'],
+      ['Nguồn gốc', 'Năm 1262, nhân dịp Thượng hoàng Trần Thái Tông về Tức Mặc, triều đình dựng chùa Phổ Minh và đúc chiếc vạc đồng nặng 6.150 cân. Thiên Trường là quê nhà Trần, nên chiếc vạc là niềm tự hào của cả triều đại.'],
+      ['Có thể bạn chưa biết', 'Tháng 10 năm 1426, bị nghĩa quân Lam Sơn vây ở Đông Quan, tướng Minh Vương Thông phá vạc Phổ Minh và chuông Quy Điền lấy đồng đúc vũ khí. Tháp và tượng cũng mất trong thời quân Minh chiếm đóng.'],
     ],
-    noteTitle:'Chuyện trăm trứng, trăm rồng',
-    note:'Tương truyền thành vạc có trăm hốc hình trứng, mỗi hốc đặt một con rồng vàng nhỏ. Người kể liên tưởng đến bọc trăm trứng của mẹ Âu Cơ. Đây là giai thoại, không phải bản mô tả khảo cổ.',
-    credit:'Tranh gợi dáng vạc, không vẽ theo tỉ lệ khảo cổ. Các số đo giữ theo đơn vị trong tài liệu bảo tàng.',
     sources:[scaleSource,['Tạp chí Nghiên cứu Phật học: Tìm hiểu về An Nam tứ đại khí','https://tapchinghiencuuphathoc.vn/tim-hieu-ve-an-nam-tu-dai-khi.html'],relicSource,bronzeSource],
   },
   sen: {
     Art: CaSen, title: 'Cá chép dưới sen',
-    lead: 'Từ mặt hồ, cánh sen đi vào chân cột, bệ tháp và đồ gốm Thăng Long.',
+    lead: 'Thời Lý, hoa sen nở cả trên đá và trên gốm.',
     era: 'Hoa sen trong mỹ thuật thời Lý',
     sound: 'Nước đầm sen',
     sections: [
-      ['Vì sao sen xuất hiện ở nhiều nơi?', 'Dưới triều Lý, Phật giáo phát triển mạnh. Trong chùa, tượng Phật ngồi trên đài sen. Ở kinh thành Thăng Long, người thợ còn chạm cánh sen lên đá kê chân cột và đắp nổi trên đồ gốm.'],
-      ['Một đài sen nhỏ dưới lòng đất', 'Khi khai quật Hoàng thành Thăng Long, các nhà khảo cổ tìm thấy một mảnh bệ tháp bằng sứ trắng thời Lý. Trên mảnh vỡ vẫn còn ba tiên nữ đang múa, hai tay giơ cao nâng đài sen.'],
+      ['Nguồn gốc', 'Phật giáo thịnh dưới triều Lý. Hoa sen, biểu tượng của sự thanh khiết mọc lên từ bùn, theo đài sen dưới tượng Phật đi ra chân cột đá và đồ gốm Thăng Long.'],
+      ['Có thể bạn chưa biết', 'Dưới lòng Hoàng thành, người ta tìm thấy một mảnh bệ tháp sứ trắng có ba tiên nữ đang múa, tay nâng đài sen.'],
     ],
-    credit: 'Cá chép là phần vẽ thêm cho cảnh hồ. Chi tiết có trên mảnh bệ tháp thời Lý là đài sen.',
     sources: [['Hoàng thành Thăng Long: Hình tượng hoa sen trên gốm sứ', 'https://hoangthanhthanglong.vn/hinh-tuong-hoa-sen-tren-gom-su-hoang-thanh-thang-long/']],
   },
   gom: {
@@ -164,39 +142,203 @@ const collection = {
     era: 'Quần Ngựa, khu vực thành Thăng Long',
     sound: 'Tiếng men ngân',
     sections: [
-      ['Một con rồng trên chiếc ấm', 'Ở làng Quần Ngựa, Hà Nội, người ta tìm thấy một chiếc ấm thời Lý có miệng đứng, thân tròn như quả dưa. Thay vì vẽ cả con rồng, người thợ tạo hình đầu rồng ở vòi và đuôi rồng ở quai. Bầu ấm nối hai phần ấy lại.'],
-      ['Sắc men đọng trong nét khắc', 'Trên vai ấm, bốn dải mây được đắp nổi. Trên thân, hoa lá sen được khắc chìm. Lớp men xanh ngả vàng đọng dày hơn trong các rãnh, khiến nét khắc hiện lên đậm hơn mặt gốm.'],
+      ['Nguồn gốc', 'Chiếc ấm thời Lý tìm thấy ở làng Quần Ngựa, Hà Nội, vai đắp mây, thân khắc hoa lá sen. Men ngọc xanh như ngọc bích là dòng gốm quý nhất của thời Lý, Trần.'],
+      ['Có thể bạn chưa biết', 'Bầu ấm chính là thân rồng, nên cả chiếc ấm là một con rồng cuộn tròn.'],
     ],
-    credit: 'Minh họa theo mô tả của bảo tàng. Quần Ngựa là nơi tìm thấy ấm, chưa xác định là nơi sản xuất.',
     sources: [['Bảo tàng Lịch sử quốc gia: Gốm men tìm thấy ở Thăng Long', 'https://baotanglichsu.vn/vi/Articles/1002/14806/djo-gom-men-thoi-ly-tran-tim-djuoc-trong-khu-vuc-thanh-thang-long-luu-giu-tai-bao-tang-lich-su-quoc-gia.html'],
       ['Bảo tàng Lịch sử quốc gia: Gốm men ngọc thời Lý và thời Trần', 'https://baotanglichsu.vn/vi/Articles/3101/17398/gom-men-ngoc-thoi-ly-tran-the-ky-11-14.html']],
   },
   sao: {
     Art: MucDong, title: 'Con trâu thời Lý',
-    lead: 'Vì sao chuyện một con trâu của nhà nông lại được bàn đến trong triều?',
+    lead: 'Chuyện con trâu nhà nông, sao lại được bàn trong triều?',
     era: 'Năm 1117, đời vua Lý Nhân Tông',
     sound: 'Sáo đồng',
     sections: [
-      ['Mấy nhà chung một con trâu', 'Tháng hai năm Đinh Dậu (1117), Hoàng thái hậu Ỷ Lan nói với vua Lý Nhân Tông về nạn trộm trâu ở kinh thành và các làng quê. Có nơi, mấy nhà phải thay nhau dùng chung một con trâu để cày ruộng.'],
-      ['Giữ sức kéo cho mùa vụ', 'Theo Đại Việt sử ký toàn thư, nhà vua cho quy định rõ hơn lệnh cấm giết trộm trâu. Người vi phạm phải bồi thường trâu. Với những nhà cùng dùng một con trâu, mất nó có thể khiến cả mấy nhà lỡ vụ.'],
+      ['Nguồn gốc', 'Năm 1117, Thái hậu Ỷ Lan tâu với vua Lý Nhân Tông về nạn trộm trâu, vua xuống lệnh cấm giết trộm trâu. Con trâu là sức kéo của cả mùa vụ: giữ trâu là giữ lúa cho dân.'],
+      ['Có thể bạn chưa biết', 'Tương truyền Ỷ Lan vốn là cô gái hái dâu ở làng Thổ Lỗi, nên hiểu nỗi lo của nhà nông hơn ai hết.'],
     ],
-    credit: 'Năm 1117 là mốc của sự kiện trong sử. Cảnh mục đồng thổi sáo phỏng theo tranh dân gian Đông Hồ, không phải tranh thời Lý.',
     sources: [['Bảo tàng Lịch sử quốc gia: Ỷ Lan và việc bảo vệ trâu cày', 'https://baotanglichsu.vn/vi/Articles/3096/6588/y-lan-nguyen-phi.html'],
       ['Đại Việt sử ký toàn thư: Bản kỷ, quyển III, năm Đinh Dậu', 'https://lib.dangnho.com/sach/dai-viet-su-ky-toan-thu/chuong/ban-ky-toan-thu-3-nha-ly-1054-1138'],
       ['Tham khảo tạo hình: Chăn trâu thổi sáo, Bảo tàng Ferenc Hopp', 'https://hoppmuseum.hu/en/collection/traditional-new-year-painting-boy-sitting-on-a-buffalo-and-playing-the-flute-vietnamese-chan-trau-th/128347?n=en']],
   },
 };
+
+// English text for /en/: same shape as the Vietnamese entries above.
+const english: Record<string, {title:string; lead:string; era:string; sound:string; sections:[string,string][]}> = {
+  "rong": {
+    "title": "Dragon of the Lý dynasty",
+    "lead": "A crest like a flame, a body that rolls like waves.",
+    "era": "Lý dynasty, 1009 to 1225",
+    "sound": "Bronze bell",
+    "sections": [
+      [
+        "Origin",
+        "Dragons already appear at Hoa Lư in the 10th century; under the Lý they take their own shape: a round body in even coils, tapering to the tail. The dragon stood for the king’s authority, and for farmers, for the rain their fields needed."
+      ],
+      [
+        "Did you know?",
+        "The capital is named after a dragon: the chronicles say that in 1010 a golden dragon rose beside King Lý Thái Tổ’s boat, so Đại La was renamed Thăng Long, “Ascending Dragon”."
+      ]
+    ]
+  },
+  "thanglong": {
+    "title": "Imperial Citadel of Thăng Long",
+    "lead": "In 1010, one edict moving the capital began a thousand years of Thăng Long.",
+    "era": "Hà Nội, from 1010",
+    "sound": "Water by the citadel",
+    "sections": [
+      [
+        "Origin",
+        "In 1010 Lý Thái Tổ moved the capital from Hoa Lư to Đại La, a wide, flat plain on easy roads. From then on Thăng Long was the heart of the country for centuries."
+      ],
+      [
+        "Did you know?",
+        "The Thuận Thiên Đại Bảo coin reads in a cross around its square hole: Thuận on top, Thiên below, Đại on the right, Bảo on the left."
+      ]
+    ]
+  },
+  "thap": {
+    "title": "Báo Thiên Tower",
+    "lead": "The first treasure: a tower by Lục Thủy Lake, its top cast in bronze.",
+    "era": "Thăng Long, 1057",
+    "sound": "Lục Thủy Lake",
+    "sections": [
+      [
+        "Origin",
+        "King Lý Thánh Tông raised the tower in 1057, its body of stone and brick, dozens of trượng high. It stood in the middle of the capital as a mark of Lý Buddhism."
+      ],
+      [
+        "Did you know?",
+        "The chronicles disagree on its storeys: Việt sử lược records 30, Đại Việt sử ký toàn thư records 12. The painting shows 12."
+      ]
+    ]
+  },
+  "chuong": {
+    "title": "Quy Điền Bell",
+    "lead": "Twenty-three years later came a great bell. So why did it end up in a turtle field?",
+    "era": "Thăng Long, 1080, under King Lý Nhân Tông",
+    "sound": "Paddy water",
+    "sections": [
+      [
+        "Origin",
+        "In 1080 the Lý court cast a great bell for Diên Hựu Temple, the One Pillar Pagoda. It was also called Giác Thế, “awakening the world”, as a temple bell calls people to wake."
+      ],
+      [
+        "Did you know?",
+        "When it was struck after casting, the bell made no sound, so it was left in the temple’s low, turtle-filled field. That is how it got its name: Quy Điền, the turtle field."
+      ]
+    ]
+  },
+  "tuong": {
+    "title": "Maitreya Statue",
+    "lead": "The third treasure: a bronze statue as tall as a six- or seven-storey building.",
+    "era": "Quỳnh Lâm Temple, Đông Triều, under King Lý Thần Tông",
+    "sound": "Water by the temple",
+    "sections": [
+      [
+        "Origin",
+        "Legend says the monk Nguyễn Minh Không had this Maitreya cast when he built Quỳnh Lâm Temple, under King Lý Thần Tông. Maitreya is the Buddha of the future, bringer of joy and plenty."
+      ],
+      [
+        "Did you know?",
+        "The hall stood just one trượng taller than the statue, so its head almost touched the roof."
+      ]
+    ]
+  },
+  "vac": {
+    "title": "Phổ Minh Cauldron",
+    "lead": "Under the Trần came the last treasure: a cauldron so wide two people could chase each other around its rim.",
+    "era": "Phổ Minh Temple, Thiên Trường, 1262",
+    "sound": "Temple courtyard",
+    "sections": [
+      [
+        "Origin",
+        "In 1262, when the retired emperor Trần Thái Tông visited Tức Mặc, the court built Phổ Minh Temple and cast a bronze cauldron weighing 6,150 cân. Thiên Trường was the Trần family’s home, so the cauldron was the pride of the whole dynasty."
+      ],
+      [
+        "Did you know?",
+        "In the tenth month of 1426, besieged at Đông Quan by the Lam Sơn army, the Ming general Wang Tong broke up the Phổ Minh cauldron and the Quy Điền bell for bronze to make weapons. The tower and the statue were also lost during the Ming occupation."
+      ]
+    ]
+  },
+  "sen": {
+    "title": "Carp under the Lotus",
+    "lead": "Under the Lý, lotuses bloomed in stone and in clay.",
+    "era": "The lotus in Lý art",
+    "sound": "Lotus pond",
+    "sections": [
+      [
+        "Origin",
+        "Buddhism flourished under the Lý. The lotus, a sign of purity rising from mud, spread from the seat beneath the Buddha to stone column bases and Thăng Long ceramics."
+      ],
+      [
+        "Did you know?",
+        "Beneath the Imperial Citadel, archaeologists found a fragment of a white porcelain stupa base with three dancing apsaras holding up a lotus seat."
+      ]
+    ]
+  },
+  "gom": {
+    "title": "Lý celadon ewer",
+    "lead": "The dragon’s head is the spout, its tail the handle. So where is its body?",
+    "era": "Quần Ngựa, Thăng Long",
+    "sound": "Ringing glaze",
+    "sections": [
+      [
+        "Origin",
+        "This Lý ewer was found in Quần Ngựa village, Hà Nội, with clouds on its shoulder and lotus leaves carved on its body. Jade-green celadon was the finest ware of the Lý and Trần."
+      ],
+      [
+        "Did you know?",
+        "The ewer’s belly is the dragon’s body, so the whole ewer is one coiled dragon."
+      ]
+    ]
+  },
+  "sao": {
+    "title": "The Lý buffalo",
+    "lead": "How did a farmer’s buffalo end up being discussed at court?",
+    "era": "1117, under King Lý Nhân Tông",
+    "sound": "Bamboo flute",
+    "sections": [
+      [
+        "Origin",
+        "In 1117 the Queen Mother Ỷ Lan told King Lý Nhân Tông about buffalo theft, so the king banned killing stolen buffalo. A buffalo pulled a whole season’s plough: protecting it protected the people’s rice."
+      ],
+      [
+        "Did you know?",
+        "Legend says Ỷ Lan was once a mulberry picker in Thổ Lỗi village, so she knew farmers’ worries better than anyone."
+      ]
+    ]
+  }
+};
+const phatTichEn = {
+  "title": "Amitābha Buddha",
+  "sections": [
+    [
+      "Origin",
+      "A Lý-dynasty stone Amitābha at Phật Tích Temple, Bắc Ninh, now a national treasure. Amitābha is the Buddha of the Western Pure Land; those who recite his name hope to be reborn there."
+    ],
+    [
+      "Did you know?",
+      "The neck has three folds. Beneath the two-tiered lotus throne are carved dragons, flame clouds and waves."
+    ]
+  ]
+};
 interface Props { scene: keyof typeof collection }
 const { scene } = Astro.props;
-const entry = collection[scene];
-const { Art, title, era, sections, credit, sources, lead, sound } = entry;
-const scenes = Object.values(collection);
-const index = scenes.indexOf(collection[scene]);
+const en = langOf(Astro.url) === 'en';
+const T = (vi: string, english: string) => en ? english : vi;
+const localized = (key: string) => en ? { ...collection[key as keyof typeof collection], ...english[key] } : collection[key as keyof typeof collection];
+const entry = localized(scene);
+const pt = en ? { ...phatTich, ...phatTichEn } : phatTich;
+const { Art, title, era, sections, sources, lead, sound } = entry;
+const keys = Object.keys(collection);
+const scenes = keys.map(localized);
+const index = keys.indexOf(scene);
 const next = scenes[(index+1)%scenes.length];
 const treasure = ['thap','chuong','tuong','vac'].includes(scene);
 ---
 <figure class:list={['folio',{dragon:scene==='rong'||scene==='thanglong',side:treasure,'right-bank':scene==='thap'||scene==='tuong'}]} data-folio={scene}>
-  <button class="enlarge" type="button" aria-label={`Đọc câu chuyện: ${title}`} aria-haspopup="dialog">
+  <button class="enlarge" type="button" aria-label={`${T('Đọc câu chuyện', 'Read the story')}: ${title}`} aria-haspopup="dialog">
     <span class="picture">
       <svg viewBox={scene==='rong'?'0 0 1150 300':scene==='thanglong'?'0 0 1100 440':'0 0 600 440'} fill="none" stroke="#3b3023" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={title}>
         <defs>
@@ -225,18 +367,18 @@ const treasure = ['thap','chuong','tuong','vac'].includes(scene);
   <figcaption>{scene!=='chuong' && <span data-perch aria-hidden="true"></span>}{lead}</figcaption>
   <dialog class="paper" aria-labelledby={`caption-${scene}`}>
     <div class="gallery-head">
-      <span>{treasure?'An Nam tứ đại khí':'Nét Việt'}</span>
-      <button type="button" data-audio aria-pressed="false" aria-label={`Âm thanh: ${sound}`}>
+      <span>{treasure?(en?'Four Great Treasures of An Nam':'An Nam tứ đại khí'):T('Nét Việt','Vietnamese Heritage')}</span>
+      <button type="button" data-audio aria-pressed="false" aria-label={`${T('Âm thanh','Sound')}: ${sound}`}>
         <i aria-hidden="true"></i><span>{sound}</span>
       </button>
       <MucAm />
-      <form method="dialog"><button aria-label="Đóng tranh">×</button></form>
+      <form method="dialog"><button aria-label={T('Đóng tranh','Close')}>×</button></form>
     </div>
     <div class="reading" tabindex="0" role="region" aria-labelledby={`caption-${scene}`}>
     <div class="spread">
       <div class="plate">
         <div class="detail" tabindex={scene==='rong'||scene==='thanglong'?0:undefined}></div>
-        {(scene === 'rong'||scene==='thanglong') && <small>Vuốt ngang để xem trọn bức tranh</small>}
+        {(scene === 'rong'||scene==='thanglong') && <small>{T('Vuốt ngang để xem trọn bức tranh','Swipe sideways to see the whole painting')}</small>}
       </div>
       <div class="legend">
         <span class="sequence">0{index+1} / 0{scenes.length}<span><SongNho count={3}/></span></span>
@@ -245,55 +387,53 @@ const treasure = ['thap','chuong','tuong','vac'].includes(scene);
         <div class="history">
           {sections.map(([heading,body]) => <section><h4>{heading}</h4><p>{body}</p></section>)}
         </div>
-        <p class="credit">{credit}</p>
       </div>
     </div>
+    <div class="extras">
     {scene==='thanglong' && <details>
-      <summary>Xem nét đúc trên đồng Thuận Thiên Đại Bảo</summary>
+      <summary>{T('Xem nét đúc trên đồng Thuận Thiên Đại Bảo','The characters on the Thuận Thiên Đại Bảo coin')}</summary>
       <div class="coin-study">
-        <svg viewBox="-100 -100 200 200" role="img" aria-label="Trên là Thuận, dưới là Thiên, phải là Đại, trái là Bảo">
+        <svg viewBox="-100 -100 200 200" role="img" aria-label={T('Trên là Thuận, dưới là Thiên, phải là Đại, trái là Bảo','Thuận on top, Thiên below, Đại on the right, Bảo on the left')}>
           <use href="#tt-coin"/>
         </svg>
-        <p>Đọc theo hai trục qua lỗ vuông: trên xuống dưới, rồi phải sang trái. Chữ Bảo bên trái nhiều nét nhất. Dưới mái nhà là các bộ phận gợi ngọc, đồ gốm và vỏ sò. Tranh viết rõ từng nét để dễ đọc, không sao nguyên những chỗ mòn trên bản dập.</p>
+        <p>{T('Đọc trên xuống dưới, rồi phải sang trái. Chữ Bảo bên trái nhiều nét nhất.','Read top to bottom, then right to left. Bảo, on the left, has the most strokes.')}</p>
       </div>
     </details>}
-    {'note' in entry && <details><summary>{entry.noteTitle}</summary><p>{entry.note}</p></details>}
     {scene==='sen' && <details>
-      <summary>Tòa sen dưới tượng A Di Đà ở Phật Tích</summary>
-      <svg viewBox="0 0 600 440" width="350" style="max-width:100%" fill="none" aria-label={phatTich.title} role="img"><PhatTich /></svg>
-      {phatTich.sections.map(([,body])=><p>{body}</p>)}
-      <p class="credit">{phatTich.credit}</p>
-      <h4>{phatTich.noteTitle}</h4><p>{phatTich.note}</p>
+      <summary>{T('Tòa sen dưới tượng A Di Đà ở Phật Tích','The lotus throne of the Phật Tích Amitābha')}</summary>
+      <svg viewBox="0 0 600 440" width="350" style="max-width:100%" fill="none" aria-label={pt.title} role="img"><PhatTich /></svg>
+      {pt.sections.map(([,body])=><p>{body}</p>)}
     </details>}
     {scene==='sen' && <details>
-      <summary>Một nhạc công bằng đá ở Phật Tích</summary>
-      <svg viewBox="0 0 600 440" width="300" style="max-width:100%" fill="none" stroke="var(--ink)" stroke-linejoin="round" aria-label="Người chim đánh trống" role="img">
+      <summary>{T('Một nhạc công bằng đá ở Phật Tích','A stone musician at Phật Tích')}</summary>
+      <svg viewBox="0 0 600 440" width="300" style="max-width:100%" fill="none" stroke="var(--ink)" stroke-linejoin="round" aria-label={T('Người chim đánh trống','Bird-woman playing a drum')} role="img">
         <defs>
           <pattern id="kinnari-lines" href="#sen-lines"/>
           <pattern id="kinnari-grain" href="#sen-grain"/>
         </defs>
         <Kinnari />
       </svg>
-      <p>Bảo tàng Lịch sử quốc gia gọi tượng người chim đánh trống năm 1057 là Kinnari. Nhìn nghiêng, ta thấy chiếc đuôi uốn lên tận mũ. Đôi tay đang đánh trống cơm, khác với hình chim thần Garuda nâng đỡ bốn góc một số bệ Phật thời Trần.</p>
+      <p>{T('Tượng người chim đánh trống cơm năm 1057, bảo tàng gọi là Kinnari. Nhìn nghiêng mới thấy chiếc đuôi uốn lên tận mũ.','A bird-woman playing a drum, carved in 1057; the museum calls her a Kinnari. Only from the side do you see her tail curl up to her hat.')}</p>
     </details>}
     {scene==='rong' && <details>
-      <summary>Ở hồ sen đầu trang, chi tiết nào gợi thời Lý?</summary>
-      <p><a href="https://baotanglichsuquocgia.vn/vi/Articles/1002/28161/be-ke-chan-cot.html" target="_blank" rel="noreferrer">Bệ kê chân cột chùa Phật Tích, năm 1057 ↗</a>
-        Trên mặt bệ đá, bên trong mỗi cánh sen là hai con rồng uốn thành hình lá đề. Hãy nhìn hàng cánh sen ngay dưới chân Nghê: mình mượn bố cục ấy, giản lược đôi rồng thành hai nét cuộn đối nhau. Bệ Nghê trong tranh không phải bản sao của bệ đá.</p>
-      <p><a href="https://tapchimythuat.vn/hoa-van-thuy-ba-ly-tran-va-nhung-bien-doi-tren-dieu-khac-tuong-dai-duong-dai/" target="_blank" rel="noreferrer">Thủy ba ở chùa Phật Tích ↗</a>
-        Ba nét sóng dài chạy song song, xen những nét ngắn lệch nhịp. Các đỉnh sóng nhô cao, thắt lại ở chân. Hàng sóng dưới bệ Nghê phỏng theo kiểu hoa văn này.</p>
-      <p><a href="https://sovhtt.hanoi.gov.vn/so-hoa-de-di-san-hoi-sinh-va-khoi-dong-lich-su-2-uoc-mo-so-hoa-de-di-vao-qua-khu-buoc-trong-lich-su/" target="_blank" rel="noreferrer">Chùa Diên Hựu và đài sen một cột ↗</a>
-        Cột đá giữa hồ gợi cuống sen nâng cả tòa đài. Kiến trúc chùa Một Cột hiện nay được dựng lại năm 1955. Mái chùa trong tranh là hình dung của người vẽ, không phải bản phục dựng thời Lý.</p>
-      <p><a href="https://baotanglichsu.vn/vi/Articles/3091/70844/bao-ton-va-gin-giu-linh-vat-nghe-viet.html" target="_blank" rel="noreferrer">Khuyển Nghê ở đình làng Việt ↗</a>
-        Dáng chó ngồi chầu, đầu không sừng và mình không vảy là những dấu hiệu của Khuyển Nghê. Linh vật của blog lấy cảm hứng từ loại Nghê này, không mô phỏng một pho tượng thời Lý.</p>
+      <summary>{T('Ở hồ sen đầu trang, chi tiết nào gợi thời Lý?','Which details in the lotus pond come from the Lý?')}</summary>
+      <p><a href="https://baotanglichsuquocgia.vn/vi/Articles/1002/28161/be-ke-chan-cot.html" target="_blank" rel="noreferrer">{T('Bệ kê chân cột chùa Phật Tích, năm 1057','Column base, Phật Tích Temple, 1057')} ↗</a>
+        {T('Hàng cánh sen dưới chân Nghê mượn bố cục đôi rồng trong cánh sen trên bệ đá này.','The lotus petals under the Nghê borrow the paired dragons inside the petals of this stone base.')}</p>
+      <p><a href="https://tapchimythuat.vn/hoa-van-thuy-ba-ly-tran-va-nhung-bien-doi-tren-dieu-khac-tuong-dai-duong-dai/" target="_blank" rel="noreferrer">{T('Thủy ba ở chùa Phật Tích','Wave pattern at Phật Tích Temple')} ↗</a>
+        {T('Hàng sóng dưới bệ Nghê phỏng theo hoa văn sóng nước này.','The waves under the Nghê’s base follow this water pattern.')}</p>
+      <p><a href="https://sovhtt.hanoi.gov.vn/so-hoa-de-di-san-hoi-sinh-va-khoi-dong-lich-su-2-uoc-mo-so-hoa-de-di-vao-qua-khu-buoc-trong-lich-su/" target="_blank" rel="noreferrer">{T('Chùa Diên Hựu và đài sen một cột','Diên Hựu Temple, the lotus on one pillar')} ↗</a>
+        {T('Cột đá giữa hồ gợi cuống sen nâng tòa đài. Chùa Một Cột hiện nay được dựng lại năm 1955.','The stone pillar in the pond is a lotus stem holding up the shrine. Today’s One Pillar Pagoda was rebuilt in 1955.')}</p>
+      <p><a href="https://baotanglichsu.vn/vi/Articles/3091/70844/bao-ton-va-gin-giu-linh-vat-nghe-viet.html" target="_blank" rel="noreferrer">{T('Khuyển Nghê ở đình làng Việt','The dog-like Nghê of village temples')} ↗</a>
+        {T('Nghê của blog là khuyển nghê: dáng chó ngồi chầu, không sừng, không vảy.','This blog’s Nghê is the dog-like kind: seated on guard, no horns, no scales.')}</p>
     </details>}
     <details>
-      <summary>Xem hiện vật và nguồn tư liệu</summary>
+      <summary>{T('Xem hiện vật và nguồn tư liệu','Artefacts and sources (in Vietnamese)')}</summary>
       {[...sources,...(scene==='sen'?phatTich.sources:[])].map(([label,href]) => <a href={href} target="_blank" rel="noreferrer">{label} ↗</a>)}
     </details>
     </div>
+    </div>
     <div class="turn">
-      <button type="button" data-turn="-1" aria-label="Tranh trước">←</button>
+      <button type="button" data-turn="-1" aria-label={T('Tranh trước','Previous')}>←</button>
       <div aria-hidden="true"><SongNho count={scenes.length} active={index}/></div>
       <button type="button" data-turn="1">{next.title} <span>→</span></button>
     </div>
@@ -356,7 +496,7 @@ const treasure = ['thap','chuong','tuong','vac'].includes(scene);
     .dragon .legend { max-width:none; }
     .dragon dialog .picture { width:min(100%,105svh); }
     .dragon .legend h3 { margin:0 16px; font-size:clamp(30px,2.8vw,42px); display:inline; }
-    .dragon .history { grid-template-columns:repeat(3,1fr); gap:3%; }
+    .dragon .history { grid-template-columns:repeat(2,1fr); gap:24px; }
   }
   @media(max-width:760px) {
     .folio { grid-area:3 / 1; width:min(100%,430px); margin:0 auto; }

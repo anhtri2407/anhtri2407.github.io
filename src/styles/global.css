@@ -1,174 +1,174 @@
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-200.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-200.woff2') format('woff2');
   font-weight: 200;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-200-ext.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-200-ext.woff2') format('woff2');
   font-weight: 200;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-300.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-300.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-300-ext.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-300-ext.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-italic-200.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-italic-200.woff2') format('woff2');
   font-weight: 200;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-italic-200-ext.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-italic-200-ext.woff2') format('woff2');
   font-weight: 200;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-italic-300.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-italic-300.woff2') format('woff2');
   font-weight: 300;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Display';
-  src: url('/fonts/alvis-display-italic-300-ext.woff2') format('woff2');
+  font-family: 'Vu Display';
+  src: url('/fonts/vu-display-italic-300-ext.woff2') format('woff2');
   font-weight: 300;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-400.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-400-ext.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-400-ext.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-500.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-500-ext.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-500-ext.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-600.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-600-ext.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-600-ext.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-italic-400.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-italic-400.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-italic-400-ext.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-italic-400-ext.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-italic-600.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-italic-600.woff2') format('woff2');
   font-weight: 500 700;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Sans';
-  src: url('/fonts/alvis-sans-italic-600-ext.woff2') format('woff2');
+  font-family: 'Vu Sans';
+  src: url('/fonts/vu-sans-italic-600-ext.woff2') format('woff2');
   font-weight: 500 700;
   font-style: italic;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Mono';
-  src: url('/fonts/alvis-mono-400.woff2') format('woff2');
+  font-family: 'Vu Mono';
+  src: url('/fonts/vu-mono-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Mono';
-  src: url('/fonts/alvis-mono-400-ext.woff2') format('woff2');
+  font-family: 'Vu Mono';
+  src: url('/fonts/vu-mono-400-ext.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0370-03FF, U+0400-04FF;
 }
 @font-face {
-  font-family: 'Alvis Mono';
-  src: url('/fonts/alvis-mono-500.woff2') format('woff2');
+  font-family: 'Vu Mono';
+  src: url('/fonts/vu-mono-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-024F, U+02B0-036F, U+1E00-1EFF, U+2000-20CF, U+2100-22FF, U+2700-27BF;
 }
 @font-face {
-  font-family: 'Alvis Mono';
-  src: url('/fonts/alvis-mono-500-ext.woff2') format('woff2');
+  font-family: 'Vu Mono';
+  src: url('/fonts/vu-mono-500-ext.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -190,9 +190,9 @@
   --moon: #f6d36b;
   --amber: #c98a1b;
   --code: #f3f0e9;
-  --display: 'Alvis Display', Georgia, serif;
-  --sans: 'Alvis Sans', ui-sans-serif, system-ui, sans-serif;
-  --mono: 'Alvis Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --display: 'Vu Display', Georgia, serif;
+  --sans: 'Vu Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Vu Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --astro-code-foreground: var(--ink);
   --astro-code-background: var(--code);
   --astro-code-token-keyword: #1f4fd1;
@@ -378,6 +378,33 @@ nav a:hover,
 nav a[aria-current='page'] {
   color: var(--ink);
   background-size: 100% 1.5px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font: 500 12px/1 var(--sans);
+  letter-spacing: 0.06em;
+}
+
+.lang-switch a {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: none;
+  color: var(--faint);
+}
+
+.lang-switch a[href]:hover {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .site-footer {
@@ -725,15 +752,6 @@ h2 {
 main:has(.chapters) + .site-footer { margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.chapters) { scroll-behavior:smooth; }
-  @supports (animation-timeline:view()) {
-    .chapter { view-timeline-name: --chapter; }
-    .chapter-no svg {
-      animation: ink-flower linear both;
-      animation-timeline: --chapter;
-      animation-range: entry 5% entry 60%;
-    }
-    @keyframes ink-flower { from {clip-path:inset(0 49%)} to {clip-path:inset(0)} }
-  }
 }
 @media (max-width: 760px) {
   .chapter {
@@ -1081,4 +1099,44 @@ main:has(.chapters) + .site-footer { margin-top: 24px; }
   .wordmark-mark {
     width: 21px;
   }
+}
+
+/* ---------- volume sliders: a hair-thin vermilion line ---------- */
+.ink-range {
+  --ink-line:var(--son-ta);
+  cursor:pointer;
+  appearance:none; -webkit-appearance:none; background:none;
+}
+/* a hair-thin line, filled in vermilion up to the knob */
+.ink-range::-webkit-slider-runnable-track {
+  height:2px; border-radius:2px;
+  background:linear-gradient(90deg,var(--ink-line) var(--fill,50%),color-mix(in srgb,var(--ink-line) 22%,transparent) var(--fill,50%));
+}
+.ink-range::-moz-range-track { height:2px; border-radius:2px; background:color-mix(in srgb,var(--ink-line) 22%,transparent); }
+.ink-range::-moz-range-progress { height:2px; border-radius:2px; background:var(--ink-line); }
+.ink-range::-webkit-slider-thumb {
+  -webkit-appearance:none; width:12px; height:12px; margin-top:-5px; border-radius:50%;
+  background:#fffaf0; box-shadow:0 0 0 1.5px var(--ink-line); transition:scale .15s;
+}
+.ink-range::-moz-range-thumb { width:12px; height:12px; border:0; border-radius:50%; background:#fffaf0; box-shadow:0 0 0 1.5px var(--ink-line); }
+.ink-range:hover::-webkit-slider-thumb, .ink-range:active::-webkit-slider-thumb { scale:1.25; }
+.ink-range:focus-visible { outline:none; }
+.ink-range:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 1.5px var(--ink-line),0 0 0 5px color-mix(in srgb,var(--ink-line) 25%,transparent); }
+
+/* narrow screens: the nav and language switch drop under the wordmark */
+@media (max-width: 520px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.meta .tags {
+  display: block;
 }

@@ -1,19 +1,4 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectList from '../../components/ProjectList.astro';
-import Doodle from '../../components/Doodle.astro';
-import { SITE_TITLE } from '../../consts';
-import { getProjects } from '../../lib/content';
-
-const projects = await getProjects();
+import View from '../../views/Projects.astro';
 ---
-
-<BaseLayout title={`Dự án · ${SITE_TITLE}`} description="Những dự án Anh Trí đã và đang làm.">
-  <section class="page-head wrap">
-    <h1><span class="ink">Dự án<Doodle name="underline" class="hero-underline" delay={300} /></span></h1>
-    <p class="lede">{projects.length ? `${projects.length} dự án.` : 'Chưa có dự án nào.'}</p>
-  </section>
-  <section class="wrap">
-    {projects.length > 0 && <ProjectList projects={projects} />}
-  </section>
-</BaseLayout>
+<View />

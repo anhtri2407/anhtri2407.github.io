@@ -1,0 +1,95 @@
+---
+// Sprite frames of the hand-drawn Nghê turning on its 2.5D skeleton.
+import { skinned } from '../lib/nghe-skin';
+
+interface Props {
+  angles: number[];
+  play?: boolean;
+  class?: string;
+}
+
+// play: one live frame that the script below redraws at 60 fps, turning smoothly
+const { angles: given, play = false, class: className } = Astro.props;
+const angles = play ? [given[0]] : given;
+const id = `nt${Math.random().toString(36).slice(2, 6)}`;
+const frames = angles.map((a) => skinned(a));
+import { layers } from '../lib/nghe-layers';
+---
+
+<svg id={id} class:list={['nghe-turn', className]} viewBox="0 20 300 250" aria-hidden="true" data-turn={play ? '1' : undefined}>
+  <defs>
+    <filter id={`${id}-wc`} x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="2" result="warp" />
+      <feMorphology in="SourceGraphic" operator="dilate" radius="2.6" result="grown" />
+      <feDisplacementMap in="grown" in2="warp" scale="5" result="shape" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.3" result="grainA" />
+      <feComposite in="shape" in2="grainA" operator="in" result="granulated" />
+      <feMorphology in="shape" operator="erode" radius="2.4" result="inner" />
+      <feComposite in="shape" in2="inner" operator="out" result="rim" />
+      <feColorMatrix in="rim" type="matrix" values="0.72 0 0 0 0  0 0.66 0 0 0  0 0 0.6 0 0  0 0 0 0.6 0" result="rimDark" />
+      <feMerge><feMergeNode in="granulated" /><feMergeNode in="rimDark" /></feMerge>
+    </filter>
+    <filter id={`${id}-ink`} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="rough" />
+      <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="4" result="pits" />
+      <feColorMatrix in="pits" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.6" result="pitsA" />
+      <feComposite in="rough" in2="pitsA" operator="in" />
+    </filter>
+  </defs>
+  {frames.map((marks) => (
+    <g class="frame" set:html={layers(marks, id)} />
+  ))}
+</svg>
+
+<style is:global>
+  .nghe-turn { display: block; width: 100%; overflow: visible; }
+  .nghe-turn .block { fill: #fbfaf7; }
+  .nghe-turn .fill { fill: #e8b54a; }
+  .nghe-turn .tail { fill: #c8452f; }
+  .nghe-turn .ink { fill: #1e1a16; }
+  .nghe-turn .jade { fill: #2e7d52; }
+  .nghe-turn .paper { fill: #fbfaf7; }
+</style>
+
+<script>
+  import { skinned } from '../lib/nghe-skin';
+  import { layers } from '../lib/nghe-layers';
+
+  document.querySelectorAll<SVGSVGElement>('svg[data-turn]').forEach((svg) => {
+    const frame = svg.querySelector<SVGGElement>('.frame')!;
+    const slider = svg.closest('.top')?.querySelector<HTMLInputElement>('input.turn') ?? null;
+    let drawn = -1;
+    const draw = (angle: number) => {
+      if (Math.abs(angle - drawn) < 0.5) return;
+      drawn = angle;
+      frame.innerHTML = layers(skinned(angle), svg.id);
+    };
+    let visible = true;
+    let manual = false;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(svg);
+    slider?.addEventListener('input', () => {
+      manual = true;
+      draw(Number(slider.value));
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let angle = 0;
+    let last = performance.now();
+    let skip = false;
+    const tick = (now: number) => {
+      const dt = Math.min(60, now - last);
+      last = now;
+      skip = !skip;
+      if (visible && !manual) {
+        angle = (angle + dt * 0.03) % 360;
+        if (!skip) {
+          if (slider) slider.value = String(Math.round(angle));
+          draw(angle);
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+</script>

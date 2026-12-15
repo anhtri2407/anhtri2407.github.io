@@ -1,4 +1,6 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import SongNho from './SongNho.astro';
 
 const verses = [
@@ -11,19 +13,31 @@ const verses = [
   ['我今欲展扶危力，', 'Ngã kim dục triển phù nguy lực,', 'Chí những phù nguy xin gắng sức,'],
   ['挽卻關河舊帝城。', 'Vãn khước quan hà cựu đế thành.', 'Cõi bờ xưa cũ tổ tiên mình.'],
 ];
+// A close English rendering of the Hán original, line by line.
+const english = [
+  'Blue waters steep the isle of immortals, clear to the depths;',
+  'the giant turtle bears it up, and the jade-vase isle is born.',
+  'Its stone head has the strength to mend the sky;',
+  'where it plants its feet, no tide rolls up the land.',
+  'Ten thousand li of Eastern Sea come into its grasp;',
+  'for countless years the southern land stands in peace.',
+  'Now I would lend my strength to hold up a land in danger,',
+  'and win back the passes and rivers of the old imperial city.',
+];
+const lines = en ? english : verses.map(([, , line]) => line);
 ---
 <div class="epigraph">
   <blockquote cite="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html">
-    {verses[4][2]}<br/>{verses[5][2].replace(/,$/,'.')}
+    {lines[4].replace(/;$/,',')}<br/>{lines[5].replace(/[,;]$/,'.')}
   </blockquote>
-  <button type="button" aria-haspopup="dialog" aria-controls="cu-ngao-doi-son" aria-label="Đọc Cự ngao đới sơn của Nguyễn Bỉnh Khiêm">
+  <button type="button" aria-haspopup="dialog" aria-controls="cu-ngao-doi-son" aria-label={en ? 'Read “The Giant Turtle Bearing the Mountain” by Nguyễn Bỉnh Khiêm' : 'Đọc Cự ngao đới sơn của Nguyễn Bỉnh Khiêm'}>
     <cite>Cự ngao đới sơn</cite>, Nguyễn Bỉnh Khiêm
   </button>
 </div>
 <dialog id="cu-ngao-doi-son" aria-labelledby="ten-tho">
-<form method="dialog"><button aria-label="Đóng bài thơ">×</button></form>
+<form method="dialog"><button aria-label={en ? 'Close the poem' : 'Đóng bài thơ'}>×</button></form>
 <article>
-  <svg class="sea" viewBox="0 0 600 510" role="img" aria-label="Cự ngao đội núi tiên giữa sóng biển, phía sau là mặt trời son" stroke="#304d42" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <svg class="sea" viewBox="0 0 600 510" role="img" aria-label={en ? 'The giant turtle carrying the isle of immortals through the waves, a vermilion sun behind' : 'Cự ngao đội núi tiên giữa sóng biển, phía sau là mặt trời son'} stroke="#304d42" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
     <defs>
       <linearGradient id="ngao-jade" x2=".25" y2="1">
         <stop stop-color="#bed09a"/><stop offset=".54" stop-color="#729e7d"/><stop offset="1" stop-color="#285855"/>
@@ -76,18 +90,18 @@ const verses = [
     <svg x="210" y="478" width="180" height="25" color="#927043"><SongNho count={7}/></svg>
   </svg>
   <div class="verse">
-    <p class="author">Nguyễn Bỉnh Khiêm (1491 đến 1585)</p>
-    <h3 id="ten-tho">Cự ngao đới sơn</h3>
-    <cite>Bạch Vân am thi tập</cite>
+    <p class="author">Nguyễn Bỉnh Khiêm {en ? '(1491–1585)' : '(1491 đến 1585)'}</p>
+    <h3 id="ten-tho">{en ? 'The Giant Turtle Bearing the Mountain' : 'Cự ngao đới sơn'}</h3>
+    <cite>{en ? 'From Bạch Vân am thi tập' : 'Bạch Vân am thi tập'}</cite>
     <blockquote cite="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html">
-      {verses.map(([, ,line])=><span>{line}</span>)}
+      {lines.map(line=><span>{line}</span>)}
     </blockquote>
-    <a href="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html" target="_blank" rel="noreferrer">Bản tạm dịch đăng trên VietNamNet ↗</a>
+    <a href="https://vietnamnet.vn/bien-dong-van-dam-giang-tay-giu-124444.html" target="_blank" rel="noreferrer">{en ? 'Vietnamese translation on VietNamNet' : 'Bản tạm dịch đăng trên VietNamNet'} ↗</a>
     <details>
-      <summary>Đọc chữ Hán và phiên âm</summary>
+      <summary>{en ? 'Read the Hán original and its reading' : 'Đọc chữ Hán và phiên âm'}</summary>
       <p lang="lzh">巨鰲戴山</p>
       {verses.map(([han,reading])=><p><span lang="lzh">{han}</span>{reading}</p>)}
-      <a href="https://www.thivien.net/Nguyễn-Bỉnh-Khiêm/Cự-ngao-đới-sơn/poem-eTnr-ODu5WIVqNtr-EtTYA" target="_blank" rel="noreferrer">Đối chiếu nguyên tác trên Thi Viện ↗</a>
+      <a href="https://www.thivien.net/Nguyễn-Bỉnh-Khiêm/Cự-ngao-đới-sơn/poem-eTnr-ODu5WIVqNtr-EtTYA" target="_blank" rel="noreferrer">{en ? 'Compare with the original on Thi Viện' : 'Đối chiếu nguyên tác trên Thi Viện'} ↗</a>
     </details>
   </div>
 </article>

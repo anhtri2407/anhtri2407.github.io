@@ -4980,7 +4980,7 @@ export function initNgheThree(canvas: HTMLCanvasElement) {
 
   const bark = document.createElement('span');
   bark.className = 'bark3d';
-  bark.textContent = 'gâu!';
+  bark.textContent = document.documentElement.lang === 'en' ? 'woof!' : 'gâu!';
   if (!r4 && !clay) canvas.parentElement?.appendChild(bark);
 
   const container = canvas.closest('.nghe-three') ?? canvas.parentElement;

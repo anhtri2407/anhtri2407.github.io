@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteList from '../components/NoteList.astro';
+import Doodle from '../components/Doodle.astro';
+import { SITE_TITLE } from '../consts';
+import { getNotes } from '../lib/content';
+
+import { langOf } from '../lib/i18n';
+
+const notes = await getNotes();
+const en = langOf(Astro.url) === 'en';
+---
+
+<BaseLayout title={`${en ? 'Notes' : 'Ghi chú'} | ${SITE_TITLE}`} description={en ? 'Short notes by Anh Trí.' : 'Những ghi chú ngắn của Anh Trí.'}>
+  <section class="page-head wrap">
+    <h1><span class="ink">{en ? 'Notes' : 'Ghi chú'}<Doodle name="underline" class="hero-underline" delay={300} /></span></h1>
+    <p class="lede">{notes.length ? (en ? `${notes.length} notes, newest first.` : `${notes.length} ghi chú, mới nhất ở trên cùng.`) : (en ? 'No notes yet.' : 'Chưa có ghi chú nào.')}</p>
+  </section>
+  <section class="wrap">
+    {notes.length > 0 && <NoteList notes={notes} />}
+  </section>
+</BaseLayout>

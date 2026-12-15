@@ -177,7 +177,7 @@ export function soundscape() {
   const status = document.querySelector('.listen span')!;
   function display() {
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(enabled)));
-    status.textContent=enabled?'Đang nghe':'Âm thanh';
+    status.textContent=document.documentElement.lang==='en' ? (enabled?'Listening':'Sound') : (enabled?'Đang nghe':'Âm thanh');
   }
   function fadeOut() {
     clearTimeout(timer);
@@ -200,7 +200,7 @@ export function soundscape() {
   }
   for (const level of levels) level.oninput=()=>{
     volume=level.valueAsNumber/100;
-    for (const input of levels) input.value=level.value;
+    for (const input of levels) { input.value=level.value; input.style.setProperty('--fill',`${level.value}%`); }
     mix();
   };
   async function start(music:boolean) {
@@ -222,7 +222,7 @@ export function soundscape() {
       await start(true);
     } catch {
       stop();
-      status.textContent='Không có âm thanh';
+      status.textContent=document.documentElement.lang==='en' ? 'No sound' : 'Không có âm thanh';
     }
   };
   const observer = new MutationObserver(update);

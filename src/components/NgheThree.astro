@@ -1,11 +1,13 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 // The Nghê in Three.js: drag to turn it, click to bark.
 const { gallery = false } = Astro.props;
 ---
 
 <div class="nghe-three" id="tuong" data-nghe-gallery={gallery || undefined}>
-  <canvas data-nghe-three aria-label="Khuyển Nghê 3D. Kéo hoặc dùng phím trái, phải để xoay. Chạm hoặc nhấn Enter để sủa." role="button" tabindex="0"></canvas>
-  <div class="nghe-controls" aria-label="Biểu cảm của Nghê">
+  <canvas data-nghe-three aria-label={en ? 'Khuyển Nghê in 3D. Drag or use the left and right keys to turn. Tap or press Enter to bark.' : 'Khuyển Nghê 3D. Kéo hoặc dùng phím trái, phải để xoay. Chạm hoặc nhấn Enter để sủa.'} role="button" tabindex="0"></canvas>
+  <div class="nghe-controls" aria-label={en ? 'The Nghê’s expression' : 'Biểu cảm của Nghê'}>
     {!gallery && <nav class="nghe-row" aria-label="So sánh tượng">
       <span class="nghe-label">Phiên bản</span>
       <div class="nghe-pills">
@@ -33,14 +35,14 @@ const { gallery = false } = Astro.props;
         <a class="nghe-pill" data-view="paws" href="?view=paws#tuong">Bàn chân</a>
       </div>
     </nav>}
-    <div class="nghe-row" role="group" aria-label="Biểu cảm">
-      <span class="nghe-label">Biểu cảm</span>
+    <div class="nghe-row" role="group" aria-label={en ? 'Expression' : 'Biểu cảm'}>
+      <span class="nghe-label">{en ? 'Expression' : 'Biểu cảm'}</span>
       <div class="nghe-pills">
-        <button type="button" class="nghe-pill is-active" data-expr="calm">Hiền minh</button>
-        <button type="button" class="nghe-pill" data-expr="happy">Vui</button>
-        <button type="button" class="nghe-pill" data-expr="curious">Tò mò</button>
-        <button type="button" class="nghe-pill" data-expr="fierce">Oai nghiêm</button>
-        <button type="button" class="nghe-pill" data-expr="sleepy">Ngủ gật</button>
+        <button type="button" class="nghe-pill is-active" data-expr="calm">{en ? 'Gentle' : 'Hiền minh'}</button>
+        <button type="button" class="nghe-pill" data-expr="happy">{en ? 'Happy' : 'Vui'}</button>
+        <button type="button" class="nghe-pill" data-expr="curious">{en ? 'Curious' : 'Tò mò'}</button>
+        <button type="button" class="nghe-pill" data-expr="fierce">{en ? 'Stern' : 'Oai nghiêm'}</button>
+        <button type="button" class="nghe-pill" data-expr="sleepy">{en ? 'Sleepy' : 'Ngủ gật'}</button>
       </div>
     </div>
   </div>

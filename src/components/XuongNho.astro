@@ -1,4 +1,6 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import DongNuoc from './DongNuoc.astro';
 import SoChuong from './SoChuong.astro';
 import CucDay from './CucDay.astro';
@@ -9,40 +11,67 @@ import engraving from '../lib/nghe-khac.svg?raw';
 // Keep the proof still and isolate its SVG paint servers from the living mascot.
 const proof = engraving.replace('</style>', '.ban-khac * { animation:none !important }</style>');
 const print = `data:image/svg+xml,${encodeURIComponent(proof)}`;
-const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
+const titles = en ? ['The Khuyển Nghê woodblock','Vũ type proof'] : ['Bản khắc Khuyển Nghê','Tờ in thử chữ Vũ'];
+const group = en ? 'Workshop' : 'Xưởng nhỏ';
+const cuts = [
+  { id:'display', label:'Display', family:'var(--display)', weights:[200,300], italic:false },
+  { id:'display-italic', label:'Display Italic', family:'var(--display)', weights:[200,300], italic:true },
+  { id:'sans', label:'Sans', family:'var(--sans)', weights:[400,500,600], italic:false },
+  { id:'sans-italic', label:'Sans Italic', family:'var(--sans)', weights:[400,600], italic:true },
+  { id:'mono', label:'Mono', family:'var(--mono)', weights:[400,500], italic:false },
+];
 ---
 
 <section class="chapter" id="xuong-nho" aria-labelledby="h-workshop">
   <DongNuoc reverse end />
   <SoChuong number="04" />
   <div>
-    <header class="chapter-head"><h2 id="h-workshop">Xưởng nhỏ</h2></header>
-    <p>Mình là Anh Trí, sinh năm Bính Tuất 2006. Khi chọn một linh vật ngồi đón khách ở đầu trang, mình nghĩ đến con Nghê vẫn ngồi chầu bên cổng đình.</p>
-    <p>Trên bàn là hai thứ mình làm cho căn nhà này. Một bên là Nghê, vẽ bằng những đường cong SVG. Bên kia là Alvis, bộ chữ bạn vừa đọc suốt dọc đường.</p>
-    {titles.map((title,i)=><button class="open-work" aria-haspopup="dialog" aria-controls={i?'in-alvis':'van-nghe'}>{title} →</button>)}
-    <KhungTranh group="Xưởng nhỏ" id="van-nghe" index={0} titles={titles} era="Từ mặt ván đến trang in">
+    <header class="chapter-head"><h2 id="h-workshop">{group}</h2></header>
+    <p>{en ? 'Some things I’ve made.' : 'Vài thứ mình đã làm.'}</p>
+    {titles.map((title,i)=><button class="open-work" aria-haspopup="dialog" aria-controls={i?'in-vu':'van-nghe'}>{title} →</button>)}
+    <KhungTranh group={group} id="van-nghe" index={0} titles={titles} era={en ? 'From woodblock to print' : 'Từ mặt ván đến trang in'}>
       <svg slot="art" viewBox="0 0 500 290" stroke="#65361e" stroke-width="2" fill="none">
         <use href="#work-block" x="16" y="15"/>
         <image href={print} x="231" y="10" width="262" height="262"/>
       </svg>
-      <p>Thử nhìn chiếc đuôi. Ở đầu trang, đuôi Nghê bên trái. Trên ván, đuôi lại bên phải. Nếu úp giấy lên mặt ván rồi nhấc ra, hình in sẽ trở về đúng chiều.</p>
-      <p>Trên trang này, tấm ván và bản in dùng chung một hình SVG. Để có mặt ván, mình lật ngang hình rồi nhuộm nó theo màu gỗ. Hai bản vì thế khớp nhau đến từng lọn lông.</p>
-      <p>Ở hồ sen, Nghê vẫn ngồi chầu. Bấm một lần, Nghê chỉ mở miệng sủa một tiếng. Muốn nhìn cả phía sau chiếc đuôi, bạn có thể xoay bản tượng.</p>
+      {en ? <>
+      <p>Look at the tail. At the top of the page the Nghê’s tail is on the left; on the woodblock it is on the right. Press paper onto the block and lift it, and the print comes out the right way round.</p>
+      <p>On this page the block and the print share one SVG. For the block I flip the drawing and stain it the colour of wood, so the two match down to every curl.</p>
+      <p>In the lotus pond the Nghê just sits on guard and barks once when tapped. To see it from behind, turn the statue.</p>
+      <a href="/en/khuyen-nghe/">Turn the Nghê statue →</a>
+      </> : <>
+      <p>Hãy nhìn chiếc đuôi. Ở đầu trang, đuôi Nghê nằm bên trái; trên ván khắc, đuôi lại nằm bên phải. Úp giấy lên mặt ván rồi nhấc ra, hình in sẽ trở về đúng chiều.</p>
+      <p>Trên trang này, tấm ván và bản in dùng chung một hình SVG. Để có mặt ván, mình lật ngang hình rồi nhuộm màu gỗ. Nhờ vậy hai bản khớp nhau đến từng lọn lông.</p>
+      <p>Ở hồ sen, Nghê chỉ ngồi chầu một chỗ, bấm vào thì sủa một tiếng. Muốn xem cả phía sau, bạn hãy xoay bản tượng.</p>
       <a href="/khuyen-nghe/">Xoay thử tượng Nghê →</a>
+      </>}
     </KhungTranh>
-    <KhungTranh group="Xưởng nhỏ" id="in-alvis" index={1} titles={titles} era="Một ngòi bút, những thanh điệu">
+    <KhungTranh group={group} id="in-vu" index={1} titles={titles} era={en ? 'The Vũ typeface' : 'Bộ chữ Vũ'}>
       <svg slot="art" viewBox="-25 -20 232 248" stroke="#65361e" stroke-width="2" fill="none" class="sheet">
         <use href="#work-sheet"/>
       </svg>
-      <p>Mình bắt đầu mỗi chữ bằng một đường xương, rồi cho một ngòi bút hình bầu dục đi dọc theo đường ấy. Cùng một ngòi bút, đổi hướng đi là nét chuyển từ thanh sang đậm.</p>
-      <p>Mình viết phần dựng nét bằng Python. Ở mỗi điểm trên đường xương, chương trình đặt một dấu ngòi bút, nối hai dấu kề nhau rồi gộp những mảng chồng lấn thành viền chữ.</p>
-      <p class="proof">a ă ắ ằ ẳ ẵ ặ</p>
-      <p>Nhìn chữ “ắ” trong “nét khắc”: dấu sắc phải nằm trên dấu trăng mà vẫn còn một khoảng sáng ở giữa. Đó là lý do mình thử cả những hàng chữ như thế này.</p>
-      <label for="type-proof">Thử một dòng chữ của bạn</label>
-      <input id="type-proof" value="Nắng trên bờ tre" maxlength="60" />
+      <p>{en ? 'Vũ is a typeface I made myself, and this whole site is set in it. Vũ means rain.' : 'Vũ là bộ chữ mình tự làm, cả trang này đều dùng nó. Vũ nghĩa là mưa.'}</p>
+      <div class="specimen" data-specimen>
+        <div class="cuts" role="group" aria-label={en ? 'Style' : 'Kiểu chữ'}>
+          {cuts.map((c,i)=><button type="button" data-cut={c.id} aria-pressed={i===0?'true':'false'}>{c.label}</button>)}
+        </div>
+        <div class="weights" role="group" aria-label={en ? 'Weight' : 'Độ đậm'} data-weights></div>
+        <label class="sr-only" for="type-proof">{en ? 'Type your own line' : 'Thử một dòng chữ của bạn'}</label>
+        <input id="type-proof" value={en ? 'Rain on bamboo' : 'Mưa trên bờ tre'} maxlength="60" style="font-family:var(--display);font-weight:200" />
+        <p class="hint">{en ? 'Type your own line.' : 'Gõ thử một dòng của bạn.'}</p>
+      </div>
+      <dl class="glyphs">
+        <div><dt class="g-vi">ắ ằ ẳ ẵ ặ</dt><dd>{en ? 'Vietnamese' : 'Tiếng Việt'}</dd></div>
+        <div><dt>Ελληνικά</dt><dd>{en ? 'Greek' : 'Hy Lạp'}</dd></div>
+        <div><dt>Русский</dt><dd>{en ? 'Cyrillic' : 'Kirin'}</dd></div>
+        <div><dt class="g-l">lá <span>lá</span></dt><dd>{en ? 'plain l, looped l' : 'chữ l thường, l có vòng'}</dd></div>
+        <div><dt class="g-mono">0O 1lI</dt><dd>Mono</dd></div>
+      </dl>
+      <a href="https://github.com/anhtri2407/anhtri2407.github.io/tree/main/public/fonts" target="_blank" rel="noreferrer">{en ? 'Download Vũ on GitHub' : 'Tải Vũ trên GitHub'} ↗</a>
+      <p class="license">{en ? 'Free to use under the SIL Open Font License.' : 'Dùng miễn phí theo giấy phép SIL Open Font License.'}</p>
     </KhungTranh>
   </div>
-  <svg class="desk" viewBox="0 0 600 500" fill="none" stroke="#3c402d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Bàn gỗ bên sông, trên có ván khắc Nghê và tờ in thử Alvis">
+  <svg class="desk" viewBox="0 0 600 500" fill="none" stroke="#3c402d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-label={en ? 'A wooden desk by the river with the Nghê woodblock and the Vũ proof' : 'Bàn gỗ bên sông, trên có ván khắc Nghê và tờ in thử Vũ'}>
     <defs>
       <path id="work-leaf" d="M0 0Q19 -32 72 -23Q37 -20 0 0Z" fill="#739477" stroke="#3e6956" stroke-width="1.6"/>
       <g id="work-brush">
@@ -115,7 +144,7 @@ const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
       <path d="M-18 8Q11 19 65 7L64 16Q30 28 -17 17ZM-9 87Q19 98 56 86L55 96Q22 109 -8 95Z" fill="#d4d9aa"/>
       {[-3,15,34,51].map(x=><path transform={`translate(${x} 57)`} d="M0 27Q-14 13 0 -21Q14 11 0 27ZM0 24V-8" fill="#b0c59b" stroke-width="1.5"/>)}
     </g>
-    <a href="#in-alvis" aria-label="Xem tờ in thử chữ Alvis">
+    <a href="#in-vu" aria-label={en ? 'Open the Vũ type proof' : 'Xem tờ in thử chữ Vũ'}>
       <g transform="matrix(.94 -.09 .17 .95 289 130)">
         <g id="work-sheet">
         <path d="M1 13L179 5L192 199L0 209Z" fill="#dbbf86"/>
@@ -123,14 +152,14 @@ const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
         <path d="M8 14H170V177H8ZM18 96H162M21 145H159" stroke="#bd884b" stroke-width="1.5"/>
         <path d="M166 197L164 179L183 181Z" fill="#e4c383"/>
         <g fill="#263e32" stroke="none" text-anchor="middle">
-          <text x="95" y="82" font-size="52">Alvis</text>
+          <text x="95" y="82" font-size="52">Vũ</text>
           <text x="89" y="132" font-size="30">Nét khắc</text>
           <text x="84" y="168" font-size="19">ă  â  ê  ô  ơ  ư</text>
         </g>
         </g>
       </g>
     </a>
-    <a href="#van-nghe" aria-label="Xem bản khắc Khuyển Nghê">
+    <a href="#van-nghe" aria-label={en ? 'Open the Khuyển Nghê woodblock' : 'Xem bản khắc Khuyển Nghê'}>
       <g transform="matrix(.98 .07 -.16 .94 114 95)">
         <g id="work-block">
         <path d="M0 0L205 0L219 13L219 246L207 256H2L-3 244Z" fill="#98522f"/>
@@ -155,7 +184,7 @@ const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
     </g>
     <path d="M177 356C159 350 159 366 175 363S193 344 213 354Q218 362 206 361Q210 351 187 364Q168 375 162 362M225 348L242 353L234 355Z" fill="#ffdc93" stroke="#8b512e" stroke-width="1.7"/>
   </svg>
-  <a class="return" href="#top-pond">Về lại hồ sen ↑</a>
+  <a class="return" href="#top-pond">{en ? 'Back to the lotus pond ↑' : 'Về lại hồ sen ↑'}</a>
 </section>
 
 <style>
@@ -173,10 +202,58 @@ const titles = ['Bản khắc Khuyển Nghê','Tờ in thử chữ Alvis'];
     @keyframes rustle { 0%,40%,100% {rotate:0deg} 64% {rotate:3deg} }
   }
   .sheet { font:300 1em var(--display); }
-  p.proof, input { font:300 clamp(30px,3vw,44px)/1.5 var(--display); margin-bottom:12px; }
+  p.license { font-size:15px; opacity:.75; margin-top:6px; }
+  .specimen { margin:4px 0 22px; }
+  .cuts, .weights { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .cuts button, .weights :global(button) {
+    font:500 13px var(--sans); color:#356250; background:transparent; cursor:pointer;
+    border:1px solid #577e6766; border-radius:999px; padding:5px 12px;
+  }
+  .weights :global(button) { font-family:var(--mono); font-size:12px; padding:3px 10px; }
+  .cuts button[aria-pressed="true"], .weights :global(button[aria-pressed="true"]) { background:#263e32; border-color:#263e32; color:#fff8e6; }
+  .specimen input { font-size:clamp(30px,3.4vw,48px); line-height:1.4; margin:10px 0 4px; }
+  .hint { font-size:14px; opacity:.7; }
+  .glyphs { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px 20px; margin:0 0 24px; }
+  .glyphs div { border-top:1px solid #577e6740; padding-top:10px; }
+  .glyphs dt { font:300 28px/1.3 var(--display); color:#263e32; }
+  .glyphs dd { margin:2px 0 0; font:400 13px var(--sans); color:#566954; }
+  .glyphs .g-l { font:400 28px/1.3 var(--sans); }
+  .glyphs .g-l span { font-feature-settings:'ss01'; margin-left:.3em; }
+  .glyphs .g-mono { font:400 26px/1.3 var(--mono); }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   input { display:block; width:100%; min-width:0; color:inherit; background:transparent; border:0; border-bottom:1px solid #577e67; }
   @media(max-width:760px) {
     .desk { grid-area:3 / 1; width:103%; margin:20px 0 0 -1.5%; }
     .return { grid-row:4; }
   }
 </style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-specimen]');
+  if (box) {
+    const field = box.querySelector<HTMLInputElement>('input')!;
+    const holder = box.querySelector<HTMLElement>('[data-weights]')!;
+    const cuts: Record<string, { family:string; weights:number[]; italic:boolean }> = {
+      display: { family:'var(--display)', weights:[200,300], italic:false },
+      'display-italic': { family:'var(--display)', weights:[200,300], italic:true },
+      sans: { family:'var(--sans)', weights:[400,500,600], italic:false },
+      'sans-italic': { family:'var(--sans)', weights:[400,600], italic:true },
+      mono: { family:'var(--mono)', weights:[400,500], italic:false },
+    };
+    const press = (group: Element, on: Element) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+    const weigh = (w: number, button: Element) => { field.style.fontWeight = String(w); press(holder, button); };
+    const pick = (id: string) => {
+      const cut = cuts[id];
+      field.style.fontFamily = cut.family;
+      field.style.fontStyle = cut.italic ? 'italic' : 'normal';
+      holder.replaceChildren(...cut.weights.map(w => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = String(w);
+        b.onclick = () => weigh(w, b);
+        return b;
+      }));
+      weigh(cut.weights[0], holder.firstElementChild!);
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-cut]').forEach(b => b.onclick = () => { press(b.parentElement!, b); pick(b.dataset.cut!); });
+    pick('display');
+  }
+</script>

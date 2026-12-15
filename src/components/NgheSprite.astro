@@ -1,0 +1,198 @@
+---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
+// The living Nghê of the home page: the hand-drawn sprite, skinned live on its 2.5D
+// skeleton. It idles facing left, turns to face the side of the screen the pointer is
+// on, blinks, hops with a bark when tapped, and guards while held.
+import { skinned } from '../lib/nghe-skin';
+import { layers } from '../lib/nghe-layers';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const id = `ns${Math.random().toString(36).slice(2, 6)}`;
+const initial = skinned(8, 'calm');
+---
+
+<div class:list={['nghe-live', className]} data-nghe-live role="img" aria-label={en ? 'The village-temple Nghê' : 'Con Nghê đình làng'}>
+  <svg id={id} viewBox="0 20 300 250" aria-hidden="true">
+    <defs>
+      <filter id={`${id}-wc`} x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="2" result="warp" />
+        <feMorphology in="SourceGraphic" operator="dilate" radius="2.6" result="grown" />
+        <feDisplacementMap in="grown" in2="warp" scale="5" result="shape" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.3" result="grainA" />
+        <feComposite in="shape" in2="grainA" operator="in" result="granulated" />
+        <feMorphology in="shape" operator="erode" radius="2.4" result="inner" />
+        <feComposite in="shape" in2="inner" operator="out" result="rim" />
+        <feColorMatrix in="rim" type="matrix" values="0.72 0 0 0 0  0 0.66 0 0 0  0 0 0.6 0 0  0 0 0 0.6 0" result="rimDark" />
+        <feMerge><feMergeNode in="granulated" /><feMergeNode in="rimDark" /></feMerge>
+      </filter>
+      <filter id={`${id}-ink`} x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="4" result="pits" />
+        <feColorMatrix in="pits" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.6" result="pitsA" />
+        <feComposite in="rough" in2="pitsA" operator="in" />
+      </filter>
+    </defs>
+    <g class="frame" set:html={layers(initial, id)} />
+  </svg>
+  <span class="bark" aria-hidden="true">{en ? 'woof!' : 'gâu!'}</span>
+</div>
+
+<style is:global>
+  /* zero specificity: positioning context only, so placement classes like .hero-nghe always win */
+  :where(.nghe-live) {
+    position: relative;
+  }
+  .nghe-live {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .nghe-live svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .nghe-live .block { fill: var(--paper); }
+  .nghe-live .fill { fill: #e8b54a; }
+  .nghe-live .tail { fill: #c8452f; }
+  .nghe-live .ink { fill: #1e1a16; }
+  .nghe-live .jade { fill: #2e7d52; }
+  .nghe-live .paper { fill: var(--paper); }
+  /* facing right, the snout — and the bark — moves to the other side */
+  .nghe-live .bark.right {
+    left: auto;
+    right: 2%;
+  }
+</style>
+
+<script>
+  import { skinned } from '../lib/nghe-skin';
+  import { layers } from '../lib/nghe-layers';
+
+  type Mood = 'calm' | 'blink' | 'happy' | 'guard';
+
+  document.querySelectorAll<HTMLElement>('[data-nghe-live]').forEach((root) => {
+    const svg = root.querySelector<SVGSVGElement>('svg')!;
+    const frame = svg.querySelector<SVGGElement>('.frame')!;
+    const bark = root.querySelector<HTMLElement>('.bark');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let angle = 8; // degrees on the skeleton: 0 facing left as drawn, 180 facing right
+    let drawnAngle = 8; // matches the server-rendered frame above
+    let drawnMood: Mood = 'calm';
+    let lastDraw = 0;
+    let pointerX = -1; // last known pointer x, -1 = not seen yet
+    let blinkUntil = 0;
+    let nextBlink = performance.now() + 2500 + Math.random() * 2500;
+    let happyUntil = 0;
+    let hopStart = 0;
+    let hopPeak = 24;
+    let pressAt = 0;
+    let pressXY: [number, number] = [0, 0];
+    let guarding = false;
+
+    addEventListener('pointermove', (e) => (pointerX = e.clientX), { passive: true });
+
+    // press and hold: the solemn guard face, until the pointer is released
+    root.addEventListener('pointerdown', (e) => {
+      pressAt = performance.now();
+      pressXY = [e.clientX, e.clientY];
+    });
+    addEventListener('pointerup', (e) => {
+      if (!pressAt) return;
+      const held = performance.now() - pressAt;
+      pressAt = 0;
+      if (guarding) {
+        guarding = false;
+        return;
+      }
+      const moved = Math.hypot(e.clientX - pressXY[0], e.clientY - pressXY[1]);
+      if (held < 300 && moved < 10) {
+        // a quick tap without dragging: a happy hop and a bark
+        const now = performance.now();
+        happyUntil = now + 1300;
+        hopStart = now;
+        hopPeak = Math.max(18, root.clientHeight * 0.16);
+        if (bark) {
+          bark.classList.remove('on');
+          void bark.offsetWidth;
+          bark.classList.add('on');
+        }
+      }
+    });
+    const cancel = () => {
+      pressAt = 0;
+      guarding = false;
+    };
+    addEventListener('pointercancel', cancel);
+    addEventListener('blur', cancel);
+
+    let visible = false;
+    let running = false;
+    let last = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(80, now - last);
+      last = now;
+
+      // face the viewer: the right half of the screen turns the Nghê round, slowly drifting 0..18°
+      const facing = pointerX >= 0 && pointerX > innerWidth / 2 ? 180 : 0;
+      const sway = still ? 0 : (Math.sin(now * 0.00045) + 1) * 9;
+      const target = facing === 0 ? sway : 180 - sway;
+      angle += (target - angle) * (1 - Math.exp(-dt / 380));
+
+      if (pressAt && !guarding && now - pressAt > 450) guarding = true;
+      if (!still && now >= nextBlink) {
+        blinkUntil = now + 140;
+        nextBlink = now + 2500 + Math.random() * 2500;
+      }
+      const mood: Mood = guarding ? 'guard' : now < happyUntil ? 'happy' : now < blinkUntil ? 'blink' : 'calm';
+
+      // the hop: a small parabola, up and back down in ~620ms
+      if (hopStart) {
+        const t = (now - hopStart) / 620;
+        if (t >= 1) {
+          hopStart = 0;
+          root.style.transform = '';
+        } else {
+          root.style.transform = `translateY(${(-hopPeak * 4 * t * (1 - t)).toFixed(1)}px)`;
+        }
+      }
+
+      // redraw only when the picture really changes, at most ~30fps
+      const a = Math.round(angle * 2) / 2;
+      if ((a !== drawnAngle || mood !== drawnMood) && now - lastDraw > 33) {
+        drawnAngle = a;
+        drawnMood = mood;
+        lastDraw = now;
+        frame.innerHTML = layers(skinned(a, mood), svg.id);
+      }
+      bark?.classList.toggle('right', angle > 90);
+
+      if (visible && document.visibilityState === 'visible') requestAnimationFrame(tick);
+      else running = false;
+    };
+
+    const wake = () => {
+      if (visible && document.visibilityState === 'visible' && !running) {
+        running = true;
+        last = performance.now();
+        requestAnimationFrame(tick);
+      }
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      wake();
+    }).observe(root);
+    document.addEventListener('visibilitychange', wake);
+  });
+</script>

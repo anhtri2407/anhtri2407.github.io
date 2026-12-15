@@ -1,4 +1,6 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import ChanDung from './ChanDung.astro';
 import MayHat from './MayHat.astro';
 import KhungTranh from './KhungTranh.astro';
@@ -6,35 +8,47 @@ import KhungTranh from './KhungTranh.astro';
 const people = [
   {
     portrait: 'van-hanh',
-    art: 'Phỏng theo tượng trên núi Tiêu, Bắc Ninh: Thiền sư ngồi trên lưng hổ, bên cạnh là linh hầu chắp tay.',
     date: 'Buổi đầu nhà Lý',
     name: 'Thiền sư Vạn Hạnh',
-    text: 'Trước khi là vị vua đặt tên Thăng Long, Lý Công Uẩn từng theo học Thiền sư Vạn Hạnh ở chùa Lục Tổ. Về sau, chính người thầy ấy đã tiến cử ông với vua Lê Đại Hành.',
-    more: 'Năm 1009, Vạn Hạnh cùng các quan trong triều góp phần đưa Lý Công Uẩn lên ngôi. Mùa thu năm sau, vua quyết định dời đô từ Hoa Lư ra Đại La. Đó là khởi đầu câu chuyện về rồng vàng và tên gọi Thăng Long ở đầu dòng nước.',
+    text: 'Thầy dạy của Lý Công Uẩn ở chùa Lục Tổ, người góp phần đưa học trò lên ngôi năm 1009.',
+    more: 'Chỉ một năm sau, người học trò ấy dời đô ra Đại La và đặt tên Thăng Long.',
     source: 'Hoàng thành Thăng Long: Lý Thái Tổ',
     url: 'https://hoangthanhthanglong.vn/ly-thai-to-vi-vua-dat-moc-son-cho-lich-su-thang-long/',
   },
   {
     portrait: 'minh-khong',
-    art: 'Minh họa đương đại theo tranh thờ. Vầng sáng, mây và sắc vàng son lấy cảm hứng từ nghệ thuật thangka Tây Tạng.',
     date: 'Thế kỷ XII',
     name: 'Quốc sư Nguyễn Minh Không',
-    text: 'Người dân Gia Viễn, Ninh Bình gọi ngài là Đức Thánh Nguyễn. Năm 1136, sau khi chữa bệnh cho vua Lý Thần Tông, ngài được phong Quốc sư. Nhiều làng đúc đồng còn thờ ngài làm tổ nghề.',
-    more: 'Dân gian kể rằng ngài xin đồng đựng trong một chiếc túi nhỏ, rồi dùng nón làm thuyền vượt biển về nước. Câu chuyện ấy kể về tài nghệ phi thường mà người thợ gửi gắm ở vị tổ nghề. Sử chép chuyện đúc chuông Quy Điền nhưng không ghi tên người thợ.',
+    text: 'Năm 1136, ngài chữa bệnh cho vua Lý Thần Tông và được phong Quốc sư. Nhiều làng đúc đồng thờ ngài làm tổ nghề.',
+    more: 'Dân gian kể ngài xin đồng, đựng cả vào một chiếc túi nhỏ, rồi lấy nón làm thuyền vượt biển về nước.',
     source: 'Ninh Bình: Lễ hội đền Thánh Nguyễn',
     url: 'https://daihoang.ninhbinh.gov.vn/du-lich-dich-vu/le-hoi-den-thanh-nguyen-di-san-van-hoa-phi-vat-the-quoc-gia-170.html',
   },
   {
     portrait: 'bac-ho',
-    art: 'Minh họa từ hình Bác bên micro thường dùng trên báo chí. Đây là hình dựng lại, không dùng làm ảnh chứng thực buổi lễ.',
     date: 'Ba Đình, ngày 2 tháng 9 năm 1945',
     name: 'Chủ tịch Hồ Chí Minh',
-    text: 'Tại Hà Nội, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.',
-    more: 'Ngày 23 tháng 11 năm 1945, Bác ký Sắc lệnh số 65 về bảo tồn cổ tích. Sắc lệnh cấm phá hủy đình, chùa, đền, miếu cùng những cổ vật và tài liệu có ích cho lịch sử.',
+    text: 'Tại Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.',
+    more: 'Chưa đầy ba tháng sau, Bác ký Sắc lệnh 65, cấm phá hủy đình, chùa, đền, miếu và cổ vật.',
     source: 'Hồ Chí Minh: Biên niên tiểu sử, tập 3',
     url: 'https://hochiminh.vn/book/cuoc-doi-su-nghiep/bien-nien-tieu-su-ho-chi-minh/ho-chi-minh-bien-nien-tieu-su-tap-3-9-1945-12-1946-23',
   },
 ] as const;
+
+const english = [
+  { date: 'Early Lý dynasty', name: 'Zen Master Vạn Hạnh',
+    text: 'Teacher of Lý Công Uẩn at Lục Tổ Temple, who helped bring his student to the throne in 1009.',
+    more: 'Just a year later, that student moved the capital to Đại La and named it Thăng Long.' },
+  { date: '12th century', name: 'National Preceptor Nguyễn Minh Không',
+    text: 'In 1136 he cured King Lý Thần Tông and was made National Preceptor. Many bronze-casting villages still worship him as the founder of their craft.',
+    more: 'Folk tales say he asked for bronze, carried it all in one small bag, and sailed home across the sea on his conical hat.' },
+  { date: 'Ba Đình, 2 September 1945', name: 'President Hồ Chí Minh',
+    text: 'At Ba Đình, President Hồ Chí Minh read the Declaration of Independence, founding the Democratic Republic of Vietnam.',
+    more: 'Less than three months later he signed Decree 65, which banned destroying communal houses, pagodas, temples, shrines and antiquities.' },
+];
+const list = people.map((person, i) => en ? { ...person, ...english[i] } : person);
+const readMore = en ? ['From Cổ Pháp to Thăng Long','The bronze bag of legend','A decree to protect heritage'] : ['Từ Cổ Pháp đến Thăng Long','Chiếc túi đồng trong truyền thuyết','Sắc lệnh gìn giữ di sản'];
+const storyHead = en ? ['From Cổ Pháp to Thăng Long','The bronze bag of legend','A decree to protect heritage after Independence'] : ['Từ Cổ Pháp đến Thăng Long','Chiếc túi đồng trong truyền thuyết','Sắc lệnh gìn giữ di sản sau ngày Độc lập'];
 ---
 <section class="closing" aria-labelledby="people" id="dong-su">
   <svg class="lotus" viewBox="0 0 340 70" fill="none" stroke="#997034" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
@@ -46,9 +60,9 @@ const people = [
     <path d="M170 53Q141 35 170 3Q199 35 170 53Z" fill="var(--hong-sen)"/>
     <path d="M170 47V19" stroke="#fff1c2"/>
   </svg>
-  <h2 id="people">Những người bên dòng sử</h2>
-  {people.map((person,i)=><article id={i===2?'ba-dinh':undefined}>
-    <button type="button" class="print" aria-controls={`story-${person.portrait}`} aria-haspopup="dialog" aria-label={`Đọc thêm về ${person.name}`}>
+  <h2 id="people">{en ? 'People along the river of history' : 'Những người bên dòng sử'}</h2>
+  {list.map((person,i)=><article id={i===2?'ba-dinh':undefined}>
+    <button type="button" class="print" aria-controls={`story-${person.portrait}`} aria-haspopup="dialog" aria-label={`${en ? 'Read more about' : 'Đọc thêm về'} ${person.name}`}>
       <ChanDung person={person.portrait} />
     </button>
     <div class="story">
@@ -58,25 +72,24 @@ const people = [
       </header>
       <p>{person.text}</p>
       <button type="button" class="read-story" aria-controls={`story-${person.portrait}`} aria-haspopup="dialog">
-        {['Từ Cổ Pháp đến Thăng Long','Chiếc túi đồng trong truyền thuyết','Sắc lệnh gìn giữ di sản'][i]} →
+        {readMore[i]} →
       </button>
-      {i===2 && <audio controls preload="none" id="declaration" aria-label="Bản đọc Tuyên ngôn Độc lập" src="/audio/tuyen-ngon-doc-lap.mp3"></audio>}
+      {i===2 && <audio controls preload="none" id="declaration" aria-label={en ? 'Reading of the Declaration of Independence' : 'Bản đọc Tuyên ngôn Độc lập'} src="/audio/tuyen-ngon-doc-lap.mp3"></audio>}
       {i===2 && <div class="recording">
-        <strong>Nghe Bác đọc Tuyên ngôn Độc lập</strong>
+        <strong>{en ? 'Hear Uncle Hồ read the Declaration of Independence' : 'Nghe Bác đọc Tuyên ngôn Độc lập'}</strong>
         <MayHat />
-        <p class="provenance">Bản đọc lại sau năm 1954, không phải bản thu trực tiếp tại Ba Đình.</p>
-        <a href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_reading_the_Proclamation_of_Independence_of_the_Democratic_Republic_of_Vietnam_on_2_September_1945.wav" target="_blank" rel="noreferrer">Nguồn bản ghi ↗</a>
-        <a href="https://media.chinhphu.vn/chu-tich-ho-chi-minh-doc-tuyen-ngon-doc-lap-nam-1945-102260831123435279.htm" target="_blank" rel="noreferrer">Đọc toàn văn ↗</a>
+        <p class="provenance">{en ? 'A later reading recorded after 1954, not a live recording from Ba Đình.' : 'Bản đọc lại sau năm 1954, không phải bản thu trực tiếp tại Ba Đình.'}</p>
+        <a href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_reading_the_Proclamation_of_Independence_of_the_Democratic_Republic_of_Vietnam_on_2_September_1945.wav" target="_blank" rel="noreferrer">{en ? 'Recording source' : 'Nguồn bản ghi'} ↗</a>
+        <a href="https://media.chinhphu.vn/chu-tich-ho-chi-minh-doc-tuyen-ngon-doc-lap-nam-1945-102260831123435279.htm" target="_blank" rel="noreferrer">{en ? 'Full text (Vietnamese)' : 'Đọc toàn văn'} ↗</a>
       </div>}
-      <KhungTranh group="Những người bên dòng sử" id={`story-${person.portrait}`} index={i} titles={people.map(p=>p.name)} era={person.date}>
+      <KhungTranh group={en ? 'People along the river of history' : 'Những người bên dòng sử'} id={`story-${person.portrait}`} index={i} titles={list.map(p=>p.name)} era={person.date}>
         <svg slot="art" viewBox="0 0 600 550" aria-hidden="true"><use href={`#portrait-${person.portrait}`}/></svg>
         <p>{person.text}</p>
-        <h4>{['Từ Cổ Pháp đến Thăng Long','Chiếc túi đồng trong truyền thuyết','Sắc lệnh gìn giữ di sản sau ngày Độc lập'][i]}</h4>
+        <h4>{storyHead[i]}</h4>
         <p>{person.more}</p>
         {i===2 && <div data-player-slot></div>}
-        <p class="credit">{person.art}</p>
         <details slot="sources">
-        <summary>Xem hình và nguồn tư liệu</summary>
+        <summary>{en ? 'Images and sources (in Vietnamese)' : 'Xem hình và nguồn tư liệu'}</summary>
         {i===2 && <a href="https://commons.wikimedia.org/wiki/File:Hình_Bác_Hồ_đọc_tuyên_ngôn_độc_lập_thường_được_sử_dụng_trên_báo_chí.jpg" target="_blank" rel="noreferrer">Nguồn hình Bác bên micro ↗</a>}
         {i===0 && <a href="https://danviet.vn/bi-an-ngoi-chua-khong-co-hom-cong-duc-va-nhuc-than-thien-su-300-nam-khong-phan-huy-o-bac-ninh-7777964064-d703359.html" target="_blank" rel="noreferrer">Dân Việt: Tượng trên đỉnh núi Tiêu ↗</a>}
         <a href={person.url} target="_blank" rel="noreferrer">{person.source} ↗</a>
@@ -85,7 +98,7 @@ const people = [
       </KhungTranh>
     </div>
   </article>)}
-  <a class="return" href="#xuong-nho">Ghé Xưởng nhỏ của Anh Trí ↓</a>
+  <a class="return" href="#xuong-nho">{en ? 'Visit Anh Trí’s workshop ↓' : 'Ghé Xưởng nhỏ của Anh Trí ↓'}</a>
 </section>
 <script>
   // Keep the audio element mounted so changing views never resets playback.
@@ -112,7 +125,6 @@ const people = [
   .recording strong { font:500 17px var(--sans); }
   .recording .provenance { font-size:14px; color:#49604e; }
   .recording a { display:inline-block; margin-right:16px; }
-  .credit { font-size:14px; color:#566954; font-style:italic; margin-top:16px; }
   @media(min-width:721px) {
     article:nth-of-type(even) .print { grid-column:2; grid-row:1; }
   }

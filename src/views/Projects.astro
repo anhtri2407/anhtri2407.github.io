@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Doodle from '../components/Doodle.astro';
+import { SITE_TITLE } from '../consts';
+import { getProjects } from '../lib/content';
+
+import { langOf } from '../lib/i18n';
+
+const projects = await getProjects();
+const en = langOf(Astro.url) === 'en';
+---
+
+<BaseLayout title={`${en ? 'Projects' : 'Dự án'} | ${SITE_TITLE}`} description={en ? 'Things Anh Trí has made and is making.' : 'Những dự án Anh Trí đã và đang làm.'}>
+  <section class="page-head wrap">
+    <h1><span class="ink">{en ? 'Projects' : 'Dự án'}<Doodle name="underline" class="hero-underline" delay={300} /></span></h1>
+    <p class="lede">{projects.length ? (en ? `${projects.length} projects.` : `${projects.length} dự án.`) : (en ? 'No projects yet.' : 'Chưa có dự án nào.')}</p>
+  </section>
+  <section class="wrap">
+    {projects.length > 0 && <ProjectList projects={projects} />}
+  </section>
+</BaseLayout>

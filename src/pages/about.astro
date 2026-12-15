@@ -1,19 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Doodle from '../components/Doodle.astro';
-import { SITE_TITLE } from '../consts';
+import View from '../views/About.astro';
 ---
-
-<BaseLayout title={`Về mình · ${SITE_TITLE}`} description="Anh Trí là ai và blog này viết về gì.">
-  <section class="page-head wrap">
-    <Doodle name="cup" class="about-cup" delay={300} />
-    <h1>Xin chào, mình là <span class="ink">Anh Trí<Doodle name="underline" class="hero-underline" delay={700} /></span>.</h1>
-  </section>
-  <section class="prose wrap">
-    <p>Mình lập blog này để giữ lại những gì học được: một lỗi sửa mất cả buổi tối, một công cụ dùng thấy hợp, một dự án làm dở.</p>
-    <h2>Blog viết về gì</h2>
-    <p>Chủ yếu là lập trình và cách làm việc. Thỉnh thoảng có vài ghi chú đời thường.</p>
-    <h2>Liên hệ</h2>
-    <p>Mình ở trên <a href="https://github.com/anhtri2407">GitHub</a>. Bạn cũng có thể theo dõi bài mới qua <a href="/rss.xml">RSS</a>.</p>
-  </section>
-</BaseLayout>
+<View />

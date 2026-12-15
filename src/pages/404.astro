@@ -3,11 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import NgheStyled from '../components/NgheStyled.astro';
 ---
 
-<BaseLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại.">
+<BaseLayout title="Không tìm thấy trang | Page not found" description="Trang bạn tìm không tồn tại. The page you are looking for does not exist.">
   <section class="page-head wrap lost">
     <div class="lost-nghe"><NgheStyled look="dongho" /></div>
     <h1>Không có trang này.</h1>
-    <p class="lede">Nghê cũng không trông thấy trang bạn tìm. <a href="/">Về trang chủ</a></p>
+    <p class="lede">Nghê tìm khắp sân đình mà không thấy trang này. <a href="/">Về trang chủ</a></p>
+    <p class="lede" lang="en">The Nghê searched the whole temple yard and could not find this page. <a href="/en/">Go home</a></p>
   </section>
 </BaseLayout>
 

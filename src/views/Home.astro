@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HoSen from '../components/HoSen.astro';
+import CuNgao from '../components/CuNgao.astro';
+import BeSen from '../components/BeSen.astro';
+import NgheTranh from '../components/NgheTranh.astro';
+import DongNuoc from '../components/DongNuoc.astro';
+import BoSong from '../components/BoSong.astro';
+import CanhViet from '../components/CanhViet.astro';
+import TuDaiKhi from '../components/TuDaiKhi.astro';
+import SoChuong from '../components/SoChuong.astro';
+import AmThanh from '../components/AmThanh.astro';
+import DongSu from '../components/DongSu.astro';
+import XuongNho from '../components/XuongNho.astro';
+import PostList from '../components/PostList.astro';
+import NoteList from '../components/NoteList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Doodle from '../components/Doodle.astro';
+import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TITLE } from '../consts';
+import { langOf, localePath } from '../lib/i18n';
+import { getNotes, getPosts, getProjects } from '../lib/content';
+
+const [posts, projects, notes] = await Promise.all([getPosts(), getProjects(), getNotes()]);
+const lang = langOf(Astro.url);
+const en = lang === 'en';
+---
+
+<BaseLayout home title={SITE_TITLE} description={en ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION}>
+  <AmThanh />
+  <section class="hero" id="top-pond">
+    <HoSen />
+    <DongNuoc source />
+    <div class="hero-inscription">
+      <h1 class="hero-name">Anh Trí</h1>
+      <CuNgao />
+    </div>
+    <div class="hero-nghe">
+      <BeSen />
+      <NgheTranh />
+    </div>
+    <a class="hero-down" href="#rong-ly">{en ? 'Follow the dragonfly' : 'Theo cánh chuồn chuồn'}<Doodle name="down" delay={1800} /></a>
+  </section>
+
+  <div class="threshold" id="rong-ly">
+    <DongNuoc bridge />
+    <CanhViet scene="rong" />
+  </div>
+  <div class="threshold" id="thang-long">
+    <DongNuoc bridge />
+    <CanhViet scene="thanglong" />
+  </div>
+  <section id="tu-dai-khi" aria-labelledby="h-treasure">
+  <TuDaiKhi />
+  <div class="threshold" id="bao-thien">
+    <DongNuoc bridge marsh reverse />
+    <BoSong bank="ridge"/>
+    <CanhViet scene="thap" />
+  </div>
+  <div class="threshold" id="quy-dien">
+    <DongNuoc bridge marsh />
+    <BoSong bank="reeds" right/>
+    <CanhViet scene="chuong" />
+  </div>
+  <div class="threshold" id="quynh-lam">
+    <DongNuoc bridge marsh reverse />
+    <BoSong bank="ridge"/>
+    <CanhViet scene="tuong" />
+  </div>
+  <div class="threshold" id="pho-minh">
+    <DongNuoc bridge marsh />
+    <BoSong bank="rice" right/>
+    <CanhViet scene="vac" />
+  </div>
+  </section>
+  <div class="chapters">
+    <section class="chapter" id="bai-viet" aria-labelledby="h-posts">
+      <DongNuoc />
+      <BoSong bank="reeds"/>
+      <CanhViet scene="sen" />
+      <SoChuong number="01" />
+      <div>
+        <header class="chapter-head">
+          <h2 id="h-posts">{en ? 'Posts' : 'Bài viết'}</h2>
+          {posts.length > 0 && <a class="chapter-all" href={localePath(lang, '/blog/')}>{en ? 'all' : 'tất cả'}</a>}
+        </header>
+        {posts.length ? <PostList posts={posts.slice(0, 5)} /> : <p class="empty">{en ? 'No posts yet.' : 'Chưa có bài viết nào.'}</p>}
+      </div>
+    </section>
+
+    <section class="chapter" id="du-an" aria-labelledby="h-projects">
+      <DongNuoc reverse />
+      <CanhViet scene="gom" />
+      <SoChuong number="02" />
+      <div>
+        <header class="chapter-head">
+          <h2 id="h-projects">{en ? 'Projects' : 'Dự án'}</h2>
+          {projects.length > 0 && <a class="chapter-all" href={localePath(lang, '/projects/')}>{en ? 'all' : 'tất cả'}</a>}
+        </header>
+        {projects.length ? <ProjectList projects={projects.slice(0, 4)} /> : <p class="empty">{en ? 'No projects yet.' : 'Chưa có dự án nào.'}</p>}
+      </div>
+    </section>
+
+    <section class="chapter" id="ghi-chu" aria-labelledby="h-notes">
+      <DongNuoc field />
+      <BoSong bank="rice"/>
+      <CanhViet scene="sao" />
+      <SoChuong number="03" />
+      <div>
+        <header class="chapter-head">
+          <h2 id="h-notes">{en ? 'Notes' : 'Ghi chú'}</h2>
+          {notes.length > 0 && <a class="chapter-all" href={localePath(lang, '/notes/')}>{en ? 'all' : 'tất cả'}</a>}
+        </header>
+        {notes.length ? <NoteList notes={notes.slice(0, 3)} /> : <p class="empty">{en ? 'No notes yet.' : 'Chưa có ghi chú nào.'}</p>}
+      </div>
+    </section>
+    <div class="people-reach">
+      <DongNuoc bridge marsh reverse />
+      <DongSu />
+    </div>
+    <XuongNho />
+  </div>
+</BaseLayout>
+
+<style>
+  .threshold { position:relative; isolation:isolate; overflow:clip; }
+  /* overlap the reach above by a hair so the river never shows a seam */
+  .threshold { margin-top:-2px; }
+  .people-reach { position:relative; isolation:isolate; }
+  .people-reach :global(.current) { mask-image:linear-gradient(#000,#0005 15% 85%,#000); }
+</style>

@@ -1,7 +1,9 @@
 ---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url) === 'en';
 import engraving from '../lib/nghe-khac.svg?raw';
 ---
-<button class="print" data-print type="button" aria-label="Khuyển Nghê. Chạm để nghe Nghê sủa." set:html={engraving}></button>
+<button class="print" data-print type="button" aria-label={en ? 'Khuyển Nghê. Tap to hear it bark.' : 'Khuyển Nghê. Chạm để nghe Nghê sủa.'} set:html={engraving}></button>
 
 <style>
   .print {

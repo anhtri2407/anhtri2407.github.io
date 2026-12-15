@@ -63,7 +63,8 @@ const curve = ([p,...rest]:number[][]) => `${p} C${rest.join(' ')}`;
 <style>
   .current { position:absolute; inset:0; width:100%; height:100%; fill:none; pointer-events:none; z-index:-1; }
   .current > svg, canvas { position:absolute; inset:0; width:100%; height:100%; }
-  canvas { pointer-events:none; }
+  /* fade the streaks at each reach's top and bottom so neighbouring reaches meet without a cut */
+  canvas { pointer-events:none; mask-image:linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent); }
   .reverse { transform: scaleX(-1); }
   .source { top:auto; height:19%; z-index:auto; mask-image:linear-gradient(transparent,#000 96%); }
   .current.end { mask-image:linear-gradient(#000 63%,transparent); }

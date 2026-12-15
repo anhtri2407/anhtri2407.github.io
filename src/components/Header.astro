@@ -1,24 +1,32 @@
 ---
 import Doodle from './Doodle.astro';
 import NgheMark from './NgheMark.astro';
+import { counterpart, langOf, localePath } from '../lib/i18n';
 
+const lang = langOf(Astro.url);
+const en = lang === 'en';
 const pathname = Astro.url.pathname;
 const links = [
-  { href: '/blog/', label: 'bài viết' },
-  { href: '/projects/', label: 'dự án' },
-  { href: '/notes/', label: 'ghi chú' },
-  { href: '/about/', label: 'về mình' },
-];
+  { path: '/blog/', label: en ? 'posts' : 'bài viết' },
+  { path: '/projects/', label: en ? 'projects' : 'dự án' },
+  { path: '/notes/', label: en ? 'notes' : 'ghi chú' },
+  { path: '/about/', label: en ? 'about' : 'về mình' },
+].map(link => ({ ...link, href: localePath(lang, link.path) }));
+const other = counterpart(Astro.url);
 ---
 
 <header class="site-header wrap-wide">
-  <a class="wordmark" href="/" aria-label="Trang chủ">
+  <a class="wordmark" href={localePath(lang, '/')} aria-label={en ? 'Home' : 'Trang chủ'}>
     <NgheMark variant="ink" class="wordmark-mark" />
     <span>anhtri</span><Doodle name="spark" class="wordmark-spark" />
   </a>
-  <nav aria-label="Điều hướng chính">
+  <nav aria-label={en ? 'Main navigation' : 'Điều hướng chính'}>
     {links.map(({ href, label }) => (
       <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
     ))}
+    <span class="lang-switch">
+      <a href={en ? other : undefined} lang="vi" hreflang="vi" aria-current={en ? undefined : 'true'} aria-label="Tiếng Việt">VI</a>
+      <a href={en ? undefined : other} lang="en" hreflang="en" aria-current={en ? 'true' : undefined} aria-label="English">EN</a>
+    </span>
   </nav>
 </header>
