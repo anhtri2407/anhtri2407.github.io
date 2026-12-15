@@ -42,7 +42,11 @@ const tiles = Array.from({ length: 15 }, (_, i) => i / 15);
       <path d="M0 45Q53 49 71 40Q68 22 86 24Q77 30 86 37Q94 44 80 51Q60 60 0 53" fill="#cb8a31"/>
       <path d="M78 42Q75 36 80 35 M75 49C110 77 148 80 154 64Q139 60 157 49Q153 58 162 58Q158 89 117 88Q96 87 78 62" fill="#e9b955" />
       <path d="M85 54Q135 98 154 69 M6 45Q20 41 29 26Q32 42 26 47 M37 44Q48 38 50 29Q57 40 52 45" fill="#dda538" />
-      <path class="chime" d="M134 94V100M129 111Q130 102 134 100Q140 104 140 111Z M134 111V116" fill="#ebb344"/>
+      <path class="chime" d="M134 86V100M129 111Q130 102 134 100Q140 104 140 111Z M134 111V116" fill="#ebb344">
+        <animateTransform attributeName="transform" type="rotate" dur="5.1s" repeatCount="indefinite" calcMode="spline"
+          values="0 134 86;0 134 86;16 134 86;-10 134 86;6 134 86;0 134 86" keyTimes="0;.4;.53;.68;.8;1"
+          keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>
+      </path>
     </g>
   </defs>
   <path d="M-14 188L-12 274Q0 280 12 274L14 188" fill="url(#stone)" stroke-width="3"/>
@@ -75,8 +79,6 @@ const tiles = Array.from({ length: 15 }, (_, i) => i / 15);
     .pavilion { left: 78%; bottom: 31%; width: min(37vw, 24svh); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .chime { transform-origin:134px 94px; animation:breeze 5.1s ease-in-out infinite; }
-    @keyframes breeze { 0%,40%,100% {rotate:0deg} 53% {rotate:16deg} 68% {rotate:-10deg} 80% {rotate:6deg} }
     .echo { animation: echo 3.8s ease-out infinite; }
     @keyframes echo {
       from { transform: scaleX(.4); }
